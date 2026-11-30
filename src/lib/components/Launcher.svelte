@@ -1,11 +1,11 @@
 <script lang="ts">
 	import Fuse from 'fuse.js';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { otherShowcases, minecraftServers, launcherDefaults } from '#lib/config';
 	import { closeModal, toggleModal, openProject, randomHero, copyIp } from '#lib/shell.svelte';
 	import Modal from './Modal.svelte';
 
-	type Item = { name: string; extra?: string; run: (newTab: boolean) => void };
+	type Item = { name: string; run: (newTab: boolean) => void };
 
 	const open = (url: string) => () => window.open(url, '_blank', 'noopener');
 
@@ -39,7 +39,7 @@
 		...onPage()
 	].filter((i) => i.name));
 
-	const fuse = $derived(new Fuse(items, { keys: ['name', { name: 'extra', weight: 0.3 }], threshold: 0.4 }));
+	const fuse = $derived(new Fuse(items, { keys: ['name'], threshold: 0.4 }));
 
 	let query = $state('');
 	let selected = $state(0);

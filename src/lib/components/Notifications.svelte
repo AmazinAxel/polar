@@ -2,6 +2,8 @@
 	import { shell, dismiss, touch } from '#lib/shell.svelte';
 
 	const raise = (el: HTMLElement) => {
+		// re-raise when notes or the open modal change, so notes stay above a dialog
+		shell.notes.length; shell.modal;
 		if (!shell.notes.length) return;
 		el.hidePopover();
 		el.showPopover();

@@ -1,0 +1,11 @@
+/fonts/*
+  Access-Control-Allow-Origin: *
+
+/css/*
+  Access-Control-Allow-Origin: *
+
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff

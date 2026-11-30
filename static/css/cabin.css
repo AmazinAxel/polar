@@ -16,7 +16,7 @@
 @font-face {
 	font-family: Iosevka;
 	font-display: swap;
-	src: url(../fonts/iosevka.ttf) format('truetype');
+	src: url(../fonts/iosevka.woff2) format('woff2');
 }
 
 :root {
@@ -341,8 +341,7 @@ dialog[open]:not(:modal) {
 }
 
 /*
- * Journal entry styling, shared: the journal site links this file, and the site's journal
- * preview modal renders the same compiled HTML with it.
+ * Journal entry styling: the journal site links this file.
  */
 
 /* Heading anchors (the journal wraps every heading in .ribbonAnchor) */
@@ -383,12 +382,4 @@ dialog[open]:not(:modal) {
 	.smallImg {
 		width: 100%;
 	}
-}
-
-.fade {
-	position: absolute;
-	inset: 0;
-	display: flex;
-	justify-content: center;
-	background: linear-gradient(to bottom, #2e344000, #2e3440d9 55%, #2e3440);
 }

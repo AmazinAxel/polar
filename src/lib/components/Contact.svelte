@@ -4,19 +4,35 @@
 	import Modal from './Modal.svelte';
 
 	let buttonText = $state('Send message');
+	let sending = $state(false);
+	let reset = $state<() => void>();
 
-	function handleSubmit(event: SubmitEvent) {
+	async function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
+		if (sending) return;
+		sending = true;
 		buttonText = 'Sending message...';
 
-		const xhr = new XMLHttpRequest();
-		xhr.open('POST', 'https://contact.amazinaxel.workers.dev');
-		xhr.onload = () => {
-			const sent = xhr.status == 200;
-			buttonText = sent ? 'Message sent' : 'Resubmit';
-			notify(sent ? 'Message sent' : 'Message not sent', sent ? 'Thanks for reaching out!' : xhr.responseText);
-		};
-		xhr.send(new FormData(event.target as HTMLFormElement));
+		try {
+			const res = await fetch('https://contact.amazinaxel.workers.dev', {
+				method: 'POST',
+				body: new FormData(event.target as HTMLFormElement)
+			});
+			if (res.ok) {
+				buttonText = 'Message sent';
+				notify('Message sent', 'Thanks for reaching out!');
+			} else {
+				buttonText = 'Resubmit';
+				const text = (await res.text().catch(() => '')).slice(0, 200);
+				notify('Message not sent', text || `Error ${res.status}`);
+			}
+		} catch (err) {
+			buttonText = 'Resubmit';
+			notify('Message not sent', err instanceof Error && err.message ? err.message : 'Network error');
+		} finally {
+			sending = false;
+			reset?.();
+		}
 	}
 </script>
 
@@ -27,8 +43,8 @@
 		<!-- svelte-ignore a11y_autofocus -->
 		<input type="text" name="title" placeholder="Subject" autofocus/>
 		<textarea name="message" placeholder="Message"></textarea>
-		<Turnstile siteKey="0x4AAAAAAAEGFTl2ESubJ-n9" theme="dark"/>
-		<button type="submit">{buttonText}</button>
+		<Turnstile siteKey="0x4AAAAAAAEGFTl2ESubJ-n9" theme="dark" bind:reset/>
+		<button type="submit" disabled={sending}>{buttonText}</button>
 	</form>
 </Modal>
 

@@ -3,19 +3,31 @@
 	import MoreInfo from '#lib/components/moreInfo.svelte';
 	import Modal from './Modal.svelte';
 
-	var inputText = $state('');
-	var outputText = $state('');
+	let inputText = $state('');
+	let outputText = $state('');
 	let textType = $state(false);
 	let scriptType = $state(2);
 	let autoCopy = $state(true);
 
 	const normalAlphabet = 'abcdefghijklmnopqrstuvwxyz*';
-	const smallTextChars = 'ᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴoᴘǫʀsᴛᴜᴠᴡxʏᴢ⋆';
-	const altTextChars = 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴoᴘꞯʀsᴛᴜᴠᴡxʏᴢ⋆';
+	const altTextChars = 'ᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴoᴘǫʀsᴛᴜᴠᴡxʏᴢ⋆';
+	const defaultTextChars = 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴoᴘꞯʀsᴛᴜᴠᴡxʏᴢ⋆';
 
 	const scriptChars = '0123456789+-=()';
 	const superChars = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾';
 	const subChars = '₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎';
+
+	// Pairs map a to b; the first pair wins for duplicate keys
+	const toMap = (from: string, to: string) => new Map([...from].map((c, i) => [c, to[i]] as const).reverse());
+
+	let toSmall = $derived(new Map([
+		...toMap(normalAlphabet, textType ? altTextChars : defaultTextChars),
+		...(scriptType == 2 ? [] : toMap(scriptChars, scriptType == 1 ? subChars : superChars))
+	]));
+	let toNormal = $derived(new Map([
+		...toMap(textType ? altTextChars : defaultTextChars, normalAlphabet),
+		...toMap(scriptType == 1 ? subChars : superChars, scriptChars)
+	]));
 
 	let inputArea: HTMLTextAreaElement;
 	$effect(() => inputArea.focus());
@@ -26,57 +38,17 @@
 		copyTimeout = setTimeout(() => navigator.clipboard.writeText(outputText), 500);
 	}
 
-	function convertText(toSmallText = true) {
-		if (inputText == '') return;
+	function convertText(forward = true) {
+		const source = forward ? inputText : outputText;
+		const map = forward ? toSmall : toNormal;
+		let apostrophe = false, quotation = false;
 
-		let preConvertedText = '';
-		let apostrapheMatch, quotationMatch = false;
+		const result = (forward ? source.toLowerCase() : source).replace(/['"]|[^]/g, (c) =>
+			c == "'" ? ((apostrophe = !apostrophe) ? '‘' : '’') :
+			c == '"' ? ((quotation = !quotation) ? '“' : '”') : map.get(c) ?? c);
 
-		const text = (toSmallText) ? inputText.toLowerCase() : outputText;
-
-		const chars = textType ? smallTextChars : altTextChars;
-		const scriptTypeChars = (scriptType == 1) ? subChars : superChars;
-
-		for (let i = 0; i < text.length; i++) {
-			const char = text[i];
-
-			// Convert to better apostraphes & quotes
-			if (char == "'") {
-			    preConvertedText += (apostrapheMatch) ? '’' : '‘';
-			    apostrapheMatch = !apostrapheMatch;
-			} else if (char == '"') {
-			    preConvertedText += (quotationMatch) ? '”' : '“';
-			    quotationMatch = !quotationMatch;
-			} else {
-			    // Set character and fall back if char is not found in list
-			    if (toSmallText) {
-			        const index = normalAlphabet.indexOf(char);
-			        const scriptIndex = scriptChars.indexOf(char);
-
-			        if (scriptIndex !== -1) {
-			            preConvertedText += (scriptType != 2) ?
-			                scriptTypeChars[scriptIndex] : char;
-			        } else {
-			            preConvertedText += (index !== -1) ?
-			                chars[index] : char;
-			        };
-			    } else { // Convert small to normal large text
-			        const index = chars.indexOf(char);
-			        const scriptIndex = scriptTypeChars.indexOf(char);
-
-			        if (scriptIndex !== -1) {
-			            preConvertedText += scriptChars[scriptIndex];
-			        } else {
-			            preConvertedText += (index !== -1) ?
-			                normalAlphabet[index] : char;
-			        };
-			    };
-			};
-		};
-
-		(toSmallText) ? outputText = preConvertedText : inputText = preConvertedText;
-
-		if (autoCopy) queueCopy();
+		if (forward) outputText = result; else inputText = result;
+		if (source && autoCopy) queueCopy();
 	}
 </script>
 <style>

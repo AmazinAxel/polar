@@ -2,11 +2,11 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import { intro, otherShowcases } from '#lib/config';
 	import { toPath } from '#lib/routes';
-	import { openProject, toggleModal, type ModalName } from '#lib/shell.svelte';
+	import { openProject, toggleModal, modals } from '#lib/shell.svelte';
 
 	type Part ={ text: string; bold?: boolean; key?: boolean; href?: string };
 
-	// The markup described above `intro` in config.ts
+	// intro markup: **bold**, `key`, [text](href) where href is #anchor, modal:name or a URL
 	function parse(s: string): Part[] {
 		const parts: Part[] = [];
 		let last = 0;
@@ -25,10 +25,13 @@
 	function target(href: string) {
 		const name = href.slice('modal:'.length);
 		const project = otherShowcases.findIndex((p) => p.slug === name);
-		return project < 0 ? { modal: name as Exclude<ModalName, null>, project: 0 } : { modal: 'project' as const, project };
+		if (project >= 0) return { modal: 'project' as const, project };
+		const modal = modals.find((m) => m === name);
+		return modal && { modal, project: 0 };
 	}
 	function open(href: string) {
 		const t = target(href);
+		if (!t) return;
 		if (t.modal === 'project') openProject(t.project);
 		else toggleModal(t.modal);
 	}
@@ -38,7 +41,7 @@
 	{#each parse(s) as { text, bold, key, href }}
 		{#if bold}<strong>{text}</strong>
 		{:else if key}<kbd>{text}</kbd>
-		{:else if href?.startsWith('modal:')}<a href={toPath(target(href))} onclick={(e) => { e.preventDefault(); open(href); }}>{text}</a>
+		{:else if href?.startsWith('modal:')}{@const t = target(href)}{#if t}<a href={toPath(t)} onclick={(e) => { e.preventDefault(); open(href); }}>{text}</a>{:else}{text}{/if}
 		{:else if href?.startsWith('#')}<a {href}>{text}</a>
 		{:else if href}<a {href} target="_blank" rel="noopener noreferrer">{text} <Icon name="external"/></a>
 		{:else}{text}{/if}

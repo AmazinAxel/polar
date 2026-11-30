@@ -2,3 +2,4 @@ node_modules
 /build
 *timestamp*
 /.svelte-kit
+.claude/settings.local.json

@@ -2,7 +2,6 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import Hero from '#lib/components/hero.svelte';
 	import Intro from '#lib/components/Intro.svelte';
-	import Subtext from '#lib/components/subtext.svelte';
 	import { otherShowcases, minecraftServers } from '#lib/config';
 	import { toggleModal, openProject, copyIp } from '#lib/shell.svelte';
 
@@ -28,7 +27,7 @@
 	.showcases p { margin: 0; }
 	.rest { flex: 0 0 100%; position: relative; }
 	.rest.collapsed { height: 10rem; overflow: hidden; }
-	.fade { align-items: center; }
+	.fade { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; background: linear-gradient(to bottom, #2e344000, #2e3440d9 55%, #2e3440); }
 	.fade button { cursor: pointer; }
 	.footer { display: flex; justify-content: space-between; align-items: center; }
 	h2 { margin: 0; padding: 2rem 0 1rem; }
@@ -36,7 +35,7 @@
 
 {#snippet showcase({ title, description, image }: { title: string; description: string; image: string }, i: number)}
 	<div class="scene" style="--img: url(/media/showcases/{image})" role="button" tabindex="0"
-		onclick={() => openProject(i)} onkeydown={(e) => e.key === 'Enter' && openProject(i)}>
+		onclick={() => openProject(i)} onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), openProject(i))}>
 		<span class="ring"></span>
 			<div class="caption frost">
 			<h3>{title}</h3>
@@ -52,7 +51,7 @@
 
 <h2 id="mc">Minecraft server projects</h2>
 
-<div class="scene head" style="--img: url(/media/showcases/playboard.png)">
+<div class="scene head" style="--img: url(/media/showcases/playboard.avif)">
 	<h1>Playboard</h1>
 	<h2>A platform & community for creators</h2>
 	<a class="button frost" href="https://discord.playboardmc.com" target="_blank" rel="noopener noreferrer">Join our Discord server! <Icon name="external"/></a>

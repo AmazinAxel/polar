@@ -1,7 +1,9 @@
 // Borealis (NixOS config) keybinds, grouped by where they apply.
 // Sources: home-manager/sway/keybinds.nix, apps/tmux.nix, apps/helix.nix, apps/yazi.nix, apps/zen.nix
 
-export const borealis: { name: string; binds: [string, string][] }[] = [
+import type { Group } from '#lib/components/Keybinds.svelte';
+
+export const borealis: Group[] = [
 	{
 		name: 'Sway',
 		binds: [

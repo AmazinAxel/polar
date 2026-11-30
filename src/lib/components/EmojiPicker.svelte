@@ -5,12 +5,12 @@
 	import Modal from './Modal.svelte';
 	import Fuse from 'fuse.js';
 
-	const iconList = allChars.split('').filter((v) => v != '\n');
+	const iconList = [...allChars].filter((v) => v != '\n');
 	function copy(event: Event) {
 		const char = (event.target as HTMLElement).innerText;
 		navigator.clipboard.writeText(char);
 		notify('Copied', char);
-	};
+	}
 
 	const formattedSearchableChars = Object.entries(searchableChars).map(([char, desc]) => ({ char, desc }));
 
@@ -19,14 +19,14 @@
 		threshold: 0.9
 	});
 
-	export function searchCharacters(query: string) {
-		if (!query || query.trim() === '') return [];
+	function searchCharacters(query: string) {
+		if (!query.trim()) return [];
 		return fuse.search(query);
-	};
+	}
 
 	let query = $state('');
-	let results = $derived(searchCharacters(query).map((r: any) => r.item.char).filter(Boolean));
-	let showSearchResults = $derived(query.trim() !== '');
+	let results = $derived(searchCharacters(query).map((r) => r.item.char));
+	let showSearchResults = $derived(!!query.trim());
 
 	let searchInput: HTMLInputElement;
 	$effect(() => searchInput.focus());
@@ -34,7 +34,7 @@
 <style>
 	@font-face {
 		font-family: 'Monocraft';
-		src: url(/fonts/Monocraft.otf) format('opentype');
+		src: url(/fonts/Monocraft.woff2) format('woff2');
 	}
 	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr)); gap: var(--s); max-height: 50vh; overflow-y: auto; }
 	.grid button { font-family: 'Monocraft'; }
@@ -45,18 +45,12 @@
 	{#snippet header()}MC emoji picker{/snippet}
 	<label>
 		Search
-		<input type="text" name="search" bind:this={searchInput} bind:value={query} oninput={() => searchCharacters(query)}>
+		<input type="text" name="search" bind:this={searchInput} bind:value={query}>
 		<MoreInfo>Search feature only available for some common characters</MoreInfo>
 	</label>
 	<div class="grid">
-		{#if showSearchResults}
-			{#each results as icon}
-			    <button onclick={copy}>{icon}</button>
-			{/each}
-		{:else}
-			{#each iconList as icon}
-			    <button onclick={copy}>{icon}</button>
-			{/each}
-		{/if}
+		{#each showSearchResults ? results : iconList as icon}
+			<button onclick={copy}>{icon}</button>
+		{/each}
 	</div>
 </Modal>
