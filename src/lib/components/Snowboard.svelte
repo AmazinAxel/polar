@@ -39,8 +39,6 @@
 	section + section { margin-top: var(--l); }
 
 	h3 { margin: 0; padding-bottom: 0.5rem; }
-	small { font-weight: 400; color: var(--light1, inherit); }
-	p { margin: var(--s) 0 var(--m); }
 
 	.board {
 		display: flex;

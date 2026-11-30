@@ -20,10 +20,13 @@
 <dialog
 	open
 	{@attach open}
+	onclose={(e) => !e.currentTarget.open && closeModal()}
 	oncancel={(e) => { e.preventDefault(); closeModal(); }}
 	onclick={(e) => e.target === e.currentTarget && closeModal()}
 	style="width: min({width}, calc(100vw - 2 * var(--l)))"
 >
+	<!-- Works without JS: closes the dialog natively, then the close event syncs shell state -->
+	<form method="dialog"><button class="x" aria-label="Close">×</button></form>
 	<div class="body">
 		{#if top}
 			{@render top()}
@@ -37,6 +40,23 @@
 </dialog>
 
 <style>
+	form { position: absolute; top: var(--s); right: var(--s); z-index: 1; margin: 0; }
+
+	.x {
+		width: 2rem;
+		height: 2rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--light3);
+		font-size: calc(var(--l) * 1.5);
+		line-height: 2rem;
+		text-align: center;
+		opacity: 0.7;
+		cursor: pointer;
+	}
+	.x:hover, .x:focus-visible { opacity: 1; }
+
 	.body {
 		display: flex;
 		flex-direction: column;

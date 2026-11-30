@@ -2,11 +2,7 @@
 	"extends": "$app/tsconfig",
 	"include": [
 		"src",
-		"test",
 		"*"
-	],
-	"exclude": [
-		"src/service-worker"
 	],
 	"compilerOptions": {
 		"allowJs": true,
@@ -17,6 +13,11 @@
 		"skipLibCheck": true,
 		"sourceMap": true,
 		"strict": true,
-		"moduleResolution": "bundler", "paths": { "#lib/*": ["./src/lib/*"] }
+		"moduleResolution": "bundler",
+		"paths": {
+			"#lib/*": [
+				"./src/lib/*"
+			]
+		}
 	}
 }

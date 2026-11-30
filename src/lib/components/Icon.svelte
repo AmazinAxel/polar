@@ -1,7 +1,7 @@
 <script lang="ts">
 	type Name = 'external' | 'source' |'location' | 'clock' | 'calendar' | 'keyboard' | 'left' | 'right' | 'up' | 'down';
 	let { name, label }: { name: Name; label?: string } = $props();
-	// flurry-style icons (flurry ui/ICONS.md: 16 grid, 2 thick, 45deg only), same as static/media/icons
+	// flurry-style icons (flurry ui/ICONS.md: 16 grid, 2 thick, 45deg only)
 	const d: Record<Name, string> = {
 		external: 'M5 1H15V11H13V4.4142L2.4142 15L1 13.5858L11.5858 3H5Z',
 		location: 'M6.3431 1H9.6569L12 3.3431V7L8 11L4 7V3.3431Z M7.1716 3H8.8284L10 4.1716V5.8284L8.8284 7H7.1716L6 5.8284V4.1716Z M4 13H12V15H4Z',

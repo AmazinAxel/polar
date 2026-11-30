@@ -24,7 +24,7 @@ export const launcherDefaults: string[] = [
 export const intro = {
 	image: 'me.avif',
 	text: "**Hi! I'm Alec!** You may know me from some [MC projects](#mc) or from one of my [other projects](#projects). You can find me [journaling](https://journal.amazinaxel.com) and I'm always [happy to talk](modal:contact)!!",
-	desktop: 'Also: this site is modal & keyboard-navigable - you can press `space` to open a launcher inspired by my [Flurry](modal:flake) design language!'
+	desktop: 'Also: this site is modal & keyboard-navigable - you can press `space` to open a launcher inspired by my [Flurry](modal:borealis) design language!'
 };
 
 export const otherShowcases: Showcase[] = [
@@ -35,8 +35,8 @@ export const otherShowcases: Showcase[] = [
 		description: 'A precached and hyperfocused reading firmware with Bluetooth page turner support & compiled book sync for the Xteink X4 ereader',
 		images: [
 			{ src: 'wintergreen/wintergreen.avif', description: '' },
-			{ src: 'wintergreen/wintergreen-art.png', description: 'Art drawn by hand!' },
-			{ src: 'wintergreen/wintergreen-pageturner.jpeg', description: 'Pairs nicely with a Bluetooth page turner!' }
+			{ src: 'wintergreen/wintergreen-art.avif', description: 'Art drawn by hand!' },
+			{ src: 'wintergreen/wintergreen-pageturner.avif', description: 'Pairs nicely with a Bluetooth page turner!' }
 		],
 		source: 'https://github.com/AmazinAxel/wintergreen'
 	}, {
@@ -46,17 +46,17 @@ export const otherShowcases: Showcase[] = [
 		description: 'Ortholinear, columnarstaggered Corne-like low-profile embedded CH32X035 wired split keyboard with a custom firmware!',
 		images: [
 			{ src: 'snowboard/snowboard.avif', description: '' },
-			{ src: 'snowboard/schematic.png', description: 'PCB schematic' },
+			{ src: 'snowboard/schematic.avif', description: 'PCB schematic' },
 			{ src: 'snowboard/full-pcb.png', description: 'PCB tracing' },
-			{ src: 'snowboard/MCU.png', description: 'MCU tracing' },
-			{ src: 'snowboard/snowboard-pcb.png', description: 'PCB' },
+			{ src: 'snowboard/MCU.avif', description: 'MCU tracing' },
+			{ src: 'snowboard/snowboard-pcb.avif', description: 'PCB' },
 			{ src: 'snowboard/snowboard-5.webp', description: 'Top-down CAD view' },
-			{ src: 'snowboard/snowboard-6.webp', description: 'Side CAD view' },
-			{ src: 'snowboard/pcb-assemble.jpg', description: 'All the parts' },
+			{ src: 'snowboard/snowboard-6.avif', description: 'Side CAD view' },
+			{ src: 'snowboard/pcb-assemble.avif', description: 'All the parts' },
 			{ src: 'snowboard/snowboard-dev.jpg', description: 'Wiring and debugging the MCU' },
-			{ src: 'snowboard/building.jpg', description: 'Connecting it together' },
-			{ src: 'snowboard/snowboard-top.webp', description: 'Top-down' },
-			{ src: 'snowboard/snowboard-layered.jpg', description: 'Both halfs stacked!' }
+			{ src: 'snowboard/building.avif', description: 'Connecting it together' },
+			{ src: 'snowboard/snowboard-top.avif', description: 'Top-down' },
+			{ src: 'snowboard/snowboard-layered.avif', description: 'Both halfs stacked!' }
 		],
 		source: 'https://github.com/amazinaxel/snowboard',
 		links: [
@@ -69,12 +69,12 @@ export const otherShowcases: Showcase[] = [
 		description: 'A highly keyboard-optimized, opinionated NixOS desktop configuration for productive daily use',
 		images: [
 			{ src: 'flurry/flake.avif', description: '' },
-			{ src: 'flurry/my-devices.jpg', description: 'All my devices run Borealis!' },
-			{ src: 'flurry/chat.png', description: 'An actually productive assistant' },
+			{ src: 'flurry/my-devices.avif', description: 'All my devices run Borealis!' },
+			{ src: 'flurry/chat.avif', description: 'An actually productive assistant' },
 		],
 		links: [
 			{ label: 'Borealis source', url: 'https://github.com/AmazinAxel/borealis', icon: 'source' },
-			{ label: 'Flurry source', url: 'https://github.com/AmazinAxel/flirry', icon: 'source' },
+			{ label: 'Flurry source', url: 'https://github.com/AmazinAxel/flurry', icon: 'source' },
 			{ label: 'Keybinds', modal: 'borealis', icon: 'keyboard' }
 		]
 	// }, {
@@ -85,16 +85,16 @@ export const otherShowcases: Showcase[] = [
 		// description: 'Custom ESP32-powered SDS011 wildfire smoke sensor hooked up to a solar cell battery pack that displays its AQI health readings on a TRMNL display'
 	}, {
 		title: 'Snowpane',
-		image: 'snowpane/homelab.png',
+		image: 'snowpane/homelab.avif',
 		slug: 'snowpane',
 		source: 'https://github.com/AmazinAxel/snowpane',
 		description: 'Ultra low power home server controller orchestrating my programs, backups, services and automations',
 		images: [
-			{ src: 'snowpane/homelab.png', description: 'My homelab!' },
-			{ src: 'snowpane/homelab-front.png', description: 'Only what I need to see' },
-			{ src: 'snowpane/homelab-logs.png', description: '...including task logs!' },
-			{ src: 'snowpane/homelab-shutdown.png', description: 'It\'s more useful than you\'d think!' },
-			{ src: 'snowpane/sds.png', description: 'The hub for my ESP32 IoT devices' }
+			{ src: 'snowpane/homelab.avif', description: 'My homelab!' },
+			{ src: 'snowpane/homelab-front.avif', description: 'Only what I need to see' },
+			{ src: 'snowpane/homelab-logs.avif', description: '...including task logs!' },
+			{ src: 'snowpane/homelab-shutdown.avif', description: 'It\'s more useful than you\'d think!' },
+			{ src: 'snowpane/sds.avif', description: 'The hub for my ESP32 IoT devices' }
 		]
 	// }, {
 	// 	title: 'Bark',

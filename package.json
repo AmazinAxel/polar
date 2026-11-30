@@ -4,21 +4,23 @@
 	"version": "2.3.2",
 	"scripts": {
 		"prepare": "svelte-kit sync",
-		"build": "vite build && vite preview",
-		"dev": "vite dev"
+		"build": "vite build",
+		"preview": "vite preview",
+		"dev": "vite dev",
+		"media": "scripts/optimize-media.sh"
 	},
 	"author": "AmazinAxel (Alec)",
 	"license": "UNLICENSED",
 	"dependencies": {
 		"@sveltejs/adapter-static": "^4.0.1",
-		"@sveltejs/kit": "^3.4.0",
-		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"@sveltejs/kit": "^3.4.1",
+		"@sveltejs/vite-plugin-svelte": "^7.3.2",
 		"embla-carousel-svelte": "^8.6.0",
 		"fuse.js": "7.5.0",
-		"svelte": "^5.59.1",
+		"svelte": "^5.59.2",
 		"svelte-turnstile": "^0.11.0",
 		"typescript": "^6.0.3",
-		"vite": "^8.3.8"
+		"vite": "^8.4.0"
 	},
 	"type": "module",
 	"imports": {
