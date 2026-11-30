@@ -1,9 +1,12 @@
+<script lang="ts" module>
+	export type Group = { name?: string; binds: [string, string][] };
+</script>
+
 <script lang="ts">
 	import { keybinds } from '#lib/shell.svelte';
 	import Keys from "./Keys.svelte";
 	import Modal from './Modal.svelte';
 
-	type Group = { name?: string; binds: [string, string][] };
 	let { title = 'Keybinds', groups = [{ binds: keybinds }], width }: { title?: string; groups?: Group[]; width?: string } = $props();
 </script>
 

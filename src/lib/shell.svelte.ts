@@ -1,6 +1,8 @@
 import { heroItems } from '#lib/config';
 
-export type ModalName = 'launcher' | 'keybinds' | 'contact' | 'textconverter' | 'emojipicker' | 'project' | 'snowboard' | 'borealis' | null;
+// Modals whose URL is just /name; 'project' lives at /projects/slug
+export const modals = ['launcher', 'keybinds', 'contact', 'textconverter', 'emojipicker', 'snowboard', 'borealis'] as const;
+export type ModalName = (typeof modals)[number] | 'project' | null;
 export type Action = { label: string; run: () => void; mobileOnly?: boolean };
 export type Note = { id: number; summary: string; body?: string; actions: Action[]; tip?: boolean };
 
@@ -30,9 +32,8 @@ export const keybinds: [string, string][] = [
 ];
 
 export function randomHero() {
-	let i = shell.hero;
-	while (i === shell.hero) i = Math.floor(Math.random() * heroItems.length);
-	shell.hero = i;
+	const n = heroItems.length;
+	if (n > 1) shell.hero = (shell.hero + 1 + Math.floor(Math.random() * (n - 1))) % n;
 }
 
 export const touch = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
@@ -66,7 +67,8 @@ export function clearOldest() {
 
 export function invokeOldest() {
 	const n = shell.notes[0];
-	if (!n?.actions[0]) return;
-	n.actions[0].run();
+	const a = n?.actions[0];
+	if (!a || (a.mobileOnly && !touch)) return;
+	a.run();
 	dismiss(n.id);
 }
