@@ -4,6 +4,9 @@
 /css/*
   Access-Control-Allow-Origin: *
 
+/media/icons/*
+  Access-Control-Allow-Origin: *
+
 /*
   X-Frame-Options: DENY
   Content-Security-Policy: frame-ancestors 'none'
