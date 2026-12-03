@@ -16,6 +16,7 @@
 	.group { display: flex; flex-direction: column; gap: calc(var(--l) / 2); margin-top: calc(-1 * var(--b)); padding: var(--l); outline: var(--b) solid #ffffff1c; outline-offset: calc(-1 * var(--b)); }
 	.group > .scene { align-self: stretch; }
 	.actions { display: flex; flex-wrap: wrap; gap: var(--b); }
+	.tiles { grid-template-columns: 1fr; } /* one column here; the journal uses the default grid */
 	.rest { grid-column: 1 / -1; position: relative; }
 	.rest.collapsed { height: 10rem; overflow: hidden; }
 	.fade { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; background: linear-gradient(to bottom, #2e344000, #2e3440d9 55%, #2e3440); }

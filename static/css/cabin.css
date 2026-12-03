@@ -446,7 +446,7 @@ dialog[open]:not(:modal) {
 }
 
 /*
- * Tile: an image card, image set with style="--img: url(...)". The image fades down into dark1
+ * Tile: an image card, image set with style="--img: url(...)". The image is evenly darkened (dark1 at 80%)
  * so text sits straight on it (no panel inside), faint white border like .frost. No blur, so
  * nothing bleeds onto neighbours. .tiles lays them out in a grid. Image blocks with a frosted
  * caption panel are .scene + .caption.frost (the project carousel).
@@ -464,7 +464,7 @@ dialog[open]:not(:modal) {
 	padding: var(--l);
 	color: inherit;
 	text-decoration: none;
-	background: linear-gradient(#2e3440b3, #2e3440f2), var(--img) center / cover no-repeat, var(--dark1);
+	background: linear-gradient(#2e3440cc, #2e3440cc), var(--img) center / cover no-repeat, var(--dark1);
 	background-clip: padding-box;
 	border: var(--b) solid #ffffff1c;
 	text-shadow: 0 1px 6px var(--dark1);
