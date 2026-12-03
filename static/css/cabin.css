@@ -224,9 +224,15 @@ hr {
 	outline-offset: 0;
 }
 
-/* Only with a real hover: on touch, :hover sticks after a tap and would leave the outline on */
+/* Plain links: the underline is their focus mark too */
+a:not(.card, .button, .tile):focus-visible {
+	outline: none;
+}
+
+/* Only with a real hover: on touch, :hover sticks after a tap and would leave the outline on.
+ * Plain links skip it: their underline is the hover mark. */
 @media (hover: hover) {
-	:is(a, button, .button, select):not(:disabled):hover {
+	:is(a:is(.card, .button, .tile), button, select):not(:disabled):hover {
 		outline: var(--b) solid var(--blue2);
 		outline-offset: 0;
 	}
