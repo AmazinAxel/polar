@@ -4,8 +4,6 @@
 	import Intro from '#lib/components/Intro.svelte';
 	import { otherShowcases, minecraftServers } from '#lib/config';
 	import { toggleModal, openProject, copyIp } from '#lib/shell.svelte';
-
-	let showAllProjects = $state(false);
 </script>
 
 <style>
@@ -17,10 +15,6 @@
 	.group > .scene { align-self: stretch; }
 	.actions { display: flex; flex-wrap: wrap; gap: var(--b); }
 	.tiles { grid-template-columns: 1fr; } /* one column here; the journal uses the default grid */
-	.rest { grid-column: 1 / -1; position: relative; }
-	.rest.collapsed { height: 10rem; overflow: hidden; }
-	.fade { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; background: linear-gradient(to bottom, #2e344000, #2e3440d9 55%, #2e3440); }
-	.fade button { cursor: pointer; }
 	.footer { display: flex; justify-content: space-between; align-items: center; }
 	h2 { margin: 0; padding: 2rem 0 1rem; }
 </style>
@@ -63,19 +57,9 @@
 
 <h2 id="projects">My other projects</h2>
 <div class="tiles">
-	{#each otherShowcases.slice(0, 4) as p, i}
+	{#each otherShowcases as p, i}
 		{@render showcase(p, i)}
 	{/each}
-	<div class="tiles rest" class:collapsed={!showAllProjects}>
-		{#each otherShowcases.slice(4) as p, i}
-			{@render showcase(p, i + 4)}
-		{/each}
-		{#if !showAllProjects}
-			<div class="fade">
-				<button class="button frost" onclick={() => (showAllProjects = true)}>Click to see rest of projects</button>
-			</div>
-		{/if}
-	</div>
 </div>
 
 <hr>
