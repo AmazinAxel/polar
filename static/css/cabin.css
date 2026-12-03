@@ -131,17 +131,17 @@ a {
  * (text-shadow would glow the text too), so it is a pseudo-element with a box-shadow, behind the
  * text so descenders cross over it (isolate keeps it above whatever is behind the link).
  * inline-block keeps a link one box, so the bar spans all of it even when it would wrap.
- * Cards and buttons have borders of their own and skip this (not "any class": Svelte gives
+ * Cards, tiles and buttons have borders of their own and skip this (not "any class": Svelte gives
  * every element in a styled component one).
  */
-a:not(.card, .button) {
+a:not(.card, .button, .tile) {
 	position: relative;
 	isolation: isolate;
 	display: inline-block;
 }
 
-a:not(.card, .button):is(:hover, :focus-visible)::after,
-:is(p, li) a:not(.card, .button)::after {
+a:not(.card, .button, .tile):is(:hover, :focus-visible)::after,
+:is(p, li) a:not(.card, .button, .tile)::after {
 	content: '';
 	position: absolute;
 	left: 0;
@@ -219,7 +219,7 @@ hr {
  * never changes color. Disabled controls and text entries (caret is their focus mark) stay plain.
  */
 :focus-visible,
-:is(a, button, .button, select, summary):not(:disabled):hover {
+:is(a, button, .button, select, summary, [role=button]):not(:disabled):hover {
 	outline: var(--b) solid var(--blue2);
 	outline-offset: 0;
 }
@@ -443,6 +443,40 @@ dialog[open]:not(:modal) {
 
 .scene::after {
 	filter: blur(2px);
+}
+
+/*
+ * Tile: an image card, image set with style="--img: url(...)". The image fades down into dark1
+ * so text sits straight on it (no panel inside), faint white border like .frost. No blur, so
+ * nothing bleeds onto neighbours. .tiles lays them out in a grid. Image blocks with a frosted
+ * caption panel are .scene + .caption.frost (the project carousel).
+ */
+.tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+	gap: var(--l);
+}
+
+.tile {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: var(--l);
+	color: inherit;
+	text-decoration: none;
+	background: linear-gradient(#2e3440b3, #2e3440f2), var(--img) center / cover no-repeat, var(--dark1);
+	background-clip: padding-box;
+	border: var(--b) solid #ffffff1c;
+	text-shadow: 0 1px 6px var(--dark1);
+	cursor: pointer;
+}
+
+.tile h3 {
+	margin: 0 0 var(--s);
+}
+
+.tile p {
+	margin: 0;
 }
 
 /* Status borders, for cards and buttons */
