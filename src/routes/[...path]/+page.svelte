@@ -4,14 +4,15 @@
 	import Intro from '#lib/components/Intro.svelte';
 	import { otherShowcases, minecraftServers } from '#lib/config';
 	import { toggleModal, openProject, copyIp } from '#lib/shell.svelte';
+	import { toPath } from '#lib/routes';
 </script>
 
 <style>
 	.scene { display: flex; flex-direction: column; align-items: flex-start; }
 	.scene.right { align-items: flex-end; text-align: right; }
-	.scene h1 { font-size: 3rem; margin: 0; padding: 0; }
-	.scene h2 { font-size: 1rem; font-weight: 400; margin: 0 0 var(--l); padding: 0.35rem 0.1rem; }
-	.group { display: flex; flex-direction: column; gap: calc(var(--l) / 2); margin-top: calc(-1 * var(--b)); padding: var(--l); outline: var(--b) solid #ffffff1c; outline-offset: calc(-1 * var(--b)); }
+	.scene h3 { font-size: 3rem; margin: 0; }
+	.scene p { color: var(--light3); font-size: 1rem; font-weight: 400; margin: 0 0 var(--l); padding: 0.35rem 0.1rem; }
+	.group { display: flex; flex-direction: column; gap: calc(var(--l) / 2); margin-top: calc(-1 * var(--b)); padding: var(--l); outline: var(--b) solid var(--edge); outline-offset: calc(-1 * var(--b)); }
 	.group > .scene { align-self: stretch; }
 	.actions { display: flex; flex-wrap: wrap; gap: var(--b); }
 	.tiles { grid-template-columns: 1fr; } /* one column here; the journal uses the default grid */
@@ -20,13 +21,14 @@
 </style>
 
 {#snippet showcase({ title, description, image }: { title: string; description: string; image: string }, i: number)}
-	<div class="tile" style="--img: url(/media/showcases/{image})" role="button" tabindex="0"
-		onclick={() => openProject(i)} onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), openProject(i))}>
+	<a class="tile" href={toPath({ modal: "project", project: i })} style="--img: url(/media/showcases/{image})"
+		onclick={(e) => { if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); openProject(i); }}>
 		<div><h3>{title}</h3><p>{description}</p></div>
-	</div>
+	</a>
 {/snippet}
 
 <svelte:head><title>Home</title></svelte:head>
+<h1 class="sr-only">Alec (AmazinAxel)</h1>
 <Hero>
 	<Intro/>
 </Hero>
@@ -34,15 +36,15 @@
 <h2 id="mc">Minecraft server projects</h2>
 
 <div class="scene head" style="--img: url(/media/showcases/playboard.avif)">
-	<h1>Playboard</h1>
-	<h2>A platform & community for creators</h2>
+	<h3>Playboard</h3>
+	<p>A platform & community for creators</p>
 	<a class="button frost" href="https://discord.playboardmc.com" target="_blank" rel="noopener noreferrer">Join our Discord server! <Icon name="external"/></a>
 </div>
 <div class="group">
 	{#each minecraftServers as { title, image, description, align, ips, links }}
 		<div class="scene" class:right={align == 'right'} style="--img: url(/media/showcases/{image})">
-			<h1>{title}</h1>
-			<h2>{description}</h2>
+			<h3>{title}</h3>
+			<p>{description}</p>
 			<div class="actions">
 				{#each ips as ip}
 					<button class="frost" onclick={() => copyIp(ip)}>{ip}</button>

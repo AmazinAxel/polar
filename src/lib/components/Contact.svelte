@@ -41,8 +41,8 @@
 	<p>Reach out to <code>@amazinaxel</code> on Discord for a faster response. Include a contact method if you would like a reply.</p>
 	<form method="POST" onsubmit={handleSubmit}>
 		<!-- svelte-ignore a11y_autofocus -->
-		<input type="text" name="title" placeholder="Subject" autofocus/>
-		<textarea name="message" placeholder="Message"></textarea>
+		<input type="text" name="title" placeholder="Subject" aria-label="Subject" autofocus/>
+		<textarea name="message" placeholder="Message" aria-label="Message"></textarea>
 		<Turnstile siteKey="0x4AAAAAAAEGFTl2ESubJ-n9" theme="dark" bind:reset/>
 		<button type="submit" disabled={sending}>{buttonText}</button>
 	</form>
@@ -59,6 +59,5 @@
 
 	textarea {
 		height: 150px;
-		resize: none;
 	}
 </style>
