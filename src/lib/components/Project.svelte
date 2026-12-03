@@ -3,7 +3,11 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import emblaCarouselSvelte from 'embla-carousel-svelte';
 	import type { EmblaCarouselType } from 'embla-carousel';
-	import { otherShowcases } from '#lib/config';
+	import { otherShowcases, thumb } from '#lib/config';
+
+	// Slides are ~70% of the 640px modal: phones get the small copy, sharp screens the full image
+	const sizes = '(max-width: 40rem) 60vw, 448px';
+	const srcset = (src: string) => `${thumb(`showcases/${src}`)} 720w, /media/showcases/${src} 2400w`;
 	import { shell } from '#lib/shell.svelte';
 	import Modal from './Modal.svelte';
 
@@ -21,7 +25,7 @@
 </script>
 
 <!-- A shared project URL: fetch the first image with the HTML, not once the CSS and JS are in -->
-<svelte:head><link rel="preload" as="image" href="/media/showcases/{images[0].src}" fetchpriority="high"></svelte:head>
+<svelte:head><link rel="preload" as="image" imagesrcset={srcset(images[0].src)} imagesizes={sizes} fetchpriority="high"></svelte:head>
 
 <Modal width="640px" label={p.title}>
 	{#snippet top()}
@@ -31,8 +35,8 @@
 				<div class="track">
 					{#each images as img, i}
 						<!-- Same slide as the homepage carousel: blurred halo from --img, framed by .scene -->
-						<div class="scene" style="--img: url(/media/showcases/{img.src})">
-							<img src="/media/showcases/{img.src}" alt={img.description || p.title} loading={i ? 'lazy' : 'eager'}>
+						<div class="scene" style="--img: url({thumb(`showcases/${img.src}`)})">
+							<img src="/media/showcases/{img.src}" srcset={srcset(img.src)} {sizes} alt={img.description || p.title} loading={i ? 'lazy' : 'eager'}>
 							{#if img.description}
 								<div class="caption frost"><p>{img.description}</p></div>
 							{/if}
@@ -60,7 +64,7 @@
 				{#if url}
 					<a class="button" href={url} target="_blank" rel="noopener noreferrer">{#if icon}<Icon name={icon}/> {/if}{label} <Icon name="external"/></a>
 				{:else if modal}
-					<button onclick={() => (shell.modal = modal)}>{#if icon}<Icon name={icon}/> {/if}{label}</button>
+					<button data-modal={modal} onclick={() => (shell.modal = modal)}>{#if icon}<Icon name={icon}/> {/if}{label}</button>
 				{/if}
 			{/each}
 		</nav>

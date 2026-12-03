@@ -2,6 +2,9 @@ import type { ModalName } from '#lib/shell.svelte';
 export type Link = { label: string; url?: string; modal?: Exclude<ModalName, null>; icon?: 'keyboard' | 'source' };
 export type ShowcaseImage = { src: string; description: string };
 
+// Small AVIF copy (scripts/thumbs.sh) of an image under /media, for blurred or darkened backgrounds
+export const thumb = (path: string) => `/media/sm/${path.replace(/\.\w+$/, ".avif")}`;
+
 export type Showcase = {
 	title: string;
 	slug: string;

@@ -3,9 +3,6 @@
 	import Shell from '#lib/components/Shell.svelte';
 	let { data, children } = $props();
 </script>
-<svelte:head>
-	<link rel="stylesheet" href="/css/cabin.css"/>
-</svelte:head>
 
 <a id="skipToContent" href="#content">Skip to content</a>
 <Shell hero={data.hero}/>

@@ -7,7 +7,8 @@
  * Served from amazinaxel.com/css/cabin.css to every site.
  */
 
-/* Fonts: relative to this sheet, so they resolve to amazinaxel.com from any origin */
+/* Fonts: relative to this sheet, so they resolve to amazinaxel.com from any origin.
+   For zero layout shift, also link css/fonts.css after this sheet (inlined faces that replace these) */
 @font-face {
 	font-family: Sora;
 	font-weight: 100 800;
@@ -454,7 +455,7 @@ dialog[open]:not(:modal) {
 }
 
 /*
- * Tile: an image card, image set with style="--img: url(...)". The image is evenly darkened (dark1 at 80%)
+ * Tile: an image card, image set with style="--img: url(...)" or a lazy img.bg (below). The image is evenly darkened (dark1 at 80%)
  * so text sits straight on it (no panel inside), faint white border like .frost. No blur, so
  * nothing bleeds onto neighbours. .tiles lays them out in a grid, --b apart like list rows, so a
  * hover outline exactly fills the gap. Image blocks with a frosted caption panel are
@@ -476,6 +477,31 @@ dialog[open]:not(:modal) {
 	border: var(--b) solid var(--edge);
 	text-shadow: 0 1px 6px var(--dark1);
 	cursor: pointer;
+}
+
+/* Or a lazy image: <img class="bg" loading="lazy" alt=""> first in the tile, fetched only near the
+   viewport. Same look: the image under the text, the 80% tint over the image */
+.tile:has(> img.bg) {
+	position: relative;
+	isolation: isolate;
+}
+
+.tile > img.bg,
+.tile:has(> img.bg)::after {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	height: 100%;
+}
+
+.tile > img.bg {
+	object-fit: cover;
+}
+
+.tile:has(> img.bg)::after {
+	content: '';
+	background: #2e3440cc;
 }
 
 .tile h3 {
