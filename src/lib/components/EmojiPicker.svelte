@@ -38,16 +38,16 @@
 	}
 	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr)); gap: var(--s); max-height: 50vh; overflow-y: auto; }
 	.grid button { font-family: 'Monocraft'; }
-	label { display: flex; align-items: center; gap: var(--m); }
+	.field, label { display: flex; align-items: center; gap: var(--m); }
 </style>
 
 <Modal>
 	{#snippet header()}MC emoji picker{/snippet}
-	<label>
+	<div class="field"><label>
 		Search
-		<input type="text" name="search" bind:this={searchInput} bind:value={query}>
+		<input type="text" name="search" bind:this={searchInput} bind:value={query}></label>
 		<MoreInfo>Search feature only available for some common characters</MoreInfo>
-	</label>
+	</div>
 	<div class="grid">
 		{#each showSearchResults ? results : iconList as icon}
 			<button onclick={copy}>{icon}</button>

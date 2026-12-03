@@ -90,6 +90,6 @@
 	/* Phones: photo above the text */
 	@media (max-width: 40rem) {
 		.intro { flex-direction: column-reverse; align-items: center; }
-		img { width: 10rem; min-height: 0; aspect-ratio: 1; }
+		img { width: 10rem; aspect-ratio: 1; }
 	}
 </style>

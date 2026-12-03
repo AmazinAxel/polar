@@ -6,28 +6,13 @@
 <svelte:head>
 	<link rel="stylesheet" href="/css/cabin.css"/>
 </svelte:head>
-<style>
-	footer {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: var(--m);
-		max-width: 58rem; /* minus two rem for the padding equalization */
-		margin: auto;
-		padding: var(--l);
-		font-size: 0.8rem;
-		color: var(--blue2);
-		background-color: var(--dark2);
-	}
-	footer p { margin: 0; }
-	footer a { height: min-content; }
-</style>
 
+<a id="skipToContent" href="#content">Skip to content</a>
 <Shell hero={data.hero}/>
 
-	<div id="content">
+	<main id="content">
 		{@render children?.()}
-	</div>
+	</main>
 
 	<footer>
 		<div>

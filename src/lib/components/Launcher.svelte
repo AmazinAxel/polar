@@ -70,15 +70,17 @@
 	}
 </script>
 
-<Modal>
+<Modal label="Launcher">
 	{#snippet header()}
 		<!-- svelte-ignore a11y_autofocus -->
-		<input bind:value={query} oninput={() => (selected = 0)} {onkeydown} autofocus spellcheck="false" aria-label="Search"/>
+		<input bind:value={query} oninput={() => (selected = 0)} {onkeydown} autofocus spellcheck="false" aria-label="Search"
+			role="combobox" aria-autocomplete="list" aria-controls="launcherResults" aria-expanded={results.length > 0}
+			aria-activedescendant={results.length ? `launcherResult${selected}` : undefined}/>
 	{/snippet}
 	{#if results.length}
-		<div class="rows">
+		<div class="rows" id="launcherResults" role="listbox" aria-label="Results">
 			{#each results as item, i}
-				<button class:selected={i === selected} onmouseenter={() => (selected = i)} onclick={() => activate(item, false)}>{item.name}</button>
+				<button id="launcherResult{i}" role="option" aria-selected={i === selected} tabindex="-1" class:selected={i === selected} onmouseenter={() => (selected = i)} onclick={() => activate(item, false)}>{item.name}</button>
 			{/each}
 		</div>
 	{/if}
@@ -90,8 +92,6 @@
 		padding: 0;
 		border: 0;
 		background: none;
-		font: inherit;
-		outline: none;
 	}
 
 	.rows {
