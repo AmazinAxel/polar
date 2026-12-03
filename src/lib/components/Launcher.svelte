@@ -91,7 +91,6 @@
 		border: 0;
 		background: none;
 		font: inherit;
-		color: inherit;
 		outline: none;
 	}
 
