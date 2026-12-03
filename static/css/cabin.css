@@ -126,11 +126,11 @@ a {
 }
 
 /*
- * Plain links: underlined on hover, always inside running text. The underline is a bar as wide
- * as the sway/flurry border with the shell's bloom in blue, on the bar only (text-shadow would
- * glow the text too), so it is a pseudo-element with a box-shadow, behind the text so descenders
- * cross over it (isolate keeps it above whatever is behind the link). inline-block keeps a link
- * one box, so the bar spans all of it even when it would wrap.
+ * Plain links: underlined on hover and keyboard focus, always inside running text. The underline
+ * is a bar as wide as the sway/flurry border with the shell's bloom in blue, on the bar only
+ * (text-shadow would glow the text too), so it is a pseudo-element with a box-shadow, behind the
+ * text so descenders cross over it (isolate keeps it above whatever is behind the link).
+ * inline-block keeps a link one box, so the bar spans all of it even when it would wrap.
  * Cards and buttons have borders of their own and skip this (not "any class": Svelte gives
  * every element in a styled component one).
  */
@@ -140,7 +140,7 @@ a:not(.card, .button) {
 	display: inline-block;
 }
 
-a:not(.card, .button):hover::after,
+a:not(.card, .button):is(:hover, :focus-visible)::after,
 :is(p, li) a:not(.card, .button)::after {
 	content: '';
 	position: absolute;
@@ -214,7 +214,12 @@ hr {
 	text-shadow: none;
 }
 
-:focus-visible {
+/*
+ * Hover looks exactly like keyboard focus (tab / arrow keys): the blue2 outline, over a border that
+ * never changes color. Disabled controls and text entries (caret is their focus mark) stay plain.
+ */
+:focus-visible,
+:is(a, button, .button, select, summary):not(:disabled):hover {
 	outline: var(--b) solid var(--blue2);
 	outline-offset: 0;
 }
@@ -293,14 +298,6 @@ button,
 	font-weight: 500;
 	/* the browser's button style sets text-shadow: none; take the body's bloom back */
 	text-shadow: inherit;
-}
-
-button:hover,
-.button:hover,
-button:focus-visible,
-.button:focus-visible {
-	outline: var(--b) solid var(--blue2);
-	outline-offset: 0;
 }
 
 /*

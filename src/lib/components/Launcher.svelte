@@ -78,7 +78,7 @@
 	{#if results.length}
 		<div class="rows">
 			{#each results as item, i}
-				<button class:selected={i === selected} onclick={() => activate(item, false)}>{item.name}</button>
+				<button class:selected={i === selected} onmouseenter={() => (selected = i)} onclick={() => activate(item, false)}>{item.name}</button>
 			{/each}
 		</div>
 	{/if}
