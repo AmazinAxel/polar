@@ -2,9 +2,10 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import Hero from '#lib/components/hero.svelte';
 	import Intro from '#lib/components/Intro.svelte';
-	import { otherShowcases, minecraftServers } from '#lib/config';
+	import { otherShowcases, minecraftServers, thumb } from '#lib/config';
 	import { toggleModal, openProject, copyIp } from '#lib/shell.svelte';
 	import { toPath } from '#lib/routes';
+	import { lazyBg } from '#lib/lazyBg';
 </script>
 
 <style>
@@ -21,8 +22,9 @@
 </style>
 
 {#snippet showcase({ title, description, image }: { title: string; description: string; image: string }, i: number)}
-	<a class="tile" href={toPath({ modal: "project", project: i })} style="--img: url(/media/showcases/{image})"
+	<a class="tile" href={toPath({ modal: "project", project: i })}
 		onclick={(e) => { if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); openProject(i); }}>
+		<img class="bg" src={thumb(`showcases/${image}`)} alt="" loading="lazy" decoding="async">
 		<div><h3>{title}</h3><p>{description}</p></div>
 	</a>
 {/snippet}
@@ -35,14 +37,14 @@
 
 <h2 id="mc">Minecraft server projects</h2>
 
-<div class="scene head" style="--img: url(/media/showcases/playboard.avif)">
+<div class="scene head" use:lazyBg={thumb('showcases/playboard.avif')}>
 	<h3>Playboard</h3>
 	<p>A platform & community for creators</p>
 	<a class="button frost" href="https://discord.playboardmc.com" target="_blank" rel="noopener noreferrer">Join our Discord server! <Icon name="external"/></a>
 </div>
 <div class="group">
 	{#each minecraftServers as { title, image, description, align, ips, links }}
-		<div class="scene" class:right={align == 'right'} style="--img: url(/media/showcases/{image})">
+		<div class="scene" class:right={align == 'right'} use:lazyBg={thumb(`showcases/${image}`)}>
 			<h3>{title}</h3>
 			<p>{description}</p>
 			<div class="actions">
@@ -65,4 +67,4 @@
 </div>
 
 <hr>
-<div class="footer"><a class="button frost" href="https://journal.amazinaxel.com" target="_blank" rel="noopener noreferrer">My Journal <Icon name="external"/></a><button class="contact" onclick={() => toggleModal('contact')}>Contact me</button></div>
+<div class="footer"><a class="button frost" href="https://journal.amazinaxel.com" target="_blank" rel="noopener noreferrer">My Journal <Icon name="external"/></a><button class="contact" data-modal="contact" onclick={() => toggleModal('contact')}>Contact me</button></div>

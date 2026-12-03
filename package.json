@@ -7,7 +7,9 @@
 		"build": "vite build",
 		"preview": "vite preview",
 		"dev": "vite dev",
-		"media": "scripts/optimize-media.sh"
+		"media": "scripts/optimize-media.sh",
+		"thumbs": "scripts/thumbs.sh",
+		"fonts": "scripts/fonts.sh"
 	},
 	"author": "AmazinAxel (Alec)",
 	"license": "UNLICENSED",

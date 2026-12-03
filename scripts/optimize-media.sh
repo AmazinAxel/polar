@@ -23,7 +23,7 @@ retarget() {
 			grep -rlF -- "$tail" "${refs[@]}" | while read -r f; do
 				OLD="$tail" NEW="$newtail" bun -e '
 					const f = process.argv[1], s = await Bun.file(f).text();
-					await Bun.write(f, s.replaceAll(process.env.OLD, process.env.NEW));' "$f"
+					await Bun.write(f, s.replaceAll(process.env.OLD, process.env.NEW));' "$f" </dev/null
 			done
 			return
 		fi
