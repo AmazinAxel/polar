@@ -3,31 +3,8 @@
 	import { replaceState } from '$app/navigation';
 	import { shell, toggleModal, closeModal, clearOldest, invokeOldest, randomHero, notify, resetNotes, type ModalName } from '#lib/shell.svelte';
 	import { fromPath, toPath } from '#lib/routes';
-	import Launcher from './Launcher.svelte';
-	import Keybinds from './Keybinds.svelte';
-	import Contact from './Contact.svelte';
-	import TextConverter from './TextConverter.svelte';
-	import EmojiPicker from './EmojiPicker.svelte';
 	import Notifications from './Notifications.svelte';
-	import Project from './Project.svelte';
-	import Snowboard from './Snowboard.svelte';
-	import { borealis } from '#lib/borealis';
-	import type { Component } from 'svelte';
-
-	// Static imports on purpose: prerendered modal URLs must render the open <dialog> in the HTML
-	const components: Record<Exclude<ModalName, null>, Component<any>> = {
-		launcher: Launcher,
-		keybinds: Keybinds,
-		contact: Contact,
-		textconverter: TextConverter,
-		emojipicker: EmojiPicker,
-		project: Project,
-		snowboard: Snowboard,
-		borealis: Keybinds
-	};
-	const extra: Partial<Record<Exclude<ModalName, null>, object>> = {
-		borealis: { title: 'Borealis keybinds', groups: borealis, width: '640px' }
-	};
+	import { loaded, loadModal } from '#lib/modals.svelte';
 
 	let { hero }: { hero: number } = $props();
 
@@ -48,6 +25,20 @@
 		// keep the query string (it hides the project source button)
 		if (path !== location.pathname) replaceState(path + location.search, {});
 	});
+
+	// Opened from the page: fetch the modal's code (already there for a prerendered modal URL)
+	$effect(() => { if (shell.modal) loadModal(shell.modal); });
+
+	// Fetch a modal's code on intent (hover, focus, touch) on whatever opens it: a link to its URL or a
+	// [data-modal] button. Modals never opened are never downloaded
+	function intent(e: Event) {
+		const el = (e.target as Element).closest?.('a[href], [data-modal]');
+		if (!el) return;
+		const modal = el instanceof HTMLAnchorElement
+			? el.origin === location.origin && fromPath(el.pathname)?.modal
+			: ((el as HTMLElement).dataset.modal as ModalName);
+		if (modal) loadModal(modal);
+	}
 
 	// Back/Forward after a modal was opened: follow the URL (the effect above then finds nothing to do)
 	const onpopstate = () => Object.assign(shell, fromPath(location.pathname) ?? { modal: null });
@@ -94,9 +85,10 @@
 </script>
 
 <svelte:window {onkeydown} {onpopstate}/>
+<svelte:document onpointerover={intent} onfocusin={intent} ontouchstart={intent}/>
 
 <Notifications/>
-{#if shell.modal}
-	{@const Active = components[shell.modal]}
-	<Active {...extra[shell.modal]}/>
+{#if shell.modal && loaded[shell.modal]}
+	{@const { component: Active, props } = loaded[shell.modal]!}
+	<Active {...props}/>
 {/if}

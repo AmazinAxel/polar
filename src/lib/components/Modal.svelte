@@ -2,7 +2,7 @@
 	// flurry's centered card (lib/backgroundSection.rs): a wallpaper header over the content.
 	// A native modal dialog: it takes focus, keeps it inside, dims and disables the page behind.
 	import type { Snippet } from 'svelte';
-	import { heroItems } from '#lib/config';
+	import { heroItems, thumb } from '#lib/config';
 	import { shell, closeModal } from '#lib/shell.svelte';
 
 	// top replaces the wallpaper header (e.g. a gallery); width widens the card for big content
@@ -35,7 +35,7 @@
 		{#if top}
 			{@render top()}
 		{:else if header}
-			<div class="scene" {id} style="--img: url(/media/herobanners/{image})">
+			<div class="scene" {id} style="--img: url({thumb(`herobanners/${image}`)})">
 				{@render header()}
 			</div>
 		{/if}
