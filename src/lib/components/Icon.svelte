@@ -15,10 +15,7 @@
 		down: 'M8 15L1 8L2.4142 6.5858L7 11.1716V1H9V11.1716L13.5858 6.5858L15 8Z',
 	};
 </script>
-<style>
-	svg { width: 1em; height: 1em; vertical-align: -0.125em; filter: drop-shadow(0 0 8px color-mix(in srgb, currentColor 60%, transparent)); }
-</style>
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+<svg class="glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
 	<path fill-rule="evenodd" d={d[name]}/>
 </svg>

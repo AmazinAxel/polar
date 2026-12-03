@@ -53,41 +53,42 @@
 </script>
 <style>
 	label, .row { display: flex; align-items: center; gap: var(--m); margin: var(--m) 0; }
+	.row > label { margin: 0; }
 	.inputs { display: flex; flex-direction: column; align-items: center; gap: var(--s); }
-	textarea { width: 100%; height: 120px; resize: none; }
+	textarea { height: 120px; }
 	input[type="range"] { width: 60px; }
 </style>
 
 <Modal>
 	{#snippet header()}MC small text converter{/snippet}
-	<label>
+	<div class="row"><label>
 		<input type="checkbox" bind:checked={textType} onchange={() => convertText()}>
-		Use alternate text style
+		Use alternate text style</label>
 		<MoreInfo>
 			<img src="/media/tools/textconverter/texttypepreview.avif" alt="Shows difference between the text type function">
 		</MoreInfo>
-	</label>
+	</div>
 
 	<div class="row">
 		Subscript
 		<MoreInfo>
 			<img src="/media/tools/textconverter/subtext-demo.avif" alt="Subscript text demo">
 		</MoreInfo>
-		<input type="range" min="1" bind:value={scriptType} max="3" oninput={() => convertText()}>
+		<input type="range" aria-label="Text position" aria-valuetext={["Subscript", "Normal", "Superscript"][scriptType - 1]} min="1" bind:value={scriptType} max="3" oninput={() => convertText()}>
 		Superscript
 		<MoreInfo>
 			<img src="/media/tools/textconverter/supertext-demo.avif" alt="Superscript text demo">
 		</MoreInfo>
 	</div>
-	<label>
+	<div class="row"><label>
 		<input type="checkbox" bind:checked={autoCopy}>
-		Auto copy small text on change
+		Auto copy small text on change</label>
 		<MoreInfo>This may spam your clipboard history</MoreInfo>
-	</label>
+	</div>
 
 	<div class="inputs">
-		<textarea bind:this={inputArea} bind:value={inputText} oninput={() => convertText()} placeholder="Normal text"></textarea>
+		<textarea bind:this={inputArea} bind:value={inputText} oninput={() => convertText()} placeholder="Normal text" aria-label="Normal text"></textarea>
 		<Icon name="down"/>
-		<textarea bind:value={outputText} oninput={() => convertText(false)} placeholder="Small text"></textarea>
+		<textarea bind:value={outputText} oninput={() => convertText(false)} placeholder="Small text" aria-label="Small text"></textarea>
 	</div>
 </Modal>

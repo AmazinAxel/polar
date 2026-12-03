@@ -1,16 +1,20 @@
 <script lang="ts">
 	import { shell, dismiss, touch } from '#lib/shell.svelte';
 
+	// Always open (an empty stack takes no space), so the live region below stays rendered and
+	// announces. Re-raised only when a modal opens or closes, so notes stay above the dialog
 	const raise = (el: HTMLElement) => {
-		// re-raise when notes or the open modal change, so notes stay above a dialog
-		shell.notes.length; shell.modal;
-		if (!shell.notes.length) return;
+		shell.modal;
 		el.hidePopover();
 		el.showPopover();
 	};
+
+	const last = $derived(shell.notes.at(-1));
 </script>
 
 <div class="stack" popover="manual" {@attach raise}>
+	<!-- Screen readers hear each new note; keyed so a repeat ("IP copied" twice) is read again -->
+	<div class="sr-only" role="status">{#key last?.id}{last ? `${last.summary}. ${last.body ?? ''}` : ''}{/key}</div>
 	{#each shell.notes as n (n.id)}
 		<div class="note">
 			<button class="close" aria-label="Close notification" onclick={() => dismiss(n.id)}>×</button>
@@ -25,7 +29,7 @@
 			{/if}
 			{#if n.tip}
 				<hr class="tip" />
-				<p class="tip" style="color: var(--light3); opacity: 0.8;">
+				<p class="tip dim">
 					You can press <code>c</code> to hide this notification{#if n.actions[0]}{' '}or <code>m</code> to use the button{/if} just like in Flurry!!
 				</p>
 			{/if}
@@ -49,7 +53,25 @@
 		z-index: 10;
 	}
 
-	.close { display: none; }
+	.close {
+		position: absolute;
+		top: 5px;
+		right: 5px;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--blue2);
+		font-size: calc(var(--l) * 2);
+		line-height: 44px;
+		text-align: center;
+	}
+
+	/* With a mouse, c clears notes: the × stays hidden but reachable, shown on keyboard focus */
+	@media not (pointer: coarse) {
+		.close:not(:focus-visible) { clip-path: inset(50%); }
+	}
 
 	@media (pointer: coarse) and (min-width: 40rem) {
 		.stack { inset: auto 0 0 auto; }
@@ -61,24 +83,7 @@
 
 	@media (pointer: coarse) {
 		.tip { display: none; }
-		.close {
-			display: block;
-			position: absolute;
-			top: 5px;
-			right: 5px;
-			width: 44px;
-			height: 44px;
-			padding: 0;
-			border: 0;
-			background: none;
-			color: var(--blue2);
-			font-size: calc(var(--l) * 2);
-			line-height: 44px;
-			text-align: center;
-			cursor: pointer;
-		}
 	}
-
 	hr.tip { margin: 0.5rem 0; }
 
 	.note {
@@ -114,7 +119,6 @@
 	}
 
 	.actions button:disabled {
-		color: inherit;
 		opacity: 1;
 	}
 </style>

@@ -6,7 +6,9 @@
 	import { shell, closeModal } from '#lib/shell.svelte';
 
 	// top replaces the wallpaper header (e.g. a gallery); width widens the card for big content
-	let { header, top, children, width = '500px' }: { header?: Snippet; top?: Snippet; children?: Snippet; width?: string } = $props();
+	// label names the dialog when there's no text header (a search box, a gallery)
+	let { header, top, children, width = '500px', label }: { header?: Snippet; top?: Snippet; children?: Snippet; width?: string; label?: string } = $props();
+	const id = $props.id();
 	const image = $derived(heroItems[shell.hero].image);
 
 	// Rendered open so a prerendered modal URL paints with it before any JS; then made modal
@@ -20,6 +22,8 @@
 <dialog
 	open
 	{@attach open}
+	aria-label={label}
+	aria-labelledby={!label && !top && header ? id : undefined}
 	onclose={(e) => !e.currentTarget.open && closeModal()}
 	oncancel={(e) => { e.preventDefault(); closeModal(); }}
 	onclick={(e) => e.target === e.currentTarget && closeModal()}
@@ -31,7 +35,7 @@
 		{#if top}
 			{@render top()}
 		{:else if header}
-			<div class="scene" style="--img: url(/media/herobanners/{image})">
+			<div class="scene" {id} style="--img: url(/media/herobanners/{image})">
 				{@render header()}
 			</div>
 		{/if}
@@ -40,35 +44,6 @@
 </dialog>
 
 <style>
-	form { position: absolute; top: var(--s); right: var(--s); z-index: 1; margin: 0; }
-
-	.x {
-		width: 2rem;
-		height: 2rem;
-		padding: 0;
-		border: 0;
-		background: none;
-		color: var(--light3);
-		font-size: calc(var(--l) * 1.5);
-		line-height: 2rem;
-		text-align: center;
-		opacity: 0.7;
-		cursor: pointer;
-	}
-	.x:hover, .x:focus-visible { opacity: 1; }
-
-	.body {
-		display: flex;
-		flex-direction: column;
-		gap: var(--m);
-		padding: var(--l);
-	}
-
-	/* The header row: Sora 700 in light3 */
-	.scene {
-		padding: 48px var(--m) 48px var(--l);
-		font-size: 24px;
-		font-weight: 700;
-		color: var(--light3);
-	}
+	/* Close button (.x), header .scene and .body: cabin. The header leaves room for the × */
+	.scene { padding-right: var(--m); }
 </style>
