@@ -448,13 +448,14 @@ dialog[open]:not(:modal) {
 /*
  * Tile: an image card, image set with style="--img: url(...)". The image is evenly darkened (dark1 at 80%)
  * so text sits straight on it (no panel inside), faint white border like .frost. No blur, so
- * nothing bleeds onto neighbours. .tiles lays them out in a grid. Image blocks with a frosted
- * caption panel are .scene + .caption.frost (the project carousel).
+ * nothing bleeds onto neighbours. .tiles lays them out in a grid, --b apart like list rows, so a
+ * hover outline exactly fills the gap. Image blocks with a frosted caption panel are
+ * .scene + .caption.frost (the project carousel).
  */
 .tiles {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
-	gap: var(--l);
+	gap: var(--b);
 }
 
 .tile {
