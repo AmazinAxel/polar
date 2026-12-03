@@ -1,6 +1,8 @@
 /*
  * cabin.css - the flurry shell's look, for the web.
- * Values come from flurry's lib/style.rs and lib/backgroundSection.rs:
+ * cabin IS flurry's styling, not a look inspired by it: every rule mirrors a flurry widget, and
+ * pages use these rules as-is rather than restyling them (layout only).
+ * Values come from flurry's lib/style.rs, lib/backgroundSection.rs and widgets/osd/osd.rs:
  * keep them in sync when the shell changes.
  * Served from amazinaxel.com/css/cabin.css to every site.
  */
@@ -92,13 +94,17 @@ html {
 	padding: var(--l);
 }
 
-/* Typography */
+/*
+ * Typography: the web's headings. The shell has no plain-card title (its form header is the
+ * 32px wallpaper header, .scene); card titles are h2 as-is.
+ */
 h1,
 h2,
 h3 {
 	color: var(--light3);
 	font-weight: 700;
-	line-height: 1.2;
+	/* Sora's own line height, as the shell lays out every label */
+	line-height: normal;
 	margin: var(--l) 0 var(--m);
 }
 
@@ -213,18 +219,72 @@ hr {
 	outline-offset: 0;
 }
 
-/* Controls: square, translucent fill, dark border */
+/*
+ * Controls (style.rs button, searchDialog.rs plain_entry): square, white 4% fill, dark4 border,
+ * --m padding, Sora's own line height (not the body's 1.5), so a one-line button or field is
+ * 42px tall like the shell's (20 + 2 * 8 + 2 * 3).
+ */
 button,
 .button,
 input,
 select,
 textarea {
 	font: inherit;
+	line-height: normal;
 	color: inherit;
 	background: var(--glass);
 	border: var(--b) solid var(--dark4);
 	border-radius: 0;
 	padding: var(--m);
+}
+
+/*
+ * Text entries (Graphite entry): text and placeholder both white at 70%, and no focus outline,
+ * the caret is the focus mark (the shell's entries never draw one).
+ */
+input,
+textarea {
+	color: #ffffffb3;
+}
+
+::placeholder {
+	color: #ffffffb3;
+	opacity: 1;
+}
+
+:is(input, textarea):focus-visible {
+	outline: none;
+}
+
+textarea {
+	display: block;
+	width: 100%;
+	resize: none;
+}
+
+/* Number fields: no spinners (Firefox's and WebKit's); the shell's entries have none */
+input[type=number] {
+	appearance: textfield;
+}
+
+input::-webkit-inner-spin-button,
+input::-webkit-outer-spin-button {
+	appearance: none;
+	margin: 0;
+}
+
+/*
+ * Select: a button with flurry's chevron icon (16 grid, 2 thick, 45deg, light1) in place of the
+ * native arrow; its list in dark1.
+ */
+select {
+	appearance: none;
+	padding-right: calc(16px + 2 * var(--m));
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23eceff4' d='M1 5.4142L2.4142 4L8 9.5858L13.5858 4L15 5.4142L8 12.4142Z'/%3E%3C/svg%3E") right var(--m) center / 16px no-repeat, var(--glass);
+}
+
+option {
+	background: var(--dark1);
 }
 
 button,
@@ -243,7 +303,11 @@ button:focus-visible,
 	outline-offset: 0;
 }
 
-/* Active or selected item */
+/*
+ * Active or pressed item (style.rs button_active): blue3 fill, blue3 border. Pages don't recolor
+ * this. A list's keyboard-selected row is a different state: the focus outline (blue2), as in
+ * searchDialog.rs.
+ */
 .active,
 [aria-pressed=true] {
 	background: var(--blue3);
@@ -255,12 +319,69 @@ button:focus-visible,
 	cursor: default;
 }
 
-/* Card: the shell's widget background */
+/*
+ * Card: the shell's widget background (style.rs widget_background: dark1, --l padding).
+ * Border follows sway's window colors (borealis sway.nix): dark4 like an unfocused window,
+ * blue3 like the focused one. The shell's popups are blue3 because each is the one focused
+ * surface; a page of cards has one at most, marked .focused (the card with live activity, e.g. a
+ * running job). Modals are always focused (dialog below).
+ */
 .card {
 	background: var(--dark1);
 	padding: var(--l);
 	margin: var(--l) 0;
-	border: var(--b) solid #ffffff1c;
+	border: var(--b) solid var(--dark4);
+}
+
+.card.focused {
+	border-color: var(--blue3);
+}
+
+/*
+ * Rows of controls, the shell's spacing: buttons side by side --s apart (notifications.rs action
+ * buttons), list rows stacked --b apart (searchDialog.rs). Never sharing a border: the shell
+ * has no joined (segmented) buttons; a choice of options is a row of buttons, the chosen one
+ * pressed. .buttons is the side-by-side row.
+ */
+.buttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--s);
+}
+
+/*
+ * Progress: flurry's levelbar as the OSD draws it (widgets/osd/osd.rs osd_bar, ui/node.rs levelbar).
+ * Use a plain <progress value max>, nothing else to style.
+ *   - trough: blue2, padded 3px (--b) on every side; here that padding is a blue2 border
+ *   - filled part: blue2, the same color as the trough, so it merges into the frame and only the
+ *     empty part reads as inset
+ *   - empty part: light3
+ *   - height: 24px including the frame (the OSD stretches the bar to its 24px icon), inner 18px
+ *   - width: whatever the layout gives it (the OSD's is a fixed 400px)
+ *   - square, no bloom, no transition (the shell repaints the value as it changes)
+ * appearance: none plus both engines' pseudo-elements, or the browser draws its own bar.
+ */
+progress {
+	appearance: none;
+	display: block;
+	width: 100%;
+	height: 24px;
+	border: var(--b) solid var(--blue2);
+	border-radius: 0;
+	background: var(--light3);
+}
+
+progress::-webkit-progress-bar {
+	background: var(--light3);
+}
+
+progress::-webkit-progress-value {
+	background: var(--blue2);
+}
+
+progress::-moz-progress-bar {
+	background: var(--blue2);
 }
 
 /*

@@ -1,5 +1,6 @@
 // Borealis (NixOS config) keybinds, grouped by where they apply.
-// Sources: home-manager/sway/keybinds.nix, apps/tmux.nix, apps/helix.nix, apps/yazi.nix, apps/zen.nix
+// Sources: home-manager/sway/keybinds.nix, apps/tmux.nix, apps/helix.nix, apps/yazi.nix, apps/zen.nix, apps/claude.nix
+// Claude Code defaults: https://code.claude.com/docs/en/keybindings
 
 import type { Group } from '#lib/components/Keybinds.svelte';
 
@@ -138,6 +139,64 @@ export const borealis: Group[] = [
 		binds: [
 			['C', 'Compress'],
 			['M s', 'SSHFS mounts']
+		]
+	}, {
+		name: 'Claude Code',
+		binds: [
+			['Ctrl+N', 'New session (/clear)'],
+			['Ctrl+B', 'Side question (/btw)'],
+			['Ctrl+F', 'Compact the context (/compact)'],
+			['Ctrl+Y', 'Resume a session (/resume)'],
+			['Ctrl+Q', 'Cycle permission modes'],
+			['Ctrl+P', 'Model picker'],
+			['Enter', 'Send'],
+			['Ctrl+J', 'Newline'],
+			['Ctrl+Enter / Ctrl+X Ctrl+S', 'Send queued messages now'],
+			['Ctrl+X Enter', 'Queue the message'],
+			['Esc', 'Cancel input / stop Claude'],
+			['Esc Esc', 'Rewind'],
+			['Ctrl+C', 'Interrupt'],
+			['Ctrl+D', 'Exit (press twice)'],
+			['Ctrl+L', 'Redraw the screen'],
+			['Ctrl+_', 'Undo'],
+			['Ctrl+G / Ctrl+X Ctrl+E', 'Edit in $EDITOR'],
+			['Ctrl+S', 'Stash the prompt'],
+			['Ctrl+V', 'Paste image'],
+			['Ctrl+R', 'Search history'],
+			['Up / Down', 'Previous / next prompt'],
+			['Ctrl+T', 'Toggle the task list'],
+			['Ctrl+O', 'Toggle the transcript'],
+			['Ctrl+B', 'Background the running task'],
+			['Ctrl+X Ctrl+K', 'Stop all background agents (press twice)'],
+			['Ctrl+X Ctrl+A', 'Collapse / expand the band above the prompt'],
+			['Ctrl+X Tab', 'Focus the band above the prompt'],
+			['Ctrl+X B', 'Diff panel: cycle comparison base'],
+			['Tab', 'Accept autocomplete'],
+			['! / /', 'Shell mode / commands'],
+			['@', 'Mention a file']
+		]
+	}, {
+		name: 'Claude Code dialogs',
+		binds: [
+			['Enter / Esc', 'Confirm / decline'],
+			['Up Down / j k', 'Move in lists'],
+			['Space', 'Toggle option'],
+			['Shift+Tab', 'Allow for the session (permission prompt)'],
+			['Model picker: ← / →', 'Effort down / up'],
+			['Model picker: S', 'This session only'],
+			['Transcript: Ctrl+E', 'Show all'],
+			['Transcript: Q / Esc', 'Exit'],
+			['History search: Ctrl+R', 'Next match'],
+			['History search: Ctrl+S', 'Cycle scope'],
+			['Footer: ← → ↑ ↓ / Enter', 'Select / open item'],
+			['Footer: X', 'Stop the selected agent'],
+			['Fullscreen: PgUp / PgDn', 'Scroll half a page'],
+			['Fullscreen: Ctrl+Home / End', 'Jump to top / bottom'],
+			['Fullscreen: Ctrl+Shift+C', 'Copy selection'],
+			['Agents: Ctrl+F', 'Find sessions'],
+			['Agents: Ctrl+R', 'Rename session'],
+			['Agents: Ctrl+T', 'Pin session'],
+			['Agents: Ctrl+S', 'Switch grouping']
 		]
 	}
 ];
