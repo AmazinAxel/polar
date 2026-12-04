@@ -67,4 +67,4 @@
 </div>
 
 <hr>
-<div class="footer"><a class="button frost" href="https://journal.amazinaxel.com" target="_blank" rel="noopener noreferrer">My Journal <Icon name="external"/></a><button class="contact" data-modal="contact" onclick={() => toggleModal('contact')}>Contact me</button></div>
+<div class="footer"><a class="button" href="https://journal.amazinaxel.com" target="_blank" rel="noopener noreferrer">My Journal <Icon name="external"/></a><button class="contact" data-modal="contact" onclick={() => toggleModal('contact')}>Contact me</button></div>
