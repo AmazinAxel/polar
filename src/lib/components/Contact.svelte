@@ -43,7 +43,7 @@
 		<!-- svelte-ignore a11y_autofocus -->
 		<input type="text" name="title" placeholder="Subject" aria-label="Subject" autofocus/>
 		<textarea name="message" placeholder="Message" aria-label="Message"></textarea>
-		<Turnstile siteKey="0x4AAAAAAAEGFTl2ESubJ-n9" theme="dark" bind:reset/>
+		<div class="captcha"><Turnstile siteKey="0x4AAAAAAAEGFTl2ESubJ-n9" theme="dark" appearance="interaction-only" bind:reset/></div>
 		<button type="submit" disabled={sending}>{buttonText}</button>
 	</form>
 </Modal>
@@ -55,6 +55,11 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--m);
+	}
+
+	.captcha {
+		display: flex;
+		justify-content: center;
 	}
 
 	textarea {

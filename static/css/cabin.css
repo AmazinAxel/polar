@@ -502,7 +502,8 @@ dialog[open]:not(:modal) {
 }
 
 /* Or a lazy image: <img class="bg" loading="lazy" alt=""> first in the tile, fetched only near the
-   viewport. Same look: the image under the text, the 80% tint over the image */
+   viewport. Same look: the image under the text, the 80% tint over the image. Cover and tint reach
+   under the border, so the translucent --edge ring shows the grayed cover, same as a --img tile */
 .tile:has(> img.bg) {
 	position: relative;
 	isolation: isolate;
@@ -511,10 +512,12 @@ dialog[open]:not(:modal) {
 .tile > img.bg,
 .tile:has(> img.bg)::after {
 	position: absolute;
-	inset: 0;
+	inset: auto;
+	top: calc(-1 * var(--b));
+	left: calc(-1 * var(--b));
 	z-index: -1;
-	width: 100%;
-	height: 100%;
+	width: calc(100% + 2 * var(--b));
+	height: calc(100% + 2 * var(--b));
 }
 
 .tile > img.bg {
@@ -524,6 +527,8 @@ dialog[open]:not(:modal) {
 .tile:has(> img.bg)::after {
 	content: '';
 	background: #2e3440cc;
+	/* The tile's own border paints under its z-index:-1 cover, so the ring is redrawn on the tint layer */
+	box-shadow: inset 0 0 0 var(--b) var(--edge);
 }
 
 .tile h3 {
