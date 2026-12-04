@@ -81,6 +81,10 @@ body {
 	font: 16px/1.5 Sora, sans-serif;
 	text-shadow: 0 0 8px color-mix(in srgb, currentColor 60%, transparent);
 	-webkit-font-smoothing: antialiased;
+	/* At least a screen tall, a column whose #content grows: the footer sits at the bottom on short pages */
+	display: flex;
+	flex-direction: column;
+	min-height: 100dvh;
 }
 
 /* Canvas behind body: only visible on overscroll below the footer */
@@ -90,8 +94,10 @@ html {
 
 /* Page column, shared by every site */
 #content {
+	flex-grow: 1;
+	width: 100%; /* Auto side margins in a flex column would shrink it to its content */
 	max-width: 60rem;
-	margin: auto;
+	margin: 0 auto;
 	padding: var(--l);
 }
 
@@ -142,7 +148,7 @@ a:not(.card, .button, .tile) {
 }
 
 a:not(.card, .button, .tile):is(:hover, :focus-visible)::after,
-:is(p, li) a:not(.card, .button, .tile)::after {
+:is(p, li, figcaption) a:not(.card, .button, .tile)::after {
 	content: '';
 	position: absolute;
 	left: 0;
@@ -153,6 +159,11 @@ a:not(.card, .button, .tile):is(:hover, :focus-visible)::after,
 	background: var(--blue3);
 	box-shadow: 0 0 8px #81a1c199;
 	/* blue2 at 60%, like the text bloom */
+}
+
+/* Links in running text are blue1, a step lighter than their blue3 bar, so they read as links before hover (9:1 on dark1) */
+:is(p, li, figcaption) a:not(.card, .button, .tile) {
+	color: var(--blue1);
 }
 
 img,
@@ -614,8 +625,9 @@ footer {
 	justify-content: space-between;
 	gap: var(--m);
 	/* #content's 60rem minus its padding, so the text lines up with the page's */
+	width: 100%; /* body is a flex column (see body) */
 	max-width: 58rem;
-	margin: auto;
+	margin: 0 auto;
 	padding: var(--l);
 	font-size: 0.8rem;
 	color: var(--blue1);
@@ -639,46 +651,6 @@ footer a {
 /* Error border, for cards and buttons */
 .error {
 	border-color: var(--red);
-}
-
-/*
- * Journal entry styling: the journal site links this file.
- */
-
-/* Heading anchors (the journal wraps every heading in .ribbonAnchor) */
-.ribbonAnchor :is(h1, h2, h3)::before {
-	content: '# ';
-	color: var(--blue3);
-}
-
-/* Images inside entries */
-.smallImg {
-	width: 50%;
-	margin: auto;
-}
-
-.imageCaption {
-	margin-top: 0;
-	text-align: center;
-	font-style: italic;
-	color: var(--light3);
-}
-
-.imgSideBySide {
-	display: flex;
-	align-items: center;
-	gap: var(--m);
-}
-
-.imgSideBySide p {
-	flex: 1;
-	margin: 0;
-}
-
-@media (max-width: 750px) {
-	.smallImg {
-		width: 100%;
-	}
 }
 
 /* Read by screen readers, never drawn */
