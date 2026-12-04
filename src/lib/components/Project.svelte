@@ -27,7 +27,7 @@
 <!-- A shared project URL: fetch the first image with the HTML, not once the CSS and JS are in -->
 <svelte:head><link rel="preload" as="image" imagesrcset={srcset(images[0].src)} imagesizes={sizes} fetchpriority="high"></svelte:head>
 
-<Modal width="640px" label={p.title}>
+<Modal label={p.title}>
 	{#snippet top()}
 		<div class="gallery">
 			<div class="viewport" use:emblaCarouselSvelte={{ options: { loop: images.length > 1, watchSlides: false }, plugins: [] }}

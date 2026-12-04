@@ -4,7 +4,7 @@
 	import { shell, toggleModal, closeModal, clearOldest, invokeOldest, randomHero, notify, resetNotes, type ModalName } from '#lib/shell.svelte';
 	import { fromPath, toPath } from '#lib/routes';
 	import Notifications from './Notifications.svelte';
-	import { loaded, loadModal } from '#lib/modals.svelte';
+	import { modalComponents } from '#lib/modals';
 
 	let { hero }: { hero: number } = $props();
 
@@ -26,19 +26,6 @@
 		if (path !== location.pathname) replaceState(path + location.search, {});
 	});
 
-	// Opened from the page: fetch the modal's code (already there for a prerendered modal URL)
-	$effect(() => { if (shell.modal) loadModal(shell.modal); });
-
-	// Fetch a modal's code on intent (hover, focus, touch) on whatever opens it: a link to its URL or a
-	// [data-modal] button. Modals never opened are never downloaded
-	function intent(e: Event) {
-		const el = (e.target as Element).closest?.('a[href], [data-modal]');
-		if (!el) return;
-		const modal = el instanceof HTMLAnchorElement
-			? el.origin === location.origin && fromPath(el.pathname)?.modal
-			: ((el as HTMLElement).dataset.modal as ModalName);
-		if (modal) loadModal(modal);
-	}
 
 	// Back/Forward after a modal was opened: follow the URL (the effect above then finds nothing to do)
 	const onpopstate = () => Object.assign(shell, fromPath(location.pathname) ?? { modal: null });
@@ -85,10 +72,9 @@
 </script>
 
 <svelte:window {onkeydown} {onpopstate}/>
-<svelte:document onpointerover={intent} onfocusin={intent} ontouchstart={intent}/>
 
 <Notifications/>
-{#if shell.modal && loaded[shell.modal]}
-	{@const { component: Active, props } = loaded[shell.modal]!}
+{#if shell.modal}
+	{@const { component: Active, props } = modalComponents[shell.modal]}
 	<Active {...props}/>
 {/if}

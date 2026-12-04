@@ -5,9 +5,9 @@
 	import { heroItems, thumb } from '#lib/config';
 	import { shell, closeModal } from '#lib/shell.svelte';
 
-	// top replaces the wallpaper header (e.g. a gallery); width widens the card for big content
+	// top replaces the wallpaper header (e.g. a gallery)
 	// label names the dialog when there's no text header (a search box, a gallery)
-	let { header, top, children, width = '500px', label }: { header?: Snippet; top?: Snippet; children?: Snippet; width?: string; label?: string } = $props();
+	let { header, top, children, label }: { header?: Snippet; top?: Snippet; children?: Snippet; label?: string } = $props();
 	const id = $props.id();
 	const image = $derived(heroItems[shell.hero].image);
 
@@ -27,10 +27,7 @@
 	onclose={(e) => !e.currentTarget.open && closeModal()}
 	oncancel={(e) => { e.preventDefault(); closeModal(); }}
 	onclick={(e) => e.target === e.currentTarget && closeModal()}
-	style="width: min({width}, calc(100vw - 2 * var(--l)))"
 >
-	<!-- Works without JS: closes the dialog natively, then the close event syncs shell state -->
-	<form method="dialog"><button class="x" aria-label="Close">×</button></form>
 	<div class="body">
 		{#if top}
 			{@render top()}
@@ -43,7 +40,3 @@
 	</div>
 </dialog>
 
-<style>
-	/* Close button (.x), header .scene and .body: cabin. The header leaves room for the × */
-	.scene { padding-right: var(--m); }
-</style>

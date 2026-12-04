@@ -1,43 +1,34 @@
 <script lang="ts">
 	import Fuse from 'fuse.js';
-	import { browser } from '$app/env';
+	import { page } from '$app/state';
 	import { otherShowcases, minecraftServers, launcherDefaults } from '#lib/config';
-	import { closeModal, toggleModal, openProject, randomHero, copyIp } from '#lib/shell.svelte';
+	import { closeModal, toggleModal, openProject, randomHero } from '#lib/shell.svelte';
 	import Modal from './Modal.svelte';
+	import Icon from './Icon.svelte';
 
-	type Item = { name: string; run: (newTab: boolean) => void };
+	// external: opens in a new tab, marked with the external arrow
+	type Item = { name: string; run: (newTab: boolean) => void; external?: boolean };
 
 	const open = (url: string) => () => window.open(url, '_blank', 'noopener');
 
-	const onPage = (): Item[] => !browser ? [] : [
-		...[...document.querySelectorAll<HTMLElement>('#content h2')].map((h) => ({
-			name: 'Go to ' + h.textContent!.trim(),
-			run: () => h.scrollIntoView()
-		})),
-		...[...document.querySelectorAll<HTMLElement>('#content a[href], #content button')].map((el) => ({
-			name: (el.getAttribute('aria-label') ?? el.textContent ?? '').trim(),
-			run: (newTab: boolean) => (newTab && el instanceof HTMLAnchorElement ? open(el.href)() : el.click())
-		}))
-	];
-
 	const items: Item[] = $derived([
-		{ name: 'Top of the page', run: () => window.scrollTo(0, 0) },
-		{ name: 'Contact', run: () => toggleModal('contact') },
+		{ name: 'Go to Minecraft server projects', run: () => document.getElementById('mc')?.scrollIntoView() },
+		{ name: 'Go to my other projects', run: () => document.getElementById('projects')?.scrollIntoView() },
+		{ name: 'Contact me', run: () => toggleModal('contact') },
 		{ name: 'MC small text converter', run: () => toggleModal('textconverter') },
 		{ name: 'MC emoji picker', run: () => toggleModal('emojipicker') },
-		{ name: 'Journal', run: open('https://journal.amazinaxel.com') },
-		{ name: 'Site source', run: open('https://github.com/AmazinAxel/site') },
+		{ name: 'My journal', run: open('https://journal.amazinaxel.com'), external: true },
+		{ name: 'Site source', run: open('https://github.com/AmazinAxel/site'), external: true },
+		{ name: 'Playboard Discord server', run: open('https://discord.playboardmc.com'), external: true },
 		...otherShowcases.map((p, i) => ({ name: p.title, run: () => openProject(i) })),
-		...minecraftServers.flatMap((s) => [
-			...s.ips.map((ip) => ({ name: `${s.title}: copy ${ip}`, run: () => copyIp(ip) })),
-			...s.links.map((l) => ({ name: `${s.title}: ${l.label}`, run: open(l.href) }))
-		]),
+		...minecraftServers.flatMap((s) =>
+			s.links.map((l) => ({ name: l.launcher, run: open(l.href), external: true }))),
 		{ name: 'Random wallpaper', run: randomHero },
-		{ name: 'Keybinds', run: () => toggleModal('keybinds') },
+		{ name: 'Site keybinds', run: () => toggleModal('keybinds') },
 		{ name: 'Borealis keybinds', run: () => toggleModal('borealis') },
-		{ name: 'Snowboard', run: () => toggleModal('snowboard') },
-		...onPage()
-	].filter((i) => i.name));
+		{ name: 'Snowboard keyboard layout', run: () => toggleModal('snowboard') },
+		...(page.data.journal as { title: string; url: string }[]).map((e) => ({ name: e.title, run: open(e.url), external: true })),
+	]);
 
 	const fuse = $derived(new Fuse(items, { keys: ['name'], threshold: 0.4 }));
 
@@ -80,7 +71,7 @@
 	{#if results.length}
 		<div class="rows" id="launcherResults" role="listbox" aria-label="Results">
 			{#each results as item, i}
-				<button id="launcherResult{i}" role="option" aria-selected={i === selected} tabindex="-1" class:selected={i === selected} onmouseenter={() => (selected = i)} onclick={() => activate(item, false)}>{item.name}</button>
+				<button id="launcherResult{i}" role="option" aria-selected={i === selected} tabindex="-1" class:selected={i === selected} onmouseenter={() => (selected = i)} onclick={() => activate(item, false)}>{item.name}{#if item.external}{" "}<Icon name="external"/>{/if}</button>
 			{/each}
 		</div>
 	{/if}

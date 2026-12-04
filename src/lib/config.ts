@@ -17,9 +17,9 @@ export type Showcase = {
 };
 
 export const launcherDefaults: string[] = [
-	'Keybinds',
+	'Site keybinds',
 	'Borealis keybinds',
-	'Journal',
+	'My journal',
 	'MC small text converter',
 	'MC emoji picker'
 ];
@@ -127,14 +127,15 @@ export const minecraftServers = [
 		description: 'Murder mystery with a ton of roles',
 		align: 'left',
 		ips: ['nocturn.minekeep.gg'],
-		links: [{ href: 'https://discord.nocturnmc.net', label: 'Discord' }]
+		// launcher: the link's name in the launcher, where the server title isn't next to it
+		links: [{ href: 'https://discord.nocturnmc.net', label: 'Discord', launcher: 'Nocturn Discord server' }]
 	}, {
 		title: 'Permafrost',
 		image: 'permafrost.avif',
 		description: 'Hardcore survival in a snowy tundra',
 		align: 'right',
 		ips: [],
-		links: [{ href: 'https://permafrostmc.com', label: 'In closed alpha' }]
+		links: [{ href: 'https://permafrostmc.com', label: 'In closed alpha', launcher: 'Permafrost website' }]
 	}
 ];
 
