@@ -426,6 +426,11 @@ dialog::backdrop {
 	background: var(--frost);
 }
 
+/* With nothing focusable inside, showModal() focuses the dialog itself: no outline, it has its border */
+dialog:focus-visible {
+	outline: none;
+}
+
 /* A modal URL's prerendered dialog, before JS makes it modal: same spot, page dimmed by a
    spread shadow standing in for the backdrop */
 dialog[open]:not(:modal) {
@@ -552,28 +557,6 @@ dialog > .body > :first-child {
 
 dialog > .body > :last-child {
 	margin-bottom: 0;
-}
-
-/* Close button: a bare ×, top right over the header */
-dialog .x {
-	position: absolute;
-	top: var(--s);
-	right: var(--s);
-	z-index: 1;
-	width: 2rem;
-	height: 2rem;
-	padding: 0;
-	border: 0;
-	background: none;
-	color: var(--light3);
-	font-size: calc(var(--l) * 1.5);
-	line-height: 2rem;
-	text-align: center;
-	opacity: 0.7;
-}
-
-dialog .x:is(:hover, :focus-visible) {
-	opacity: 1;
 }
 
 /* Popover: a card hanging below its (position: relative) anchor, e.g. a hover tip */

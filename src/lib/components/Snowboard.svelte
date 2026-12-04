@@ -4,7 +4,7 @@
 	import Modal from './Modal.svelte';
 </script>
 
-<Modal width="720px">
+<Modal>
 	{#snippet header()}Snowboard layout{/snippet}
 	<div class="list">
 		{#each layers as { name, hold, left, right }}
