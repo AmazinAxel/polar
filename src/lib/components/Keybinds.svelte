@@ -7,10 +7,10 @@
 	import Keys from "./Keys.svelte";
 	import Modal from './Modal.svelte';
 
-	let { title = 'Keybinds', groups = [{ binds: keybinds }], width }: { title?: string; groups?: Group[]; width?: string } = $props();
+	let { title = 'Keybinds', groups = [{ binds: keybinds }] }: { title?: string; groups?: Group[] } = $props();
 </script>
 
-<Modal {width}>
+<Modal>
 	{#snippet header()}{title}{/snippet}
 	<div class="list">
 		{#each groups as { name, binds }}
