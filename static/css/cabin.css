@@ -65,6 +65,9 @@
 	color-scheme: dark;
 	accent-color: var(--blue3);
 	scrollbar-color: var(--dark4) var(--dark1);
+	/* no translucent blue flash over a tapped element (mobile WebKit/Blink); the shell has none.
+	   Inherited, so set once here */
+	-webkit-tap-highlight-color: transparent;
 }
 
 *,
@@ -439,6 +442,25 @@ dialog[open]:not(:modal) {
 	height: fit-content;
 	z-index: 10;
 	box-shadow: 0 0 0 100vmax var(--frost);
+}
+
+/*
+ * Thumb reach: on phones the modal sits at the bottom, centered, so its rows are under the thumb
+ * (and over the soft keyboard when a field is focused). Pages that detect touch some other way
+ * (e.g. a mobile UA, which pointer media queries miss under UA spoofing) put class "touch" on
+ * <html> or <body> for the same layout. A dialog with its own layout (full-screen viewer) sets
+ * its own margin, with an id or class to outrank these.
+ */
+@media (hover: none) and (pointer: coarse) {
+	dialog {
+		margin: auto auto calc(var(--l) + env(safe-area-inset-bottom));
+		max-height: calc(100dvh - 2 * var(--l) - env(safe-area-inset-bottom));
+	}
+}
+
+.touch dialog {
+	margin: auto auto calc(var(--l) + env(safe-area-inset-bottom));
+	max-height: calc(100dvh - 2 * var(--l) - env(safe-area-inset-bottom));
 }
 
 /* Frosted panel for anything over an image: translucent only, the image under it is
