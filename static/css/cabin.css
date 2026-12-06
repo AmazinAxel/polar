@@ -576,7 +576,7 @@ dialog[open]:not(:modal) {
 
 /*
  * Typing straight into the header (searchDialog.rs search_entry: the launcher's search, the Focus
- * menu's task): the scene's own text at 24px, no field chrome, placeholder in the same color,
+ * menu's task): entry text (white 70%, as every input) at 24px, no field chrome,
  * 32px tall like a header line. A card that is only this header is the Focus menu
  * (400px wide: dialog.entry).
  */
@@ -588,11 +588,6 @@ dialog[open]:not(:modal) {
 	padding: 0;
 	border: 0;
 	background: none;
-	color: inherit;
-}
-
-.scene > input::placeholder {
-	color: inherit;
 }
 
 dialog.entry {
