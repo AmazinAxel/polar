@@ -53,7 +53,7 @@
 	--frost: #2e344099;
 	/* dark1 at 60%: frosted panels over images */
 	--tint: #2e344099;
-	/* dark1 at 60%: light text keeps WCAG contrast on any wallpaper (3:1 big, 4.5:1 body) */
+	/* dark1 at 60%: light text keeps WCAG contrast on any wallpaper (3:1 big, 4.5:1 body); flurry style.rs tint() */
 	--glass: #ffffff0a;
 	/* white at 4%: button and input fill */
 	--edge: #ffffff1c;
@@ -474,7 +474,8 @@ dialog[open]:not(:modal) {
 /*
  * Blurred image block (the shell's wallpaper header), image set with style="--img: url(...)".
  * Two tinted copies: a wide soft halo that bleeds past the box (before),
- * under a sharper one that keeps the detail (after). Inset faint white outline.
+ * under a sharper one that keeps the detail (after). Same as backgroundSection.rs: its blur
+ * radius 16 / 4 is gaussian sigma 8 / 2 (CSS blur() takes sigma), tint --tint = style.rs tint(). Inset faint white outline.
  */
 .scene {
 	position: relative;
@@ -562,13 +563,40 @@ dialog[open]:not(:modal) {
 }
 
 /*
- * Modal parts (dialog above): the header row is a .scene in Sora 700 light3, the content a
- * .body column, --m between items, padded --l.
+ * Modal parts (dialog above): the header row is a .scene in Sora 700 32px light3
+ * (backgroundSection.rs header_style), one line = 32px so the header is 48 + 32 + 48 like the
+ * shell's; the content a .body column, --m between items, padded --l.
  */
 :is(dialog, dialog .body) > .scene {
-	font-size: 24px;
+	font-size: 32px;
+	line-height: 32px;
 	font-weight: 700;
 	color: var(--light3);
+}
+
+/*
+ * Typing straight into the header (searchDialog.rs search_entry: the launcher's search, the Focus
+ * menu's task): the scene's own text at 24px, no field chrome, placeholder in the same color,
+ * 32px tall like a header line. A card that is only this header is the Focus menu
+ * (400px wide: dialog.entry).
+ */
+.scene > input {
+	display: block;
+	width: 100%;
+	height: 32px;
+	font-size: 24px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+}
+
+.scene > input::placeholder {
+	color: inherit;
+}
+
+dialog.entry {
+	width: min(400px, calc(100vw - 2 * var(--l)));
 }
 
 dialog > .body {

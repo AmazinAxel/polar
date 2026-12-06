@@ -78,13 +78,6 @@
 </Modal>
 
 <style>
-	input {
-		width: 100%;
-		padding: 0;
-		border: 0;
-		background: none;
-	}
-
 	.rows {
 		display: flex;
 		flex-direction: column;
