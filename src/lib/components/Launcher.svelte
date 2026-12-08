@@ -1,5 +1,4 @@
 <script lang="ts">
-	import Fuse from 'fuse.js';
 	import { page } from '$app/state';
 	import { otherShowcases, minecraftServers, launcherDefaults } from '#lib/config';
 	import { closeModal, toggleModal, openProject, randomHero } from '#lib/shell.svelte';
@@ -30,16 +29,16 @@
 		...(page.data.journal as { title: string; url: string }[]).map((e) => ({ name: e.title, run: open(e.url), external: true })),
 	]);
 
-	const fuse = $derived(new Fuse(items, { keys: ['name'], threshold: 0.4 }));
+	// flurry launcher (lib/searchDialog.rs, lib/apps.rs query): names starting with the query, any
+	// case, shortest first, five at most. Empty: the defaults.
+	const search = (q: string): Item[] =>
+		q
+			? items.filter((i) => i.name.slice(0, q.length).toLowerCase() === q.toLowerCase()).sort((a, b) => a.name.length - b.name.length).slice(0, 5)
+			: launcherDefaults.map((n) => items.find((i) => i.name === n)).filter((i): i is Item => !!i);
 
 	let query = $state('');
 	let selected = $state(0);
-
-	const results = $derived(
-		query.length >= 2
-			? fuse.search(query, { limit: 5 }).map((r) => r.item)
-			: launcherDefaults.map((n) => items.find((i) => i.name === n)).filter((i): i is Item => !!i)
-	);
+	const results = $derived(search(query));
 
 	function activate(item: Item | undefined, newTab: boolean) {
 		if (!item) return;
@@ -47,7 +46,25 @@
 		item.run(newTab);
 	}
 
+	// A lone result runs by itself, no Enter
+	function oninput(e: Event & { currentTarget: HTMLInputElement }) {
+		selected = 0;
+		const list = e.currentTarget.value ? search(e.currentTarget.value) : [];
+		if (list.length === 1) activate(list[0], false);
+	}
+
 	function onkeydown(e: KeyboardEvent) {
+		// Ctrl+digit runs that row (Ctrl+Shift: as Shift+Enter); plain digits are typed
+		const digit = /^(Digit|Numpad)([1-9])$/.exec(e.code)?.[2];
+		if (digit && e.ctrlKey && !e.altKey) {
+			e.preventDefault();
+			const i = +digit - 1;
+			if (results[i]) {
+				selected = i;
+				activate(results[i], e.shiftKey);
+			}
+			return;
+		}
 		const step =
 			e.key === 'ArrowDown' || (e.ctrlKey && e.key === 'j') ? 1 :
 			e.key === 'ArrowUp' || (e.ctrlKey && e.key === 'k') ? -1 : 0;
@@ -64,7 +81,7 @@
 <Modal label="Launcher">
 	{#snippet header()}
 		<!-- svelte-ignore a11y_autofocus -->
-		<input bind:value={query} oninput={() => (selected = 0)} {onkeydown} autofocus spellcheck="false" aria-label="Search"
+		<input bind:value={query} {oninput} {onkeydown} autofocus spellcheck="false" aria-label="Search"
 			role="combobox" aria-autocomplete="list" aria-controls="launcherResults" aria-expanded={results.length > 0}
 			aria-activedescendant={results.length ? `launcherResult${selected}` : undefined}/>
 	{/snippet}
