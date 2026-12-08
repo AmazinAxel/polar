@@ -128,14 +128,14 @@ export const minecraftServers = [
 		align: 'left',
 		ips: ['nocturn.minekeep.gg'],
 		// launcher: the link's name in the launcher, where the server title isn't next to it
-		links: [{ href: 'https://discord.nocturnmc.net', label: 'Discord', launcher: 'Nocturn Discord server' }]
+		links: [{ href: 'https://discord.nocturnmc.net', label: 'Discord', icon: 'discord' as const, launcher: 'Nocturn Discord server' }]
 	}, {
 		title: 'Permafrost',
 		image: 'permafrost.avif',
 		description: 'Hardcore survival in a snowy tundra',
 		align: 'right',
 		ips: [],
-		links: [{ href: 'https://permafrostmc.com', label: 'In closed alpha', launcher: 'Permafrost website' }]
+		links: [{ href: 'https://permafrostmc.com', label: 'In closed alpha', icon: undefined, launcher: 'Permafrost website' }]
 	}
 ];
 

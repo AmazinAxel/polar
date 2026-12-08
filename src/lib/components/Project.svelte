@@ -82,16 +82,15 @@
 		cursor: grab;
 	}
 
+	/* Icon buttons: leading icon at 1.25em (its ink matches the cap height, like the Discord logo button), the
+	   external arrow at 1em like every other text link, and one 0.5em gap on both sides of the label */
 	nav a, nav button {
-	  display: inline-flex;
+		display: inline-flex;
 		align-items: center;
-		gap: 0.4em;
+		gap: 0.5em;
 	}
-	nav :global(a > svg:last-child) { width: 1rem; height: 1rem; }
-	nav :global(svg) {
-		width: 1.5rem;
-		height: 1.5rem;
-	}
+	nav :global(.glyph) { width: 1.25em; height: 1.25em; vertical-align: 0; }
+	nav :global(a > .glyph:last-child) { width: 1em; height: 1em; }
 	.track {
 		display: flex;
 		touch-action: pan-y pinch-zoom;

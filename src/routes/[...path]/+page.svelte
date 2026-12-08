@@ -19,6 +19,9 @@
 	.tiles { grid-template-columns: 1fr; } /* one column here; the journal uses the default grid */
 	.footer { display: flex; justify-content: space-between; align-items: center; }
 	h2 { margin: 0; padding: 2rem 0 1rem; }
+	/* icon-only logo button: square, same height as text buttons (1lh + padding + border), glyph centered; glyph scaled so its ink matches the text cap height */
+	.logo { display: inline-grid; place-items: center; padding: 0; box-sizing: border-box; block-size: calc(1lh + 2 * var(--m) + 2 * var(--b)); aspect-ratio: 1; }
+	.logo > :global(.glyph) { width: 1.5em; height: 1.5em; vertical-align: 0; }
 </style>
 
 {#snippet showcase({ title, description, image }: { title: string; description: string; image: string }, i: number)}
@@ -40,7 +43,7 @@
 <div class="scene head" use:lazyBg={thumb('showcases/playboard.avif')}>
 	<h3>Playboard</h3>
 	<p>A platform & community for creators</p>
-	<a class="button frost" href="https://discord.playboardmc.com" target="_blank" rel="noopener noreferrer">Join our Discord server! <Icon name="external"/></a>
+	<a class="button frost logo" href="https://discord.playboardmc.com" target="_blank" rel="noopener noreferrer"><Icon name="discord" label="Playboard Discord server"/></a>
 </div>
 <div class="group">
 	{#each minecraftServers as { title, image, description, align, ips, links }}
@@ -51,8 +54,8 @@
 				{#each ips as ip}
 					<button class="frost" onclick={() => copyIp(ip)}>{ip}</button>
 				{/each}
-				{#each links as { href, label }}
-					<a class="button frost" {href} target="_blank" rel="noopener noreferrer">{label} <Icon name="external"/></a>
+				{#each links as { href, label, icon }}
+					<a class="button frost" class:logo={icon} {href} target="_blank" rel="noopener noreferrer">{#if icon}<Icon name={icon} {label}/>{:else}{label} <Icon name="external"/>{/if}</a>
 				{/each}
 			</div>
 		</div>
