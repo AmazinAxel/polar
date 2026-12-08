@@ -17,7 +17,7 @@
 		{ name: 'MC small text converter', run: () => toggleModal('textconverter') },
 		{ name: 'MC emoji picker', run: () => toggleModal('emojipicker') },
 		{ name: 'My journal', run: open('https://journal.amazinaxel.com'), external: true },
-		{ name: 'Site source', run: open('https://github.com/AmazinAxel/site'), external: true },
+		{ name: 'Site source', run: open('https://github.com/AmazinAxel/polar'), external: true },
 		{ name: 'Playboard Discord server', run: open('https://discord.playboardmc.com'), external: true },
 		...otherShowcases.map((p, i) => ({ name: p.title, run: () => openProject(i) })),
 		...minecraftServers.flatMap((s) =>

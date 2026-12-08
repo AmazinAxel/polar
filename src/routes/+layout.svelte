@@ -14,7 +14,7 @@
 	<footer>
 		<div>
 			<p>&copy;2016-{new Date().getFullYear()} • AmazinAxel/Alec</p>
-			<a href="https://github.com/AmazinAxel/site" target="_blank" rel="noopener noreferrer">Site last generated on {data.date} <Icon name="external"/></a>
+			<a href="https://github.com/AmazinAxel/polar" target="_blank" rel="noopener noreferrer">Site last generated on {data.date}</a>
 		</div>
 		<a href="https://derpydoggo.is-a.dev" target="_blank" rel="noopener noreferrer">lil' bro's site <Icon name="external"/></a>
 	</footer>
