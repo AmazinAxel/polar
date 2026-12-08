@@ -76,7 +76,7 @@
 		contain: size; /* ignore the photo's own ratio: height comes only from the row, no layout shift */
 		object-fit: cover;
 		object-position: 60% 25%; /* keep head in frame when cropped wide or tall */
-		outline: var(--b) solid var(--edge);
+		outline: var(--b) solid #ffffff4f;
 		outline-offset: calc(-1 * var(--b));
 	}
 
