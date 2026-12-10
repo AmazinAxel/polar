@@ -26,6 +26,9 @@
 </Modal>
 
 <style>
+	/* The dialog focuses the scroll area on open (for arrow keys): no ring around it */
+	.list:focus-visible { outline: none; }
+
 	.list {
 		max-height: 50vh;
 		overflow-y: auto;
