@@ -31,9 +31,13 @@
 </Modal>
 
 <style>
+	/* The dialog focuses the scroll area on open (for arrow keys): no ring around it */
+	.list:focus-visible { outline: none; }
+
 	.list {
 		max-height: 60vh;
 		overflow-y: auto;
+		container-type: inline-size;
 	}
 
 	section + section { margin-top: var(--l); }
@@ -43,13 +47,14 @@
 	.board {
 		display: flex;
 		justify-content: center;
-		gap: calc(2 * var(--l));
+		gap: var(--l);
 	}
 
 	.half {
 		display: grid;
-		grid-template-columns: repeat(6, 2.6rem);
-		grid-auto-rows: 2.6rem;
+		flex: 0 1 17rem;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		align-content: start;
 		gap: var(--s);
 	}
 
@@ -57,8 +62,17 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		font-size: 0.75rem;
+		aspect-ratio: 1;
+		padding: 0;
+		font-size: min(0.75rem, 2.2cqi);
 		overflow: hidden;
+	}
+
+	/* Phones: halves stacked, so keys stay legible */
+	@container (max-width: 24rem) {
+		.board { flex-direction: column; align-items: center; }
+		.half { flex: none; width: 100%; max-width: 17rem; }
+		kbd { font-size: min(0.75rem, 4cqi); }
 	}
 
 	.none { opacity: 0.3; }

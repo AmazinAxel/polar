@@ -1,19 +1,19 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import Icon from '#lib/components/Icon.svelte';
+	import Html from '#lib/components/Html.svelte';
 	import emblaCarouselSvelte from 'embla-carousel-svelte';
 	import type { EmblaCarouselType } from 'embla-carousel';
 	import { otherShowcases, thumb } from '#lib/config';
 
-	// Slides are ~70% of the 640px modal: phones get the small copy, sharp screens the full image
-	const sizes = '(max-width: 40rem) 60vw, 448px';
+	// Slides fill the 640px modal: phones get the small copy, sharp screens the full image
+	const sizes = '(max-width: 40rem) 90vw, 640px';
 	const srcset = (src: string) => `${thumb(`showcases/${src}`)} 720w, /media/showcases/${src} 2400w`;
 	import { shell } from '#lib/shell.svelte';
 	import Modal from './Modal.svelte';
 
 	const p = $derived(otherShowcases[shell.project]);
 	const images = $derived(p.images?.length ? p.images : [{ src: p.image, description: '' }]);
-	const paragraphs = $derived((p.body ?? p.description).split(/\n\s*\n/));
 
 	let embla: EmblaCarouselType | undefined;
 
@@ -30,7 +30,7 @@
 <Modal label={p.title}>
 	{#snippet top()}
 		<div class="gallery">
-			<div class="viewport" use:emblaCarouselSvelte={{ options: { loop: images.length > 1, watchSlides: false }, plugins: [] }}
+			<div class="viewport" use:emblaCarouselSvelte={{ options: { align: 'start', loop: images.length > 1, watchSlides: false }, plugins: [] }}
 				onemblaInit={(e: CustomEvent) => (embla = e.detail)}>
 				<div class="track">
 					{#each images as img, i}
@@ -53,9 +53,10 @@
 
 	<h2>{p.title}</h2>
 	<div class="text">
-		{#each paragraphs as para}<p>{para}</p>{/each}
+		<Html text={[p.description, p.body].filter(Boolean).join('\n\n')}/>
 	</div>
 	{#if source || links.length}
+		<hr>
 		<nav>
 			{#if source}
 				<a class="button source" href={source} target="_blank" rel="noopener noreferrer"><Icon name="source"/> Source <Icon name="external"/></a>
@@ -76,7 +77,7 @@
 		position: relative;
 	}
 
-	/* Same as the homepage carousel: overflow clipped only sideways, so neighbours peek in */
+	/* Same as the homepage carousel: overflow clipped only sideways */
 	.viewport {
 		overflow-x: clip;
 		cursor: grab;
@@ -94,12 +95,11 @@
 	.track {
 		display: flex;
 		touch-action: pan-y pinch-zoom;
-		padding: var(--l) 0;
 	}
 
 	/* Slide: the image block, caption panel along its bottom */
 	.scene {
-		flex: 0 0 70%;
+		flex: 0 0 100%;
 		/* Margin, not the track's gap: Embla counts the last slide's margin when it loops */
 		margin-right: var(--l);
 		height: 20rem;
@@ -139,14 +139,15 @@
 	.next { right: var(--l); }
 
 	h2 { margin: 0; }
+	hr { margin: var(--s) 0; }
 
-	.text {
-		max-height: 30vh;
+	/* The whole dialog scrolls, gallery included, so the text needs no box of its own */
+	:global(dialog:has(.gallery)) {
 		overflow-y: auto;
 	}
 
-	p { margin: 0 0 var(--m); }
-	p:last-child { margin: 0; }
+	.text :global(p) { margin: 0 0 var(--m); }
+	.text :global(p:last-child) { margin: 0; }
 
 	nav {
 		display: flex;

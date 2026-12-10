@@ -30,7 +30,7 @@
 			{#if n.tip}
 				<hr class="tip" />
 				<p class="tip dim">
-					You can press <code>c</code> to hide this notification{#if n.actions[0]}{' '}or <code>m</code> to use the button{/if} just like in Flurry!!
+					You can press <code>c</code> to hide this notification{#if n.actions[0]}{' '}or <code>m</code> to use the button{/if}, just like in Flurry!
 				</p>
 			{/if}
 		</div>
