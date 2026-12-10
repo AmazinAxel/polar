@@ -29,11 +29,13 @@
 		...(page.data.journal as { title: string; url: string }[]).map((e) => ({ name: e.title, run: open(e.url), external: true })),
 	]);
 
-	// flurry launcher (lib/searchDialog.rs, lib/apps.rs query): names starting with the query, any
-	// case, shortest first, five at most. Empty: the defaults.
+	// flurry launcher (lib/searchDialog.rs, lib/apps.rs query), but matching from any word: any
+	// case, names starting with it first, then shortest, five at most. Empty: the defaults.
+	const starts = (i: Item, q: string) => i.name.toLowerCase().startsWith(q.toLowerCase());
 	const search = (q: string): Item[] =>
 		q
-			? items.filter((i) => i.name.slice(0, q.length).toLowerCase() === q.toLowerCase()).sort((a, b) => a.name.length - b.name.length).slice(0, 5)
+			? items.filter((i) => ` ${i.name.toLowerCase()}`.includes(` ${q.toLowerCase()}`))
+				.sort((a, b) => Number(starts(b, q)) - Number(starts(a, q)) || a.name.length - b.name.length).slice(0, 5)
 			: launcherDefaults.map((n) => items.find((i) => i.name === n)).filter((i): i is Item => !!i);
 
 	let query = $state('');

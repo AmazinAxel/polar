@@ -1,12 +1,17 @@
 // Borealis (NixOS config) keybinds, grouped by where they apply.
 // Sources: home-manager/sway/keybinds.nix, apps/tmux.nix, apps/helix.nix, apps/yazi.nix, apps/zen.nix, apps/claude.nix
+// Flurry in-menu keys: flurry widgets/*, lib/menuWindow.rs, lib/searchDialog.rs
+// A bind is [shown keys, action, keys to light on the board when the shown text isn't a plain chord]
 // Claude Code defaults: https://code.claude.com/docs/en/keybindings
 
-import type { Group } from '#lib/components/Keybinds.svelte';
+export type Bind = [keys: string, action: string, on?: string];
+// context: the tab it shows under (the same chord means different things per app)
+export type Group = { name: string; context: string; binds: Bind[] };
 
 export const borealis: Group[] = [
 	{
 		name: 'Sway',
+		context: 'Desktop',
 		binds: [
 			['Super+h j k l / arrows', 'Focus window'],
 			['Super+Shift+h j k l / arrows', 'Move window'],
@@ -24,17 +29,23 @@ export const borealis: Group[] = [
 			['Super+E', 'Zen browser'],
 			['Super+N', 'Yazi file manager'],
 			['Super+Shift+N', 'Yazi as root'],
-			['Print', 'Screenshot']
+			['Print', 'Screenshot'],
+			['Super+D', 'Screenshot (laptop, side mouse key)'],
+			['Super+R', 'Resize mode'],
+			['Resize: h j k l / arrows', 'Resize window', 'h j k l left down up right'],
+			['Resize: Enter / Esc', 'Leave resize mode', 'enter esc']
 		]
 	}, {
 		name: 'Flurry',
+		context: 'Desktop',
 		binds: [
 			['Super+Space', 'Launcher'],
 			['Super+X', 'Close the menu'],
 			['Super+P', 'Passwords'],
 			['Ctrl+Super+P', 'Save a password'],
 			['Super+V', 'Clipboard history'],
-			['Super+R', 'Recorder'],
+			['Super+Shift+R', 'Recorder'],
+			['Super+Y', 'Color picker'],
 			['Super+Shift+S / Power', 'Power menu'],
 			['Super+I', 'Random wallpaper'],
 			['Super+B', 'Switch theme'],
@@ -50,10 +61,12 @@ export const borealis: Group[] = [
 			['Super+M', "Oldest notification's 1st action"],
 			['Ctrl+Super+M', "Oldest notification's 2nd action"],
 			['Shift+Super+M', "Oldest notification's 3rd action"],
-			['Volume / brightness keys', 'Volume / brightness']
+			['Volume / brightness keys', 'Volume / brightness'],
+			['Shift+Volume keys', 'Media volume']
 		]
 	}, {
 		name: 'Flurry sideview',
+		context: 'Desktop',
 		binds: [
 			['Ctrl+Super+Q', 'Plan'],
 			['Ctrl+Super+W', 'Assistant'],
@@ -65,6 +78,7 @@ export const borealis: Group[] = [
 		]
 	}, {
 		name: 'Flurry media',
+		context: 'Desktop',
 		binds: [
 			['Ctrl+Super+S', 'Play / pause (Spotify)'],
 			['Ctrl+Super+A / D', 'Previous / next track (Spotify)'],
@@ -73,26 +87,74 @@ export const borealis: Group[] = [
 			['Super+< / >', 'Previous / next playlist (MPD)']
 		]
 	}, {
-		name: 'Inside flurry menus',
+		name: 'Any menu',
+		context: 'Flurry menus',
 		binds: [
-			['Clipboard: Enter', 'Select entry'],
-			['Clipboard: C', 'Copy the 2nd entry'],
-			['Clipboard: E', 'Edit the image in swappy'],
-			['Clipboard: G', 'Open in gThumb'],
-			['Clipboard: M', 'Compress the video'],
-			['Clipboard: N', 'Show in Nemo'],
-			['Clipboard: W', 'Wipe the clipboard'],
-			['Recorder: Space', 'Record'],
-			['Recorder: R', 'Toggle the mic'],
-			['Recorder: Q', 'Toggle quality'],
-			['Recorder: C', 'Clip the last 30s'],
-			['Power menu: S', 'Sleep'],
-			['Power menu: Q', 'Shut down'],
-			['Power menu: L', 'Lock'],
-			['Power menu: R', 'Restart']
+			['Esc', 'Close'],
+			['Ctrl+j k / ↓ ↑', 'Move selection', 'j k down up'],
+			['Ctrl+1-9', 'Run that row (Ctrl+Shift: alternate action)'],
+			['Shift+Enter', 'Alternate action']
+		]
+	}, {
+		name: 'Clipboard',
+		context: 'Flurry menus',
+		binds: [
+			['Enter', 'Select entry'],
+			['Ctrl+1-9', 'Copy that row'],
+			['Ctrl+C', 'Copy the 2nd entry'],
+			['Ctrl+E', 'Edit the image in swappy'],
+			['Ctrl+G', 'Open in gThumb'],
+			['Ctrl+M', 'Compress the video'],
+			['Ctrl+N', 'Show in Nemo'],
+			['Ctrl+Shift+W', 'Wipe the clipboard']
+		]
+	}, {
+		name: 'Recorder',
+		context: 'Flurry menus',
+		binds: [
+			['Space', 'Record'],
+			['R', 'Toggle the mic'],
+			['Q', 'Toggle quality'],
+			['C', 'Clip the last 30s']
+		]
+	}, {
+		name: 'Power menu',
+		context: 'Flurry menus',
+		binds: [
+			['S', 'Sleep'],
+			['H', 'Hibernate'],
+			['Q', 'Shut down'],
+			['R', 'Restart'],
+			['L', 'Lock'],
+			['D', 'Lock with the display off']
+		]
+	}, {
+		name: 'Lock screen',
+		context: 'Flurry menus',
+		binds: [
+			['Enter', 'Unlock'],
+			['Ctrl+S', 'Sleep'],
+			['Ctrl+H', 'Hibernate'],
+			['Ctrl+Q', 'Shut down'],
+			['Ctrl+D', 'Display off'],
+			['Ctrl+C', 'Clear input']
+		]
+	}, {
+		name: 'Status menus',
+		context: 'Flurry menus',
+		binds: [
+			['1-9', 'Activate that row'],
+			['Wi-Fi / Bluetooth: Q', 'Power on / off'],
+			['Wi-Fi / Bluetooth: R', 'Scan'],
+			['Wi-Fi: V', 'Toggle VPN'],
+			['Wi-Fi / Bluetooth: Backspace', 'Forget device or network'],
+			['Bluetooth: Shift+j k / ↓ ↑', 'Adjust device', 'j k down up'],
+			['Calendar: h l / ← →', 'Previous / next month (Ctrl: year)', 'h l left right'],
+			['Calendar: T', 'Back to today']
 		]
 	}, {
 		name: 'tmux (use alt instead of Super)',
+		context: 'tmux',
 		binds: [
 			['Alt+h j k l / arrows', 'Focus pane'],
 			['Alt+Shift+h j k l / arrows', 'Swap pane'],
@@ -104,16 +166,18 @@ export const borealis: Group[] = [
 			['Alt+Tab', 'Last window'],
 			['Alt+Enter', 'Split along the longer side'],
 			['Alt+Q', 'Close pane'],
+			['Alt+Shift+R', 'Rename session'],
 			['Alt+F', 'Zoom pane'],
-			['Alt+R, then h j k l', 'Resize pane'],
+			['Alt+R, then h j k l', 'Resize pane', 'r h j k l'],
 			['Alt+=', 'Scratch session popup'],
 			['Alt+N', 'Yazi popup'],
 			['Alt+Shift+N', 'Yazi as root popup'],
 			['Alt+Space', 'Session tree'],
-			['Alt+V, then v / y', 'Copy mode: select / yank']
+			['Alt+V, then v / y', 'Copy mode: select / yank', 'v y']
 		]
 	}, {
 		name: 'Helix',
+		context: 'Helix',
 		binds: [
 			['Ctrl+S', 'Save'],
 			['Ctrl+Q', 'Quit'],
@@ -136,12 +200,14 @@ export const borealis: Group[] = [
 		]
 	}, {
 		name: 'Yazi',
+		context: 'Yazi',
 		binds: [
 			['C', 'Compress'],
 			['M s', 'SSHFS mounts']
 		]
 	}, {
 		name: 'Claude Code',
+		context: 'Claude Code',
 		binds: [
 			['Ctrl+N', 'New session (/clear)'],
 			['Ctrl+B', 'Side question (/btw)'],
@@ -177,6 +243,7 @@ export const borealis: Group[] = [
 		]
 	}, {
 		name: 'Claude Code dialogs',
+		context: 'Claude Code',
 		binds: [
 			['Enter / Esc', 'Confirm / decline'],
 			['Up Down / j k', 'Move in lists'],

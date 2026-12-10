@@ -38,7 +38,7 @@
 
 <Modal>
 	{#snippet header()}Contact{/snippet}
-	<p>Reach out to <code>@amazinaxel</code> on Discord for a faster response. Include a contact method if you would like a reply.</p>
+	<p>You can chat with me at <code>@amazinaxel</code> on Discord. Otherwise you may use this form! Please include a contact method if you would like a reply.</p>
 	<form method="POST" onsubmit={handleSubmit}>
 		<!-- svelte-ignore a11y_autofocus -->
 		<input type="text" name="title" placeholder="Subject" aria-label="Subject" autofocus/>
