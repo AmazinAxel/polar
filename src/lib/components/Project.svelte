@@ -6,8 +6,8 @@
 	import type { EmblaCarouselType } from 'embla-carousel';
 	import { otherShowcases, thumb } from '#lib/config';
 
-	// Slides fill the 640px modal: phones get the small copy, sharp screens the full image
-	const sizes = '(max-width: 40rem) 90vw, 640px';
+	// Slides fill the 720px modal: phones get the small copy, sharp screens the full image
+	const sizes = '(max-width: 48rem) 90vw, 720px';
 	const srcset = (src: string) => `${thumb(`showcases/${src}`)} 720w, /media/showcases/${src} 2400w`;
 	import { shell } from '#lib/shell.svelte';
 	import Modal from './Modal.svelte';
@@ -142,9 +142,12 @@
 	hr { margin: var(--s) 0; }
 
 	/* The whole dialog scrolls, gallery included, so the text needs no box of its own */
+	/* Project dialogs: wider than the 500px default, so description lines run ~70 characters */
 	:global(dialog:has(.gallery)) {
 		overflow-y: auto;
+		width: min(720px, calc(100vw - 2 * var(--l)));
 	}
+
 
 	.text :global(p) { margin: 0 0 var(--m); }
 	.text :global(p:last-child) { margin: 0; }
