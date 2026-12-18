@@ -9,10 +9,11 @@
 </script>
 
 <style>
-	.scene { display: flex; flex-direction: column; align-items: flex-start; }
+	/* Even rhythm: trim each line box to cap height / baseline so one --l gap measures ink to ink between title, tagline and buttons (line-height: 1 is the fallback where text-box is unsupported) */
+	.scene { display: flex; flex-direction: column; align-items: flex-start; gap: var(--l); }
 	.scene.right { align-items: flex-end; text-align: right; }
-	.scene h3 { font-size: 3rem; margin: 0; }
-	.scene p { color: var(--light3); font-size: 1rem; font-weight: 400; margin: 0 0 var(--l); padding: 0.35rem 0.1rem; }
+	.scene h3 { font-size: 3rem; line-height: 1; margin: 0; text-box: trim-both cap alphabetic; }
+	.scene p { color: var(--light3); font-size: 1rem; font-weight: 400; line-height: 1.25; margin: 0; padding: 0; text-box: trim-both cap alphabetic; }
 	.group { display: flex; flex-direction: column; gap: calc(var(--l) / 2); margin-top: calc(-1 * var(--b)); padding: var(--l); outline: var(--b) solid var(--edge); outline-offset: calc(-1 * var(--b)); }
 	.group > .scene { align-self: stretch; }
 	.actions { display: flex; flex-wrap: wrap; gap: var(--b); }
@@ -70,4 +71,4 @@
 </div>
 
 <hr>
-<div class="footer"><a class="button" href="https://journal.amazinaxel.com" target="_blank" rel="noopener noreferrer">My Journal <Icon name="external"/></a><button class="contact" data-modal="contact" onclick={() => toggleModal('contact')}>Contact me</button></div>
+<div class="footer"><a class="button" href="https://journal.amazinaxel.com" target="_blank" rel="noopener noreferrer">My Journal <Icon name="external"/></a><button class="contact" data-modal="contact" onclick={() => toggleModal('contact')}>Contact me!</button></div>

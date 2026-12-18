@@ -23,7 +23,7 @@
 	/* Blurred: the small copy. Shown sharp: the full image, over the small one until it loads */
 	.scene.show::before, .scene.show::after { filter: none; background: var(--full) center/cover, var(--img) center/cover; }
 	.scene.show > :global(:not(.frost)) { visibility: hidden; }
-	.frost { --frost: #2e3440b3; text-shadow: 0 1px 2px #000a; position: absolute; left: var(--b); bottom: var(--b); border-width: var(--b) var(--b) 0 0; display: flex; align-items: center; gap: 0.5em; padding: var(--m) 12px; font-size: 0.875rem; cursor: default; text-align: left; max-width: calc(100% - 2 * var(--b)); }
+	.frost { --frost: #2e3440b3; position: absolute; left: var(--b); bottom: var(--b); border-width: var(--b) var(--b) 0 0; display: flex; align-items: center; gap: 0.5em; padding: var(--m) 12px; font-size: 0.875rem; cursor: default; text-align: left; max-width: calc(100% - 2 * var(--b)); }
 	/* Sits inside the scene outline, which is its left/bottom edge: edges abut, never stack. Hover shadows fill in left/bottom over the outline */
 	/* Margin trims the pin's empty side bearings, so padding and gap measure from its ink */
 	.frost > :global(.glyph) { width: 1.25em; height: 1.25em; margin-inline: -0.25em; }

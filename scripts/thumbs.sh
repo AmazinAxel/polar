@@ -5,6 +5,8 @@
 # Needs avifenc (libavif) and magick (imagemagick). Rebuilds a thumb only when its source is newer.
 # Usage: scripts/thumbs.sh
 set -euo pipefail
+# Pull the tools in when they are not on PATH
+command -v magick >/dev/null && command -v avifenc >/dev/null || exec nsp imagemagick libavif -c bash "$0" "$@"
 cd "$(dirname "$0")/../static/media"
 
 WIDTH=720    # px, never upscaled
@@ -21,3 +23,8 @@ find herobanners showcases -type f \( -name '*.avif' -o -name '*.webp' -o -name 
 	avifenc -q "$QUALITY" -s 4 "$tmp/in.png" "$out" >/dev/null
 	echo "$out $(stat -c %s "$src") -> $(stat -c %s "$out")"
 done
+
+# Aspect ratios (width / height) of the showcase images, so the project carousel sizes slides before they load
+find showcases -type f \( -name '*.avif' -o -name '*.webp' -o -name '*.png' -o -name '*.jpg' \) -print0 | sort -z |
+	xargs -0 magick identify -format '%d/%f %w %h\n' |
+	awk 'BEGIN{print "{"} {p=$1; sub(/^showcases\//,"",p); printf "%s\t\"%s\": %.4f", (NR>1?",\n":""), p, $2/$3} END{print "\n}"}' > ../../src/lib/aspects.json

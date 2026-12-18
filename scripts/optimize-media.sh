@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-MAX=2400     # longest image side in px
+MAX=${MAX:-2400}    # longest image side in px
 QUALITY=70   # avifenc -q (0-100)
 refs=(src static/css)
 

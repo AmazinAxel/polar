@@ -27,6 +27,31 @@
 	});
 
 
+	// Remember focus (and a text field's caret) when the first modal opens, before the dialog steals it;
+	// switching modals keeps the original. Once all are closed, hand it back where it was.
+	let opener: { el: HTMLElement; start: number | null; end: number | null } | null = null;
+	let wasOpen = false;
+	$effect.pre(() => {
+		const open = !!shell.modal;
+		if (open && !wasOpen) {
+			const el = document.activeElement;
+			const field = el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement ? el : null;
+			let start = null, end = null;
+			try { start = field?.selectionStart ?? null; end = field?.selectionEnd ?? null; } catch {}
+			opener = el instanceof HTMLElement && el !== document.body ? { el, start, end } : null;
+		}
+		wasOpen = open;
+	});
+	$effect(() => {
+		if (shell.modal || !opener) return;
+		const { el, start, end } = opener;
+		opener = null;
+		if (!el.isConnected) return;
+		el.focus({ preventScroll: true });
+		if (start !== null && (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement))
+			try { el.setSelectionRange(start, end ?? start); } catch {}
+	});
+
 	// Back/Forward after a modal was opened: follow the URL (the effect above then finds nothing to do)
 	const onpopstate = () => Object.assign(shell, fromPath(location.pathname) ?? { modal: null });
 
