@@ -98,7 +98,8 @@ html {
 /* Page column, shared by every site */
 #content {
 	flex-grow: 1;
-	width: 100%; /* Auto side margins in a flex column would shrink it to its content */
+	width: 100%;
+	/* Auto side margins in a flex column would shrink it to its content */
 	max-width: 60rem;
 	margin: 0 auto;
 	padding: var(--l);
@@ -137,31 +138,29 @@ a {
 
 /*
  * Plain links: underlined on hover and keyboard focus, always inside running text. The underline
- * is a bar as wide as the sway/flurry border with the shell's bloom in blue, on the bar only
- * (text-shadow would glow the text too), so it is a pseudo-element with a box-shadow, behind the
- * text so descenders cross over it (isolate keeps it above whatever is behind the link).
- * inline-block keeps a link one box, so the bar spans all of it even when it would wrap.
+ * is a background bar as thick as the sway/flurry border, so it sits at the same
+ * spot under every link and follows each line of a wrapped one. Descenders cross over it.
  * Cards, tiles and buttons have borders of their own and skip this (not "any class": Svelte gives
  * every element in a styled component one).
  */
 a:not(.card, .button, .tile) {
-	position: relative;
-	isolation: isolate;
-	display: inline-block;
+	/* The bar is one background per line box (clone), not text-decoration: decorations are drawn
+	   per text run and skip icons, which left seams and a gap. Offsets are in em, so it sits at the
+	   same spot under the letters at any font size; letters and icons paint over it. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	background-repeat: no-repeat;
+	background-size: 100% var(--b);
+	background-position: 0 calc(100% - 0.15em);
+	/* The bloom as one drop-shadow behind the whole link instead of text-shadow, which would paint
+	   over the bar under letters only. Same blur and color as body's text-shadow; the bar glows too. */
+	text-shadow: none;
+	filter: drop-shadow(0 0 8px color-mix(in srgb, currentColor 60%, transparent));
 }
 
-a:not(.card, .button, .tile):is(:hover, :focus-visible)::after,
-:is(p, li, figcaption) a:not(.card, .button, .tile)::after {
-	content: '';
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 2px;
-	z-index: -1;
-	height: var(--b);
-	background: var(--blue3);
-	box-shadow: 0 0 8px #81a1c199;
-	/* blue2 at 60%, like the text bloom */
+a:not(.card, .button, .tile):is(:hover, :focus-visible),
+:is(p, li, figcaption) a:not(.card, .button, .tile) {
+	background-image: linear-gradient(var(--blue3), var(--blue3));
 }
 
 /* Links in running text are blue1, a step lighter than their blue3 bar, so they read as links before hover (9:1 on dark1) */
@@ -520,7 +519,7 @@ dialog[open]:not(:modal) {
 	background: linear-gradient(#2e3440cc, #2e3440cc), var(--img) center / cover no-repeat, var(--dark1);
 	background-clip: padding-box;
 	border: var(--b) solid var(--edge);
-	text-shadow: 0 1px 6px var(--dark1);
+	text-shadow: 0 0 8px color-mix(in srgb, currentColor 60%, transparent);
 	cursor: pointer;
 }
 
@@ -532,7 +531,7 @@ dialog[open]:not(:modal) {
 	isolation: isolate;
 }
 
-.tile > img.bg,
+.tile>img.bg,
 .tile:has(> img.bg)::after {
 	position: absolute;
 	inset: auto;
@@ -543,7 +542,7 @@ dialog[open]:not(:modal) {
 	height: calc(100% + 2 * var(--b));
 }
 
-.tile > img.bg {
+.tile>img.bg {
 	object-fit: cover;
 }
 
@@ -567,7 +566,7 @@ dialog[open]:not(:modal) {
  * (backgroundSection.rs header_style), one line = 32px so the header is 48 + 32 + 48 like the
  * shell's; the content a .body column, --m between items, padded --l.
  */
-:is(dialog, dialog .body) > .scene {
+:is(dialog, dialog .body)>.scene {
 	font-size: 32px;
 	line-height: 32px;
 	font-weight: 700;
@@ -580,7 +579,7 @@ dialog[open]:not(:modal) {
  * 32px tall like a header line. A card that is only this header is the Focus menu
  * (400px wide: dialog.entry).
  */
-.scene > input {
+.scene>input {
 	display: block;
 	width: 100%;
 	height: 32px;
@@ -594,18 +593,18 @@ dialog.entry {
 	width: min(400px, calc(100vw - 2 * var(--l)));
 }
 
-dialog > .body {
+dialog>.body {
 	display: flex;
 	flex-direction: column;
 	gap: var(--m);
 	padding: var(--l);
 }
 
-dialog > .body > :first-child {
+dialog>.body> :first-child {
 	margin-top: 0;
 }
 
-dialog > .body > :last-child {
+dialog>.body> :last-child {
 	margin-bottom: 0;
 }
 
@@ -635,6 +634,12 @@ dialog > .body > :last-child {
 	filter: drop-shadow(0 0 8px color-mix(in srgb, currentColor 60%, transparent));
 }
 
+/* Underlines skip atomic inlines like the icon, so a trailing icon sits over a 1em space that the underline does cover */
+/* The link's drop-shadow already blooms its icon */
+a:not(.card, .button, .tile) .glyph {
+	filter: none;
+}
+
 .glyph:not(svg)::before {
 	content: '';
 	display: block;
@@ -658,7 +663,8 @@ footer {
 	justify-content: space-between;
 	gap: var(--m);
 	/* #content's 60rem minus its padding, so the text lines up with the page's */
-	width: 100%; /* body is a flex column (see body) */
+	width: 100%;
+	/* body is a flex column (see body) */
 	max-width: 58rem;
 	margin: 0 auto;
 	padding: var(--l);

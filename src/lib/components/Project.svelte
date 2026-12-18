@@ -5,8 +5,12 @@
 	import emblaCarouselSvelte from 'embla-carousel-svelte';
 	import type { EmblaCarouselType } from 'embla-carousel';
 	import { otherShowcases, thumb } from '#lib/config';
+	// width / height per showcase image, written by scripts/thumbs.sh
+	import aspects from '#lib/aspects.json';
+	const ar = (src: string) => (aspects as Record<string, number>)[src] ?? 4 / 3;
 
-	// Slides fill the 720px modal: phones get the small copy, sharp screens the full image
+	// Slides take each image's own aspect (sized in CSS), so nothing is letterboxed or cropped.
+	// Small copy on phones, full image on sharp screens
 	const sizes = '(max-width: 48rem) 90vw, 720px';
 	const srcset = (src: string) => `${thumb(`showcases/${src}`)} 720w, /media/showcases/${src} 2400w`;
 	import { shell } from '#lib/shell.svelte';
@@ -30,12 +34,12 @@
 <Modal label={p.title}>
 	{#snippet top()}
 		<div class="gallery">
-			<div class="viewport" use:emblaCarouselSvelte={{ options: { align: 'start', loop: images.length > 1, watchSlides: false }, plugins: [] }}
+			<div class="viewport" use:emblaCarouselSvelte={{ options: { align: 'center', loop: images.length > 1, watchSlides: false }, plugins: [] }}
 				onemblaInit={(e: CustomEvent) => (embla = e.detail)}>
-				<div class="track">
+				<div class="track" style="--maxar: {Math.max(...images.map((im) => ar(im.src)))}">
 					{#each images as img, i}
 						<!-- Same slide as the homepage carousel: blurred halo from --img, framed by .scene -->
-						<div class="scene" style="--img: url({thumb(`showcases/${img.src}`)})">
+						<div class="scene" style="--img: url({thumb(`showcases/${img.src}`)}); --ar: {ar(img.src)}">
 							<img src="/media/showcases/{img.src}" srcset={srcset(img.src)} {sizes} alt={img.description || p.title} loading={i ? 'lazy' : 'eager'}>
 							{#if img.description}
 								<div class="caption frost"><p>{img.description}</p></div>
@@ -52,8 +56,9 @@
 	{/snippet}
 
 	<h2>{p.title}</h2>
+	{#if p.description}<p class="tagline">{p.description}</p>{/if}
 	<div class="text">
-		<Html text={[p.description, p.body].filter(Boolean).join('\n\n')}/>
+		<Html text={p.body ?? ""}/>
 	</div>
 	{#if source || links.length}
 		<hr>
@@ -97,20 +102,26 @@
 		touch-action: pan-y pinch-zoom;
 	}
 
-	/* Slide: the image block, caption panel along its bottom */
+	/* Slide: width follows the image's aspect ratio at a viewport-scaled height, so portrait shots
+	   aren't cropped and neighbors peek in at the sides. Height also never exceeds what fits the
+	   viewport's width at that ratio (100cqw / ar), so landscape shots on phones fill the width
+	   uncropped. All slides share the height the widest one allows (--maxar), so a tall shot never
+	   leaves empty space under a short one. Ratios are known up front: slides never resize while loading */
+	.viewport { container-type: inline-size; }
+
 	.scene {
-		flex: 0 0 100%;
+		flex: 0 0 auto;
 		/* Margin, not the track's gap: Embla counts the last slide's margin when it loops */
 		margin-right: var(--l);
-		height: 20rem;
-		display: flex;
-		align-items: flex-end;
-		padding: var(--l);
+		height: min(clamp(14rem, 45vh, 24rem), 100cqw / var(--maxar));
+		aspect-ratio: var(--ar);
+		max-width: 100%;
+		padding: 0;
 	}
 
 	.scene img {
-		position: absolute;
-		inset: 0;
+		position: relative;
+		display: block;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
@@ -119,9 +130,12 @@
 		outline-offset: calc(-1 * var(--b));
 	}
 
+	/* Caption panel along the image's bottom */
 	.caption {
-		position: relative;
-		width: 100%;
+		position: absolute;
+		left: var(--l);
+		right: var(--l);
+		bottom: var(--l);
 		padding: var(--l);
 	}
 
@@ -139,6 +153,7 @@
 	.next { right: var(--l); }
 
 	h2 { margin: 0; }
+	.tagline { margin: -0.3em 0 var(--m); opacity: 0.75; line-height: 1.3; }
 	hr { margin: var(--s) 0; }
 
 	/* The whole dialog scrolls, gallery included, so the text needs no box of its own */
