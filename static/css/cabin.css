@@ -360,7 +360,7 @@ button,
 }
 
 /*
- * Rows of controls, the shell's spacing: buttons side by side --s apart (notifications.rs action
+ * Rows of controls, the shell's spacing: buttons side by side --b apart, so a hover outline (--b) meets the neighbor (notifications.rs action
  * buttons), list rows stacked --b apart (searchDialog.rs). Never sharing a border: the shell
  * has no joined (segmented) buttons; a choice of options is a row of buttons, the chosen one
  * pressed. .buttons is the side-by-side row.
@@ -369,7 +369,7 @@ button,
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: var(--s);
+	gap: var(--b);
 }
 
 /*
