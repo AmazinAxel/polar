@@ -1,3 +1,4 @@
+
 import { heroItems } from '#lib/config';
 
 // Modals whose URL is just /name; 'project' lives at /projects/slug
@@ -19,17 +20,16 @@ export const openProject = (i: number) => ((shell.project = i), (shell.modal = '
 
 export const keybinds: [string, string][] = [
 	['Space', 'Launcher'],
-	['?', 'This cheat sheet'],
-	['j / k', 'Scroll down / up'],
-	['d / u', 'Scroll half a page down / up'],
+	['?', 'This menu!!'],
+	['j / k', 'Scroll'],
+	['d / u', 'Scroll half a page'],
 	['g / G', 'Top / bottom of the page'],
-	['i', 'Random wallpaper'],
+	['i', 'Random wallpaper!'],
+	['h / l, ← →', 'Previous / next image carousel'],
 	['c', 'Clear oldest notification'],
-	['m', "Use oldest notification's action"],
-	['x / Esc', 'Close the modal'],
-	['↑ ↓ / Ctrl+j k', 'Launcher: move the selection'],
-	['Enter / Shift+Enter', 'Launcher: open / open in a new tab']
+	['m', "Open oldest notification's action"],
 ];
+
 
 export function randomHero() {
 	const n = heroItems.length;

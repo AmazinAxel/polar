@@ -24,6 +24,12 @@
 	// Any query string on the URL hides the source button. Read after mount: prerendered pages have no query
 	let hasQuery = $state(false);
 	onMount(() => (hasQuery = location.search !== ''));
+	// h / l: previous / next image in the carousel (ignored while typing)
+	const onkeydown = (e: KeyboardEvent) => {
+		if (e.ctrlKey || e.metaKey || e.altKey || (e.target instanceof HTMLElement && e.target.matches('input, textarea, select, [contenteditable]'))) return;
+		if (e.key === 'h' || e.key === 'ArrowLeft') embla?.scrollPrev();
+		else if (e.key === 'l' || e.key === 'ArrowRight') embla?.scrollNext();
+	};
 	const source = $derived(hasQuery ? undefined : p.source);
 	const links = $derived(p.links ?? []);
 </script>
@@ -31,6 +37,7 @@
 <!-- A shared project URL: fetch the first image with the HTML, not once the CSS and JS are in -->
 <svelte:head><link rel="preload" as="image" imagesrcset={srcset(images[0].src)} imagesizes={sizes} fetchpriority="high"></svelte:head>
 
+<svelte:window {onkeydown}/>
 <Modal label={p.title}>
 	{#snippet top()}
 		<div class="gallery">

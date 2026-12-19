@@ -84,7 +84,7 @@
 <Modal label="Borealis keybinds">
 	{#snippet header()}
 		<!-- svelte-ignore a11y_autofocus -->
-		<input bind:value={query} oninput={() => (pinned = null)} autofocus spellcheck="false" placeholder="Search keybinds" aria-label="Search keybinds"/>
+		<input bind:value={query} oninput={() => (pinned = null)} autofocus spellcheck="false" aria-label="Search keybinds"/>
 	{/snippet}
 	<div class="tabs">
 		{#each contexts as c}

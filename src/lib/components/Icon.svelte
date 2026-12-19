@@ -7,7 +7,7 @@
 </script>
 
 <script lang="ts">
-	type Name = 'discord' | 'external' | 'source' | 'location' | 'clock' | 'calendar' | 'keyboard' | 'left' | 'right' | 'up' | 'down' | 'rss' | 'sitemap';
+	type Name = 'discord' | 'external' | 'source' | 'location' | 'clock' | 'calendar' | 'keyboard' | 'left' | 'right' | 'up' | 'down' | 'rss' | 'sitemap' | 'search';
 	let { name, label }: { name: Name; label?: string } = $props();
 </script>
 
