@@ -1,0 +1,6 @@
+[submodule "content/borealis"]
+	path = content/borealis
+	url = https://github.com/AmazinAxel/borealis
+[submodule "content/flurry"]
+	path = content/flurry
+	url = https://github.com/AmazinAxel/flurry
