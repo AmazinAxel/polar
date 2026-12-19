@@ -228,6 +228,7 @@ export const otherShowcases: Showcase[] = [
 			{ src: 'aurora/aurora-time.avif', description: 'Legible watchface!' },
 			{ src: 'aurora/aurora-pomodoro.avif', description: 'Choose a Pomodoro preset!' },
 			{ src: 'aurora/aurora-logo.avif', description: 'Sleep/charging art' },
+			{ src: 'aurora/aurora-charge-cradle.avif', description: 'Charging station' },
 			// { src: 'aurora/aurora-logo-angle.avif', description: '' }
 		],
 		slug: 'aurora',
@@ -271,7 +272,8 @@ export const otherShowcases: Showcase[] = [
 			{ src: 'avalanche/avalanche.avif', description: '' },
 			{ src: 'avalanche/avalanche-sideview.avif', description: 'In a Flurry sideview!' },
 			{ src: 'avalanche/avalanche-mobile.avif', description: '' },
-			{ src: 'avalanche/avalanche-calendar.avif', description: '' }
+			{ src: 'avalanche/avalanche-calendar.avif', description: '' },
+			{ src: 'avalanche/avalanche-thermal-printer.avif', description: 'Thermal printer support!' }
 		],
 		slug: 'avalanche',
 		'source': 'https://github.com/AmazinAxel/avalanche',
