@@ -87,8 +87,8 @@
 	</div>
 
 	<div class="inputs">
-		<textarea bind:this={inputArea} bind:value={inputText} oninput={() => convertText()} placeholder="Normal text" aria-label="Normal text"></textarea>
+		<textarea bind:this={inputArea} bind:value={inputText} oninput={() => convertText()} placeholder="Normal text"aria-label="Normal text"></textarea>
 		<Icon name="down"/>
-		<textarea bind:value={outputText} oninput={() => convertText(false)} placeholder="Small text" aria-label="Small text"></textarea>
+		<textarea bind:value={outputText} oninput={() => convertText(false)} placeholder="Small text"aria-label="Small text"></textarea>
 	</div>
 </Modal>

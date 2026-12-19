@@ -274,7 +274,7 @@ export const otherShowcases: Showcase[] = [
 		],
 		slug: 'avalanche',
 		'source': 'https://github.com/AmazinAxel/avalanche',
-		description: 'Ultraefficient planner, brain dump and goaltracker with thermal printing support',
+		description: 'Ultraefficient planner and goal tracker with thermal printing support',
 		body: `
 			I've bounced around several different 'productivity' apps, each fundamentally incompatible with my keyboard oriented workflow. I was encumbered by extremely slow & mobile-unfriendly apps.
 

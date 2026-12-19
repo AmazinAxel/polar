@@ -5,7 +5,6 @@
 	import { otherShowcases, minecraftServers, thumb } from '#lib/config';
 	import { toggleModal, openProject, copyIp } from '#lib/shell.svelte';
 	import { toPath } from '#lib/routes';
-	import { lazyBg } from '#lib/lazyBg';
 </script>
 
 <style>
@@ -41,14 +40,14 @@
 
 <h2 id="mc">Minecraft server projects</h2>
 
-<div class="scene head" use:lazyBg={thumb('showcases/playboard.avif')}>
+<div class="scene head" style="--img: url({thumb('showcases/playboard.avif')})">
 	<h3>Playboard</h3>
 	<p>A platform & community for creators</p>
 	<a class="button frost logo" href="https://discord.playboardmc.com" target="_blank" rel="noopener noreferrer"><Icon name="discord" label="Playboard Discord server"/></a>
 </div>
 <div class="group">
 	{#each minecraftServers as { title, image, description, align, ips, links }}
-		<div class="scene" class:right={align == 'right'} use:lazyBg={thumb(`showcases/${image}`)}>
+		<div class="scene" class:right={align == 'right'} style="--img: url({thumb(`showcases/${image}`)})">
 			<h3>{title}</h3>
 			<p>{description}</p>
 			<div class="actions">

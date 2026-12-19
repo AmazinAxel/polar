@@ -237,10 +237,7 @@ hr {
 	outline-offset: 0;
 }
 
-/* Plain links: the underline is their focus mark too */
-a:not(.card, .button, .tile):focus-visible {
-	outline: none;
-}
+/* Plain links: keyboard focus gets the same blue2 outline as buttons (hover stays underline only) */
 
 /* Only with a real hover: on touch, :hover sticks after a tap and would leave the outline on.
  * Plain links skip it: their underline is the hover mark. */
