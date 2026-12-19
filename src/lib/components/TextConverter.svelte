@@ -2,6 +2,7 @@
 	import Icon from '#lib/components/Icon.svelte';
 	import MoreInfo from '#lib/components/moreInfo.svelte';
 	import Modal from './Modal.svelte';
+	import { isTouch } from '#lib/shell.svelte';
 
 	let inputText = $state('');
 	let outputText = $state('');
@@ -30,7 +31,7 @@
 	]));
 
 	let inputArea: HTMLTextAreaElement;
-	$effect(() => inputArea.focus());
+	$effect(() => { if (!isTouch()) inputArea.focus(); });
 
 	let copyTimeout: ReturnType<typeof setTimeout>;
 	function queueCopy() {

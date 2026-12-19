@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Turnstile } from 'svelte-turnstile';
-	import { notify } from '#lib/shell.svelte';
+	import { notify, isTouch } from '#lib/shell.svelte';
 	import Modal from './Modal.svelte';
 
 	let buttonText = $state('Send message');
@@ -41,7 +41,7 @@
 	<p>You can chat with me at <code>@amazinaxel</code> on Discord. Otherwise you may use this form! Please include a contact method if you would like a reply.</p>
 	<form method="POST" onsubmit={handleSubmit}>
 		<!-- svelte-ignore a11y_autofocus -->
-		<input type="text" name="title" placeholder="Subject"aria-label="Subject" autofocus/>
+		<input type="text" name="title" placeholder="Subject"aria-label="Subject" autofocus={!isTouch()}/>
 		<textarea name="message" placeholder="Message"aria-label="Message"></textarea>
 		<div class="captcha"><Turnstile siteKey="0x4AAAAAAAEGFTl2ESubJ-n9" theme="dark" appearance="interaction-only" bind:reset/></div>
 		<button type="submit" disabled={sending}>{buttonText}</button>

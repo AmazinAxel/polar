@@ -2,6 +2,7 @@
 	import { borealis, type Bind } from '#lib/borealis';
 	import Keys from './Keys.svelte';
 	import Modal from './Modal.svelte';
+	import { isTouch } from '#lib/shell.svelte';
 
 	const MODS = ['Ctrl', 'Super', 'Alt', 'Shift'];
 	// Shifted symbols live on their unshifted key
@@ -84,7 +85,7 @@
 <Modal label="Borealis keybinds">
 	{#snippet header()}
 		<!-- svelte-ignore a11y_autofocus -->
-		<input bind:value={query} oninput={() => (pinned = null)} autofocus spellcheck="false" aria-label="Search keybinds"/>
+		<input bind:value={query} oninput={() => (pinned = null)} autofocus={!isTouch()} spellcheck="false" aria-label="Search keybinds"/>
 	{/snippet}
 	<div class="tabs">
 		{#each contexts as c}
