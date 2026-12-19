@@ -33,7 +33,7 @@ export const otherShowcases: Showcase[] = [
 		title: 'Wintergreen',
 		slug: 'wintergreen',
 		image: 'wintergreen/wintergreen.avif',
-		description: 'Precached, hyperfocused reading firmware for Xteink X4',
+		description: 'Focused reading firmware for micro e-readers',
 		body: `
 		<strong>Why?</strong>
 
@@ -76,7 +76,7 @@ export const otherShowcases: Showcase[] = [
 		title: 'Snowboard + Conifer',
 		slug: 'snowboard',
 		image: 'snowboard/snowboard.avif',
-		description: `Ortholinear, columnarstaggered Corne-like low-profile CH32X035 wired split keeb with a custom firmware!`,
+		description: `Wired split keyboard with a custom firmware!`,
 		body: `
 			<b>CH32X035</b>
 
@@ -95,6 +95,7 @@ export const otherShowcases: Showcase[] = [
 			Snowboard has no LEDs and its wired-only PCB was cost optimized to be under $25 with tax & shipping!
 
 			It's extremely small, lightweight and ultra low-profile. I used linear Choc switches so the keyboard stays quiet.
+			Its design is based on a ortholinear, columnarstaggered Corne layout
 			However, it lacks features such as hotswaps and a plate.
 
 			I'm working on a v2 to improve my design!
@@ -148,7 +149,7 @@ export const otherShowcases: Showcase[] = [
 		],
 		slug: 'firewatch',
 		source: 'https://github.com/AmazinAxel/firewatch',
-		description: `ESP32 solar SDS011 wildfire smoke sensor displaying its AQI health readings on a TRMNL display`,
+		description: `Solar wildfire smoke sensor displaying its AQI health readings on an e-ink display`,
 		body: `
 			<strong>Firetracker</strong> is the ESP32-powered SDS011 particulate sensor. I hooked it up to a solar cell pack so it may be left outside or taken on the go.
 
@@ -159,7 +160,7 @@ export const otherShowcases: Showcase[] = [
 		image: 'snowpane/homelab.avif',
 		slug: 'snowpane',
 		source: 'https://github.com/AmazinAxel/snowpane',
-		description: `Ultra low power home server controller orchestrating my programs, backups, services and automations`,
+		description: `Display controller for an ultra low power home server orchestrating backups, services and automations`,
 		body: `
 			My always on Pi Zero 2W which:
 
@@ -206,7 +207,7 @@ export const otherShowcases: Showcase[] = [
 		],
 		slug: 'bark',
 		source: 'https://github.com/AmazinAxel/bark',
-		description: `Blot firmware + hardware intended for automated precise, high speed poster & stickersheet handwriting`,
+		description: `Pen plotter firmware + hardware intended for automated precise, high speed poster & stickersheet handwriting`,
 		body: `
 			Hack Club's Blot is a pen plotter. Originally made for programmable art, I joined the Stardance Ambassador program and wanted to use it for printing posters with a unique hand-drawn look.
 
@@ -231,7 +232,7 @@ export const otherShowcases: Showcase[] = [
 		],
 		slug: 'aurora',
 		source: 'https://github.com/AmazinAxel/aurora',
-		description: `Lightweight, highly legible Watchy firmware integrating a Pomodoro focus timer`,
+		description: `Lightweight, highly legible e-ink watch firmware integrating a Pomodoro focus timer`,
 		body: `
 			Being able to focus on a single task is one of my greatest shortcomings. I found a Pomodoro timer to help with focus, but I realized that a phone app is distracting and embedding it into <a href="/projects/borealis">Flurry</a> wouldn't help me for hardware tasks away from my computer.
 
