@@ -25,6 +25,9 @@
 		line-height: 1.6;
 	}
 	:global(a) { color: #88c0d0; }
+	:global(table) { border-collapse: collapse; width: 100%; }
+	:global(th), :global(td) { border: 1px solid #4c566a; padding: 0.3rem 0.6rem; text-align: left; }
+	:global(code) { background: #3b4252; padding: 0 0.25rem; border-radius: 3px; }
 	:global(pre) { background: #3b4252; padding: 1rem; border-radius: 6px; overflow-x: auto; }
 	header {
 		display: flex;
