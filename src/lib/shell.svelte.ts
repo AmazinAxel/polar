@@ -37,6 +37,10 @@ export function randomHero() {
 }
 
 export const touch = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
+// Touch at call time: a coarse pointer, or a page that marked <html>/<body> .touch (UA sniffing)
+export const isTouch = () =>
+	typeof document !== 'undefined' &&
+	(matchMedia('(hover: none) and (pointer: coarse)').matches || matchMedia('(pointer: coarse)').matches || !!document.querySelector('html.touch, body.touch'));
 
 let nextId = 0;
 let tipShown = false;

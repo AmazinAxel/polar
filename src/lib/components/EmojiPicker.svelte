@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { notify } from '#lib/shell.svelte';
+	import { notify, isTouch } from '#lib/shell.svelte';
 	import { allChars, searchableChars } from '#lib/emojis';
 	import MoreInfo from '#lib/components/moreInfo.svelte';
 	import Modal from './Modal.svelte';
@@ -32,7 +32,7 @@
 	let showSearchResults = $derived(!!query.trim());
 
 	let searchInput: HTMLInputElement;
-	$effect(() => searchInput.focus());
+	$effect(() => { if (!isTouch()) searchInput.focus(); });
 </script>
 <style>
 	@font-face {
