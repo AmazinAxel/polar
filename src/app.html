@@ -1,9 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="text-scale" content="scale" />
+		<meta charset="UTF-8" />
+		<link rel="icon" href="https://amazinaxel.com/favicon.ico" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+		<meta name="color-scheme" content="dark" />
+		<!-- cabin.css: flurry's look for the web, served by amazinaxel.com to every site (source: polar/static/css) -->
+		<link rel="stylesheet" href="https://amazinaxel.com/css/cabin.css" />
+		<link rel="stylesheet" href="https://amazinaxel.com/css/fonts.css" />
+		<!-- Hidden until the inlined fonts are decoded, so the first layout is the final one -->
+		<style>html:not(.fonts) body { visibility: hidden; }</style>
+		<noscript><style>body { visibility: visible !important; }</style></noscript>
+		<script>Promise.allSettled(["1em Sora Inline", "1em Iosevka Inline"].map((f) => document.fonts.load(f))).then(() => document.documentElement.classList.add("fonts"));</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

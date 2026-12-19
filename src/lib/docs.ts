@@ -15,7 +15,7 @@ export const pages: DocPage[] = Object.entries(files)
 		return {
 			project,
 			page: file === 'README' ? '' : file,
-			title: src.match(/^#\s+(.+)$/m)?.[1] ?? file,
+			title: src.match(/^#\s+(.+)$/m)?.[1].replaceAll("`", "") ?? file,
 			html: marked.parse(src, { async: false })
 		};
 	})

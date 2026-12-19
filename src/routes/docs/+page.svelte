@@ -5,8 +5,8 @@
 <svelte:head><title>Docs</title></svelte:head>
 
 <h1>Docs</h1>
-<ul>
+<div class="tiles">
 	{#each projects as p (p)}
-		<li><a href="/docs/{p}">{p}</a></li>
+		<a class="tile" href="/docs/{p}"><h3>{p}</h3></a>
 	{/each}
-</ul>
+</div>

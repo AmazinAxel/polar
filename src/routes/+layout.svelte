@@ -1,40 +1,26 @@
 <script lang="ts">
-	import favicon from '#lib/assets/favicon.svg';
+	import { page } from '$app/state';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+	const links = [['/', 'Home'], ['/docs/borealis', 'Borealis'], ['/docs/flurry', 'Flurry']];
 </script>
 
-<svelte:head>
-	<link rel="icon" href={favicon} />
-</svelte:head>
+<a id="skipToContent" href="#content">Skip to content</a>
 
-<header>
-	<a href="/" class="brand">borealis</a>
-	<nav><a href="/docs">docs</a></nav>
-</header>
+<nav class="buttons">
+	{#each links as [href, label] (href)}
+		<a class="button" {href} class:active={href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href)}>{label}</a>
+	{/each}
+</nav>
 
-<main>{@render children()}</main>
+<main id="content">{@render children()}</main>
+
+<footer>
+	<p>&copy;{new Date().getFullYear()} • AmazinAxel/Alec</p>
+	<a href="https://github.com/AmazinAxel/borealis-site" target="_blank" rel="noopener noreferrer">Source</a>
+</footer>
 
 <style>
-	:global(body) {
-		margin: 0;
-		font-family: system-ui, sans-serif;
-		background: #2e3440;
-		color: #eceff4;
-		line-height: 1.6;
-	}
-	:global(a) { color: #88c0d0; }
-	:global(table) { border-collapse: collapse; width: 100%; }
-	:global(th), :global(td) { border: 1px solid #4c566a; padding: 0.3rem 0.6rem; text-align: left; }
-	:global(code) { background: #3b4252; padding: 0 0.25rem; border-radius: 3px; }
-	:global(pre) { background: #3b4252; padding: 1rem; border-radius: 6px; overflow-x: auto; }
-	header {
-		display: flex;
-		justify-content: space-between;
-		padding: 1rem 2rem;
-		border-bottom: 1px solid #4c566a;
-	}
-	.brand { font-weight: bold; text-decoration: none; }
-	main { max-width: 960px; margin: 0 auto; padding: 2rem; }
+	nav { width: 100%; max-width: 60rem; margin: 0 auto; padding: var(--l) var(--l) 0; }
 </style>
