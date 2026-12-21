@@ -1,23 +1,25 @@
-#!/usr/bin/env nix-shell
-#!nix-shell -i bash -p libavif woff2 imagemagick
-# Convert every PNG/JPEG/WebP under static/media to AVIF and every TTF/OTF under static/fonts
-# to WOFF2, then point references in src/ and static/css/ at the new files.
-# An original is deleted only once its replacement exists and is smaller.
+#!/usr/bin/env bash
+# Converts every PNG/JPEG/WebP image to AVIF and every TTF/OTF font to WOFF2, then points references at
+# the new files. An original is deleted only once its replacement exists and is smaller.
+#   images: static/media (amazinaxel.com), borealis/imgs (docs screenshots, ![alt](name) in borealis/content)
+#   fonts:  cabin/fonts, src/lib/fonts, borealis/src/lib/fonts
 # Usage: scripts/optimize-media.sh [file...]   (no args: everything)
 set -euo pipefail
+command -v magick >/dev/null && command -v avifenc >/dev/null && command -v woff2_compress >/dev/null ||
+	exec nsp imagemagick libavif woff2 -c bash "$0" "$@"
 cd "$(dirname "$0")/.."
 
-MAX=${MAX:-2400}    # longest image side in px
-QUALITY=70   # avifenc -q (0-100)
-refs=(src static/css)
+MAX=${MAX:-2400}           # longest image side in px
+QUALITY=${QUALITY:-70}     # avifenc -q (0-100)
+refs=(src cabin borealis/src borealis/content)
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-# Rewrite references to $1 (path under static/) as $2: tries the longest path suffix that
-# appears anywhere, so 'media/showcases/a/b.png' matches 'a/b.png' in config.ts
+# Rewrite references to $1 as $2: tries the longest path suffix that appears anywhere, so
+# 'static/media/showcases/a/b.png' matches 'a/b.png' in config.ts and 'borealis/imgs/x.png' matches '](x.png'
 retarget() {
-	local old=$1 new=$2 tail=$1 newtail=$2
+	local old=$1 tail=$1 newtail=$2
 	while :; do
 		if grep -rlF -- "$tail" "${refs[@]}" >/dev/null 2>&1; then
 			grep -rlF -- "$tail" "${refs[@]}" | while read -r f; do
@@ -35,17 +37,16 @@ retarget() {
 size() { stat -c %s "$1"; }
 
 image() {
-	local src=$1 out=${1%.*}.avif in=$1
+	local src=$1 out=${1%.*}.avif
 	[[ -e $out ]] && { echo "skip $src: $out exists"; return; }
 	# resize (never upscale) and strip metadata/orientation into a lossless intermediate
-	in=$tmp/in.png
-	magick "$src" -auto-orient -strip -resize "${MAX}x${MAX}>" "$in"
-	avifenc -q "$QUALITY" -s 4 -j all "$in" "$out" >/dev/null
+	magick -regard-warnings "$src" -auto-orient -strip -resize "${MAX}x${MAX}>" "$tmp/in.png"
+	avifenc -q "$QUALITY" -s 4 -j all "$tmp/in.png" "$out" >/dev/null
 	if (( $(size "$out") >= $(size "$src") )); then
 		echo "keep $src: AVIF not smaller"; rm "$out"; return
 	fi
 	echo "$src $(size "$src") -> $out $(size "$out")"
-	retarget "${src#static/}" "${out#static/}"
+	retarget "$src" "$out"
 	rm "$src"
 }
 
@@ -54,7 +55,7 @@ font() {
 	[[ -e $out ]] && { echo "skip $src: $out exists"; return; }
 	woff2_compress "$src" >/dev/null
 	echo "$src $(size "$src") -> $out $(size "$out")"
-	retarget "${src#static/}" "${out#static/}"
+	retarget "$src" "$out"
 	# fix the @font-face format() next to the renamed url
 	grep -rlF -- "$(basename "$out")" "${refs[@]}" | xargs -r sed -i -E \
 		"/$(basename "$out" | sed 's/\./\\./g')/ s/format\('(truetype|opentype)'\)/format('woff2')/"
@@ -62,7 +63,7 @@ font() {
 }
 
 if (( $# )); then files=("$@"); else
-	mapfile -t files < <(find static/media static/fonts -type f \
+	mapfile -t files < <(find static/media borealis/imgs cabin/fonts src/lib/fonts borealis/src/lib/fonts -type f \
 		\( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.ttf' -o -iname '*.otf' \) | sort)
 fi
 

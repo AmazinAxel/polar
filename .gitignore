@@ -1,5 +1,7 @@
 node_modules
-/build
-*timestamp*
-/.svelte-kit
+build
+.svelte-kit
+.wrangler
+*.timestamp-*
 .claude/settings.local.json
+.comments

@@ -1,0 +1,29 @@
+/*
+ * The fonts every site in this repo renders with: Sora and Iosevka cut to the characters and weights in
+ * use (scripts/fonts.sh), bundled from the site's own origin and preloaded by Page.svelte. font-display:
+ * block, and app.html shows the page once they are in: text is laid out once, never swapped (no layout
+ * shift). Own family names, so cabin.css's whole-font url() faces (for sites linking it from
+ * amazinaxel.com) are never fetched.
+ */
+@font-face {
+	font-family: "Sora Sub";
+	font-weight: 400 700;
+	font-display: block;
+	src: url(fonts/sora-sub.woff2) format('woff2');
+}
+
+@font-face {
+	font-family: "Iosevka Sub";
+	font-display: block;
+	src: url(fonts/iosevka-sub.woff2) format('woff2');
+}
+
+body {
+	font-family: "Sora Sub", sans-serif;
+}
+
+code,
+pre,
+kbd {
+	font-family: "Iosevka Sub", monospace;
+}

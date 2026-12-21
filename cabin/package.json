@@ -1,0 +1,9 @@
+{
+	"name": "cabin",
+	"description": "What every site in this repo builds on: cabin.css (flurry's look for the web), fonts, icons, the page frame and the Vite config",
+	"private": true,
+	"type": "module",
+	"exports": {
+		"./*": "./*"
+	}
+}

@@ -50,6 +50,9 @@
 	--m: 8px;
 	--l: 16px;
 
+	/* Page column width (#content, and the footer under it): a page with wider content sets its own */
+	--page: 60rem;
+
 	--frost: #2e344099;
 	/* dark1 at 60%: frosted panels over images */
 	--tint: #2e344099;
@@ -100,7 +103,7 @@ html {
 	flex-grow: 1;
 	width: 100%;
 	/* Auto side margins in a flex column would shrink it to its content */
-	max-width: 60rem;
+	max-width: var(--page);
 	margin: 0 auto;
 	padding: var(--l);
 }
@@ -659,10 +662,10 @@ footer {
 	flex-wrap: wrap;
 	justify-content: space-between;
 	gap: var(--m);
-	/* #content's 60rem minus its padding, so the text lines up with the page's */
+	/* #content minus its padding, so the strip lines up with the page text */
 	width: 100%;
 	/* body is a flex column (see body) */
-	max-width: 58rem;
+	max-width: calc(var(--page) - 2 * var(--l));
 	margin: 0 auto;
 	padding: var(--l);
 	font-size: 0.8rem;

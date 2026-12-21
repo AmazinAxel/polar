@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Icon from '#lib/components/Icon.svelte';
+	import Icon from 'cabin/Icon.svelte';
 	import Hero from '#lib/components/hero.svelte';
 	import Intro from '#lib/components/Intro.svelte';
 	import { otherShowcases, minecraftServers, thumb } from '#lib/config';

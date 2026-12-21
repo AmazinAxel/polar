@@ -1,32 +1,42 @@
 {
 	"name": "amazinaxelsite",
-	"description": "My personal website",
+	"description": "My personal website, and the workspace root: borealis/ is borealis.amazinaxel.com, cabin/ the code both build on",
 	"version": "2.3.2",
+	"private": true,
+	"type": "module",
+	"workspaces": [
+		"cabin",
+		"borealis"
+	],
 	"scripts": {
-		"prepare": "svelte-kit sync",
+		"prepare": "svelte-kit sync && bun --cwd borealis svelte-kit sync",
+		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
-		"dev": "vite dev",
+		"check": "svelte-kit sync && svelte-check && bun --cwd borealis check",
 		"media": "scripts/optimize-media.sh",
 		"thumbs": "scripts/thumbs.sh",
 		"fonts": "scripts/fonts.sh"
 	},
 	"author": "AmazinAxel (Alec)",
 	"license": "UNLICENSED",
-	"dependencies": {
-		"@sveltejs/adapter-static": "^4.0.1",
-		"@sveltejs/kit": "^3.4.1",
-		"@sveltejs/vite-plugin-svelte": "^7.3.2",
-		"embla-carousel-svelte": "^8.6.0",
-		"fuse.js": "7.5.0",
-		"svelte": "^5.59.2",
-		"svelte-turnstile": "^0.11.0",
-		"typescript": "^6.0.3",
-		"vite": "^8.4.0"
-	},
-	"type": "module",
 	"imports": {
 		"#lib/*": "./src/lib/*"
 	},
-	"private": true
+	"dependencies": {
+		"embla-carousel-svelte": "^8.6.0",
+		"fuse.js": "7.5.0",
+		"svelte-turnstile": "^0.11.0",
+		"cabin": "workspace:*"
+	},
+	"devDependencies": {
+		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/kit": "^3.4.1",
+		"@sveltejs/vite-plugin-svelte": "^7.3.2",
+		"@types/node": "^26.6.12",
+		"svelte": "^5.59.2",
+		"svelte-check": "^4.7.8",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.0"
+	}
 }

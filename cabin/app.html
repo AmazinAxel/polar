@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en-US">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+		<meta name="color-scheme" content="dark" />
+		<style>html:not(.fonts) body{visibility:hidden}</style>
+		<noscript><style>body{visibility:visible!important}</style></noscript>
+		%sveltekit.head%
+	</head>
+	<body>
+		<div style="display: contents">%sveltekit.body%</div>
+		<!-- Shown once the fonts this page uses are in (cabin/faces.css), so the first layout is the final one.
+		     Layout first: that is what asks for the fonts, and fonts.ready then waits for them -->
+		<script>document.body.offsetWidth;document.fonts.ready.then(()=>document.documentElement.classList.add("fonts"))</script>
+	</body>
+</html>

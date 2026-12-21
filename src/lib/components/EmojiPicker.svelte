@@ -37,7 +37,7 @@
 <style>
 	@font-face {
 		font-family: 'Monocraft';
-		src: url(/fonts/monocraft-picker.woff2) format('woff2'); /* scripts/fonts.sh: just these characters */
+		src: url(../fonts/monocraft-picker.woff2) format('woff2'); /* scripts/fonts.sh: just these characters */
 		font-display: block;
 	}
 	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr)); gap: var(--s); max-height: 50vh; overflow-y: auto; }

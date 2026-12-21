@@ -3,7 +3,7 @@
 	import { otherShowcases, minecraftServers, launcherDefaults } from '#lib/config';
 	import { closeModal, toggleModal, openProject } from '#lib/shell.svelte';
 	import Modal from './Modal.svelte';
-	import Icon from './Icon.svelte';
+	import Icon from 'cabin/Icon.svelte';
 
 	// external: opens in a new tab, marked with the external arrow
 	// aliases: other words that find it (matched like the name, not shown)

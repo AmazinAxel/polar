@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Icon from '#lib/components/Icon.svelte';
+	import Icon from 'cabin/Icon.svelte';
 	import { heroItems, thumb } from '#lib/config';
 	import { shell } from '#lib/shell.svelte';
 	let { children } = $props();

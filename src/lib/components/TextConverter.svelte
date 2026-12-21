@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Icon from '#lib/components/Icon.svelte';
+	import Icon from 'cabin/Icon.svelte';
 	import MoreInfo from '#lib/components/moreInfo.svelte';
 	import Modal from './Modal.svelte';
 	import { isTouch } from '#lib/shell.svelte';

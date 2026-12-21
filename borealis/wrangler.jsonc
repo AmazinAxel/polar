@@ -1,10 +1,11 @@
 {
-	"$schema": "node_modules/wrangler/config-schema.json",
+	"$schema": "../node_modules/wrangler/config-schema.json",
 	"name": "borealis",
 	"compatibility_date": "2026-12-16",
 	"workers_dev": true,
 	"preview_urls": false,
 	"assets": {
-		"directory": "./build"
+		"directory": "./build",
+		"not_found_handling": "404-page"
 	}
 }

@@ -2,7 +2,7 @@
 	// Renders trusted HTML from config.ts. Blank lines split paragraphs.
 	// Links: href="/contact" or "/projects/slug" opens that modal, "#id" jumps, URLs open in a new tab with the external icon
 	import { mount } from 'svelte';
-	import Icon from '#lib/components/Icon.svelte';
+	import Icon from 'cabin/Icon.svelte';
 	import { fromPath } from '#lib/routes';
 	import { openProject, toggleModal } from '#lib/shell.svelte';
 

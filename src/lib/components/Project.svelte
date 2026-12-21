@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import Icon from '#lib/components/Icon.svelte';
+	import Icon from 'cabin/Icon.svelte';
 	import Html from '#lib/components/Html.svelte';
 	import emblaCarouselSvelte from 'embla-carousel-svelte';
 	import type { EmblaCarouselType } from 'embla-carousel';

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import Icon from './Icon.svelte';
+	import Icon from 'cabin/Icon.svelte';
 	import { replaceState } from '$app/navigation';
 	import { shell, toggleModal, clearOldest, invokeOldest, randomHero, notify, resetNotes, type ModalName } from '#lib/shell.svelte';
 	import { fromPath, toPath } from '#lib/routes';

@@ -5,7 +5,7 @@
 	import { MediaQuery } from 'svelte/reactivity';
 	import { heroItems, thumb } from '#lib/config';
 	import { shell, closeModal, isTouch } from '#lib/shell.svelte';
-	import Icon from './Icon.svelte';
+	import Icon from 'cabin/Icon.svelte';
 
 	// top replaces the wallpaper header (e.g. a gallery)
 	// label names the dialog when there's no text header (a search box, a gallery)

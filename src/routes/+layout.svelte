@@ -1,20 +1,14 @@
 <script lang="ts">
-	import Icon from "#lib/components/Icon.svelte";
+	import Icon from 'cabin/Icon.svelte';
+	import Page from 'cabin/Page.svelte';
 	import Shell from '#lib/components/Shell.svelte';
 	let { data, children } = $props();
 </script>
 
-<a id="skipToContent" href="#content">Skip to content</a>
-<Shell hero={data.hero}/>
+<svelte:head><link rel="icon" href="/favicon.ico" /></svelte:head>
 
-	<main id="content">
-		{@render children?.()}
-	</main>
-
-	<footer>
-		<div>
-			<p>&copy;2016-{new Date().getFullYear()} • AmazinAxel/Alec</p>
-			<a href="https://github.com/AmazinAxel/polar" target="_blank" rel="noopener noreferrer">Generated {data.date}</a>
-		</div>
-		<a href="https://derpydoggo.is-a.dev" target="_blank" rel="noopener noreferrer">lil' bro's site <Icon name="external"/></a>
-	</footer>
+<Page since={2016} mono>
+	{#snippet before()}<Shell hero={data.hero}/>{/snippet}
+	{@render children()}
+	{#snippet links()}<a href="https://derpydoggo.is-a.dev" target="_blank" rel="noopener noreferrer">lil' bro's site <Icon name="external"/></a>{/snippet}
+</Page>
