@@ -36,9 +36,7 @@ modules = [
 }
 ```
 
-## Also set:
-
-`borealis.flake` or where your flake is, which is used by [`nde`](/docs/borealis/deploying). Defaults to `~/Projects/flake` - if you don't configure this properly you can fall back to a traditional nixos-rebuild command
+You should also set `borealis.flake` which is where your flake is that is used by [`nde`](/docs/borealis/deploying), or you can just have your flake in `~/Projects/flake`. If you don't configure this properly you can fall back to a traditional nixos-rebuild command!
 
 Then pick a [profile](/docs/borealis/profiles) and add some [apps](/docs/borealis/apps). You can also review every setting in [Options](/docs/borealis/options)!
 
