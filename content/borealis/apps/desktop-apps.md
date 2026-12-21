@@ -4,7 +4,7 @@
 
 ## Discord
 
-Plain Discord without the FHS environment (so its ~530 MB smaller!)
+Plain Discord without the FHS environment (so it's ~530 MB smaller!)
 
 ## FlashPrint
 
@@ -22,7 +22,9 @@ Includes Writer, Calc, Impress
 
 ## VS Code
 
-Includes CSV, Github Actions, Live Server, Remote SSH & Live Share by default
+Includes CSV, GitHub Actions, Live Server, Remote SSH & Live Share by default
+
+# Non-apps that you might want
 
 ### bun
 

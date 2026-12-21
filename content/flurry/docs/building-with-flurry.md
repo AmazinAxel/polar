@@ -17,7 +17,7 @@ home-manager.users.me = {
 };
 ```
 
-Flurry starts with your sway session and restarts on its own if it ever stops. It has no command line tool: you bind sway keys to Flurry commands (`bindsym Mod4+space nop flurry toggle launcher`). See [Keybinds](/docs/flurry/keybinds) for the list.
+Flurry starts with your sway session and restarts on its own if it ever stops. It has no command line tool: you bind sway keys to Flurry commands (`bindsym Mod4+space nop flurry toggle launcher`). See [Commands](#commands) for the list.
 
 Flurry has no global keybinds of its own. Sway sends commands as `nop flurry <cmd> [arg]`, and each window handles its own keys while open. [Borealis](/docs/borealis/keybinds) sets default bindings. For what each window does, see [Using Flurry](/docs/flurry/menus).
 
@@ -48,7 +48,7 @@ Bind these in sway, e.g. `bindsym Mod4+space nop flurry toggle launcher`.
 | `randomWallpaper`                                                                  | Random wallpaper                                                                        |
 | `theme`                                                                            | Toggle dark/light                                                                       |
 | `dim`                                                                              | Toggle dim                                                                              |
-| `toggleStreamingMode`                                                              | Toggle streaming mode                                                                   |
+| `toggleStreamingMode`                                                              | Toggle Streaming mode                                                                   |
 | `toggleFocus` / `cancelBreak`                                                      | Focus mode / cancel break                                                               |
 
 While locked, only `lock`, `media`, `mpris`, `brightness`, `volume` and `dim` work.
@@ -69,7 +69,7 @@ While locked, only `lock`, `media`, `mpris`, `brightness`, `volume` and `dim` wo
 | Type                              | Search                                                 |
 | ↑ ↓ / Ctrl + K J                  | Move selection                                         |
 | Enter                             | Open / copy login                                      |
-| Ctrl + 1–9                        | Open that row                                          |
+| Shift + 1–9                       | Open that row                                          |
 | Shift + Enter, Ctrl + Shift + 1–9 | Launcher: open a focus-blocked app by starting a break |
 
 ## Save a password
@@ -88,7 +88,7 @@ While locked, only `lock`, `media`, `mpris`, `brightness`, `volume` and `dim` wo
 | ↑ ↓ / Ctrl + K J     | Move selection                                              |
 | Enter / Ctrl + Enter | Copy selected                                               |
 | Ctrl + ↑ ↓           | Move selection                                              |
-| Ctrl + 1–9           | Copy that row                                               |
+| Shift + 1–9          | Copy that row                                               |
 | Ctrl + C             | Copy the 2nd most recent entry                              |
 | Ctrl + E             | Edit image (swappy)                                         |
 | Ctrl + G             | Open in image viewer                                        |
@@ -324,4 +324,4 @@ Flurry uses these if installed:
 | `swappy`                     | editing screenshots                       |
 | `xdg-open`                   | the default file manager and image viewer |
 
-Plus whatever programs your [settings](/docs/flurry/settings) name
+Plus whatever programs your [settings](#settings) name

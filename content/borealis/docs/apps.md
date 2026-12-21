@@ -39,11 +39,11 @@ Graphical configs or apps on headless hosts are skipped!
 | [`pass-sync`](/docs/borealis/pass-sync)                            | safe sync for your password store                                 |
 | [`wallpaper-optimize`](/docs/borealis/wallpaper-optimize)          | makes wallpapers load faster                                      |
 | [`bluetooth-audio`](/docs/borealis/bluetooth-audio)                | earbuds without stray input events and allows two outputs at once |
-| [`printing`](/docs/borealis/printing)                              | Printing over CUPS                                                |
+| [`printing`](/docs/borealis/printing)                              | printing over CUPS                                                |
 | [`m`](/docs/borealis/m)                                            | small system monitor                                              |
 | [`bun`](/docs/borealis/desktop-apps#bun)                           | Bun runtime                                                       |
 | [`skript`](/docs/borealis/desktop-apps#skript)                     | Skript highlighting in Helix                                      |
-| [`dns-strict`](/docs/borealis/desktop-apps#dns-strict)             | encrypted DNS with no fallback for servers security               |
+| [`dns-strict`](/docs/borealis/desktop-apps#dns-strict)             | encrypted DNS with no fallback for server security               |
 | [`playit`](/docs/borealis/desktop-apps#playit)                     | playit.gg tunnel agent!                                           |
 | [`xfs-slim`](/docs/borealis/desktop-apps#xfs-slim)                 | XFS drive support                                                 |
 | [`server-hardening`](/docs/borealis/desktop-apps#server-hardening) | extra hardening for public servers                                |
@@ -53,4 +53,4 @@ Graphical configs or apps on headless hosts are skipped!
 | Module                                                       |                                                                                         |
 | ------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
 | [`claude`](/docs/borealis/claude)                            | Claude Code (highly token and UX optimized!!)                                           |
-| [`claude-caps`](/docs/borealis/claude#caps-lock-claude-caps) | Caps lock as the Claude button and uses its LED for sessions/instances waiting for you! |
+| [`claude-caps`](/docs/borealis/claude#caps-lock-claude-caps-for-long-horizon-sessions) | Caps lock as the Claude button and uses its LED for sessions/instances waiting for you! |

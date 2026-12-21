@@ -9,7 +9,7 @@ Some of its features:
 - Hosts on the same network connect directly and find each other on their own!
 - Everything else goes through a **hub** which is one host reachable from anywhere (a public address or a UDP tunnel from something like Playit)
 - Laptops and desktops can send all their traffic out through the hub as a VPN in case some additional privacy away from home is needed
-- For security, ssh and mesh-only services (like the [build host's](/docs/borealis/options#borealis-buildhost) cache or [Valent](/docs/borealis/valent)) are reachable over the mesh only! No external actors can even reach some of your most vulnerable system access.
+- For security, ssh and mesh-only services (like the [build host's](/docs/borealis/options#borealis-buildhost-text) cache or [Valent](/docs/borealis/valent)) are reachable over the mesh only! No external actors can even reach some of your most vulnerable system access.
 
 ## Setup
 
@@ -30,14 +30,14 @@ borealis.mesh = {
 };
 ```
 
-| Peer option                 | Default                 | Meaning                                                                                                               |
-| --------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `id`                        | required                | A number from 1 to 254, unique in the mesh                                                                            |
-| `trusted`                   | `false`                 | May connect to other hosts (ssh in, use the VPN). Untrusted hosts like servers can only answer, and reach `openPorts` |
-| `openPorts`                 | `[ ]`                   | TCP ports on this host that any peer may open                                                                         |
-| `endpoint`                  | `null`                  | For the hub only - this is its public address or hostname                                                             |
-| `endpoints.{mesh,hub,exit}` | endpoint + default port | For hub only - set these instead of `endpoint` if its behind a UDP tunnel (set `hub` and `exit`, leave `mesh` unset!) |
-| `mobile`                    | `false`                 | A phone using the WireGuard app                                                                                       |
+| Peer option                 | Default                 | Meaning                                                                                                                |
+| --------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `id`                        | required                | A number from 1 to 254, unique in the mesh                                                                             |
+| `trusted`                   | `false`                 | May connect to other hosts (ssh in, use the VPN). Untrusted hosts like servers can only answer, and reach `openPorts`  |
+| `openPorts`                 | `[ ]`                   | TCP ports on this host that any peer may open                                                                          |
+| `endpoint`                  | `null`                  | For the hub only - this is its public address or hostname                                                              |
+| `endpoints.{mesh,hub,exit}` | endpoint + default port | For hub only - set these instead of `endpoint` if it's behind a UDP tunnel (set `hub` and `exit`, leave `mesh` unset!) |
+| `mobile`                    | `false`                 | A phone using the WireGuard app                                                                                        |
 
 <br>
 
@@ -65,7 +65,7 @@ Add the phone to `peers` with `mobile = true` and deploy. Then run `mesh-phone <
 
 ## Preshared keys
 
-Preshared keys add a second key per pair of hosts that protects against this at no speed cost to you! Each host only holds the keys for its own links, and the master seed stays on your trusted desktops!!
+Preshared keys add a second key per pair of hosts that protects against stolen devices at no speed cost to you! Each host only holds the keys for its own links, and the master seed stays on your trusted desktops!!
 
 | Command                                   |                                                 |
 | ----------------------------------------- | ----------------------------------------------- |
@@ -94,7 +94,7 @@ After losing a desktop that held the seed (or any time): if the seed may be comp
 
 A lost host that never held the seed only needs `mesh-revoke`: it only had its own links' keys, and they stop working with it.
 
-# Rosenpass on top (`borealis.mesh.rosenpass`)
+## Rosenpass on top (`borealis.mesh.rosenpass`)
 
 The static pair keys above stop someone who records traffic today from reading it later with a quantum computer, as
 long as the seed that derives them stays secret. Rosenpass removes that last condition: every two minutes each pair
@@ -102,7 +102,7 @@ runs a post-quantum key exchange (Classic McEliece + ML-KEM) and the result beco
 key. Recorded traffic then stays sealed even against someone who later steals the seed, a host's disk or every key in
 the mesh (forward secrecy). Speed: none on the data path; one exchange of about 1 KB per pair every two minutes.
 
-## Design
+### Design
 
 - **Keys:** each host makes its own Rosenpass key pair on the first deploy with `rosenpass = true`
   (`mesh-rosenpass-key.service`: `/var/lib/wireguard/rosenpass/secret`, root 0600, and `public`, 524 KB, 0644, on
@@ -119,7 +119,7 @@ the mesh (forward secrecy). Speed: none on the data path; one exchange of about 
 - **Never strands a host:** `mesh-rosenpass` (rosenpass plus `apps/mesh-rosenpass.sh`) sets every mesh peer's key:
   the pair's Rosenpass key while one is fresh, the static key otherwise. Fresh means made within 3 minutes by the boot
   clock, so a laptop waking from sleep drops to the static key at once, as its peers did while it slept. Rosenpass's own
-  behaviour (a random key after 3 minutes without an exchange, which would kill the link and, inside the mesh, the next
+  behavior (a random key after 3 minutes without an exchange, which would kill the link and, inside the mesh, the next
   exchange too) is overridden. A host that is offline, not yet deployed, or without Rosenpass simply keeps the static
   keys with everyone, which still handshake.
 - **Short hiccups, never a stuck link:** when one end loses its Rosenpass key while the other still holds it, the pair
@@ -130,14 +130,14 @@ the mesh (forward secrecy). Speed: none on the data path; one exchange of about 
 - **Hardening:** runs as a dynamic user with only CAP_NET_ADMIN (for `wg set`) and the systemd-network group (reads
   the static keys), secret key passed as a credential, Rosenpass keys only in its 0700 runtime directory (RAM).
 
-## Commands
+### Commands
 
 - `mesh-rp collect [host...]` (a desktop or the build host): copy each host's public key into
   `rosenpass-keys/` on the build host's checkout (git add -N), then commit and `nde -a`.
 - `mesh-rp status`: this host's peers, `pq` (fresh Rosenpass key), `static` (fallback) or `unknown` (just started,
   settles within 3 minutes), and the service's recent log.
 
-## Rollout
+### Rollout
 
 Needs the static keys on first (above). Every step is a plain switch: a pair changes keys only when both ends have
 both public keys, and then both change in the same exchange.
@@ -155,7 +155,7 @@ A new host: `mesh-provision`/`mesh-enroll` as usual; it makes its key on first b
 commit, `nde -a`. A lost host: `mesh-revoke` also deletes its `.pk`; nothing to rotate. New epoch of the static keys:
 as above; Rosenpass restarts with the new keys on the same reboot.
 
-### A host that missed the rollout
+#### A host that missed the rollout
 
 It still runs without keys, so the others refuse it. From a trusted desktop on the same network:
 

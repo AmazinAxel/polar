@@ -2,6 +2,8 @@
 
 You get preconfigured apps and a configuration that is speedy and highly secure!
 
+![Borealis desktop](hero.avif "wide")
+
 **If you're using an agent:** point it toward `https://raw.githubusercontent.com/AmazinAxel/borealis/main/AGENTS.md` for a guided setup - it can even set up Borealis for you!
 
 ## Create a flake (if you don't have one already)
@@ -17,9 +19,9 @@ The Borealis template gives you `flake.nix` and `host.nix`:
 ```nix
 # flake.nix
 modules = [
-  borealis.nixosModules.laptop # or desktop if you dont want laptop-related features like battery, power profiles or bluetooth
+  borealis.nixosModules.laptop # or desktop if you don't want laptop-related features like battery, power profiles or bluetooth
   borealis.nixosModules.discord # apps, like this!!
-  ./hardware-configuration.nix # you need this!!! Borealis does NOT supply this, since its specific to your computer!
+  ./hardware-configuration.nix # you need this!!! Borealis does NOT supply this, since it's specific to your computer!
   ./host.nix
 ];
 ```

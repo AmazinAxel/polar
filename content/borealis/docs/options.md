@@ -10,13 +10,13 @@ Defaults to `/home/<user>/Projects/flake`, this is where your flake source is lo
 
 ## borealis.deploy
 
-Default `{ }`, this is what `nde` does for each host when you dont give `-s` or `-r`. You can declare `"boot"`, `"switch"` or `"reboot"` and `nde -a` will deploy every single host in this list!
+Default `{ }`, this is what `nde` does for each host when you don't give `-s` or `-r`. You can declare `"boot"`, `"switch"` or `"reboot"` and `nde -a` will deploy every single host in this list!
 
 ```nix
 borealis.deploy = { desktop = "switch"; server = "boot"; pi = "reboot"; };
 ```
 
-I recommend having lesser capable devices (ones with less than 2 gigs of memory use either "boot" or "reboot")
+I recommend having lesser capable devices (ones with less than 2 gigs of memory) use either "boot" or "reboot"
 
 ## borealis.buildHost _(text)_
 
@@ -32,7 +32,7 @@ Paths to persist where persist-prune should never delete, so you can store thing
 
 ## borealis.yaziHosts
 
-SFTP/SSH hosts that [yazi](/docs/borealis/yazi#remote-hosts) can open! `g` + that host key will open that host.
+SFTP/SSH hosts that [yazi](/docs/borealis/yazi) can open! `g` + that host key will open that host.
 
 ```nix
 borealis.yaziHosts = { p = "server"; };
@@ -40,7 +40,7 @@ borealis.yaziHosts = { p = "server"; };
 
 ## borealis.claudeCaps.sshHosts
 
-In [`claude-caps`](/docs/borealis/claude#caps-lock-claude-caps), if you are running any Claude Code sessions on these hosts will also turn on your Caps Lock LED on your keyboard. You will need to ensure that each host's sshd has `AllowStreamLocalForwarding` and `StreamLocalBindUnlink` enabled!
+In [`claude-caps`](/docs/borealis/claude#caps-lock-claude-caps-for-long-horizon-sessions), if you are running any Claude Code sessions on these hosts this will also turn on your Caps Lock LED on your keyboard. You will need to ensure that each host's sshd has `AllowStreamLocalForwarding` and `StreamLocalBindUnlink` enabled!
 
 ## borealis.passSync.signers
 

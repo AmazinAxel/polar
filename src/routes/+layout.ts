@@ -1,4 +1,6 @@
 export const prerender = true;
+// fully static: no client JS anywhere (nothing on the site is interactive; the docs sidebar toggle is CSS-only)
+export const csr = false;
 
 // Build date as "MM/DD/YYYY HH:MM TZ" in Pacific time (same as polar), e.g. "12/18/2026 12:15 PST"
 function formatDate(d: Date) {

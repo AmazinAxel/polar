@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Convert every PNG/JPEG/WebP in imgs/ to AVIF, then point ```figure references in the docs
+# Convert every PNG/JPEG/WebP in imgs/ to AVIF, then point ![alt](name) image references in the docs
 # (content/*/README.md, docs/, apps/) at the new file. The original is deleted only once its
 # replacement exists and is smaller. Tools from PATH, else through nsp.
 # Usage: scripts/optimize-media.sh [file...]   (no args: everything in imgs/)
@@ -27,7 +27,7 @@ for src in "${files[@]}"; do
 	if (( $(size "$tmp/out.avif") >= $(size "$src") )); then echo "keep $src: AVIF not smaller"; continue; fi
 	mv "$tmp/out.avif" "$out"
 	echo "$src $(( $(size "$src") / 1024 ))K -> $out $(( $(size "$out") / 1024 ))K"
-	grep -rlF --include='*.md' -- "figure $old" content/*/README.md content/*/docs content/*/apps 2>/dev/null \
-		| xargs -r sed -i "s/figure ${old//./\\.}/figure $new/g" || true
+	grep -rlF --include='*.md' -- "]($old" content/*/README.md content/*/docs content/*/apps 2>/dev/null \
+		| xargs -r sed -i "s/](${old//./\\.}/]($new/g" || true
 	rm "$src"
 done

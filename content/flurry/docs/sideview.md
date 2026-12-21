@@ -2,6 +2,8 @@
 
 Sideview is a web panel docked at the side of the screen. Each page has a name and a key; it starts the first time you open it. You can configure 3 pages to point at any URL you want!
 
+![Sideview open next to a window](full-sideview.avif "wide")
+
 ```nix
 programs.flurry.settings.sideview = {
   plan = "https://example.com/plan";

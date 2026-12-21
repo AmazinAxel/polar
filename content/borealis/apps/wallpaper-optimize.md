@@ -1,11 +1,9 @@
 # wallpaper-optimize
 
-Converts wallpapers into the format Flurry loads fastest, so changing wallpaper (**Mod + I**) is instant.
+A simple tool to optimize and convert wallpapers into the format Flurry can load the quickest. It saves you RAM and makes it so changing wallpapers is practically instant! Just run:
 
 ```fish
 wallpaper-optimize ~/Wallpapers/*
 ```
 
-Each image is rewritten in place as a JPEG just large enough to cover a 1920x1080 screen. Images are never scaled up. A PNG or WebP is replaced by a `.jpg` of the same name (skipped if that file already exists).
-
-Only JPEG, PNG and WebP files are read; anything else is skipped.
+Your old JPEGs, PNGs and WebPs retain pretty much all of their quality and are scaled to a 1920x1080 screen to save space! Images are never scaled up

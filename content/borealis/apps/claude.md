@@ -10,7 +10,7 @@ Launchers run with `--dangerously-skip-permissions`: commands run without prompt
 | -------------------- | -------------------------------------------------------------------------- |
 | `c [project] [args]` | New session, in `~/Projects/<project>` or in your current dir if not given |
 | `cr [project]`       | Resume a Claude session                                                    |
-| `cq [project]`       | Quick session where we use Haiku, only Bash/Read/Edit/Write.               |
+| `cq [project]`       | Quick session where we use Haiku, only Bash/Read/Edit/Write.              |
 | `cqr [project]`      | Resume a quick session                                                     |
 
 ## In Claude Code
@@ -33,7 +33,7 @@ Launchers run with `--dangerously-skip-permissions`: commands run without prompt
 | ----------- | --------------------------------------------------------------------------- |
 | `/handoff`  | Writes the session state to a per-project file so you can continue it later |
 | `/next`     | Continues from the last handoff (to be used in a new session)               |
-| `/optimize` | Full repo audit: security, bugs, structure, performance, etc                |
+| `/optimize` | Full repo audit: security, bugs, structure, performance, etc.               |
 
 ## Caps Lock (`claude-caps`) for long horizon sessions
 

@@ -18,7 +18,7 @@ Uses CachyOS kernel and has secure boot support, graphical, and configured with
 
 ## Laptop
 
-Everything in the desktop profile but with bluetooth, tlp power management [laptop-specific keybinds](/docs/borealis/keybinds#laptop)!
+Everything in the desktop profile but with bluetooth, tlp power management & laptop-specific keybinds!
 
 ## Arm
 
@@ -28,6 +28,6 @@ For aarch64 devices that boot from an SD card, like handhelds and the Raspberry 
 
 Headless Pi servers that configure the LED, disable bluetooth and configures Wi-Fi
 
-## headless
+## Headless
 
-For servers that have additional hardening, but you can also add [`server-hardening`](/docs/borealis/desktop-apps#server-hardening) for if this exposed to the public internet
+For servers that have additional hardening, but you can also add [`server-hardening`](/docs/borealis/desktop-apps#server-hardening) for if this is exposed to the public internet

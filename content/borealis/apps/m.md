@@ -1,5 +1,7 @@
 # m
 
+![m system monitor](full-m.avif "wide")
+
 ## Boxes
 
 | Key | Box                  |

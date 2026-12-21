@@ -15,25 +15,25 @@ Below are aliases in Fish that you should get to know! They are suuuuper useful:
 | `g [project]`                       | [gitui](/docs/borealis/gitui) there   |
 | `c` / `cr` / `cq` / `cqr [project]` | [Claude](/docs/borealis/claude) there |
 
-If you dont specify a project it will just use either your current directory or the Projects directory.
+If you don't specify a project it will just use either your current directory or the Projects directory.
 
 ## Nix
 
 | Alias                    |                                                              |
 | ------------------------ | ------------------------------------------------------------ |
-| `n`                      | `nix` (use it for other commands these alias don't provide!) |
+| `n`                      | `nix` (use it for other commands these aliases don't provide!) |
 | `nb`                     | `nix build`                                                  |
 | `nd`                     | `nix develop`                                                |
 | `nfu`                    | `nix flake update`                                           |
 | `nfc`                    | `nix flake check`                                            |
-| `nsp pkg... -c cmd args` | See ([deploying#nsp](/docs/borealis/deploying#nsp))          |
-| `nde [flags] [host...]`  | See ([deploying](/docs/borealis/deploying))                  |
+| `nsp pkg... -c cmd args` | See ([deploying#nsp](/docs/borealis/deploying#nsp))        |
+| `nde [flags] [host...]`  | See ([deploying](/docs/borealis/deploying))                |
 
 ## System
 
 | Alias                           | Does                                                                              |
 | ------------------------------- | --------------------------------------------------------------------------------- |
-| `fetch`                         | System summary/fetch script (we don't use Neofetch) (you probably dont need this) |
+| `fetch`                         | System summary/fetch script (we don't use Neofetch) (you probably don't need this) |
 | `m`                             | [System monitor](/docs/borealis/m)                                                |
 | `t [name]` / `tk name`          | Attach or create / kill a tmux session                                            |
 | `sudo persist-prune`            | List what in `/persist` nothing uses anymore so you can clean up your system!     |
