@@ -1,56 +1,50 @@
 # Claude
 
-Claude Code with a statusline, managed settings and a few skills (`claude`), plus Caps Lock as a Claude button (`claude-caps`).
+Claude Code preconfigured with a really nice statusline, managed settings and a few skills and Caps Lock as a Claude button (`claude-caps`)!
 
-> Launchers run with `--dangerously-skip-permissions`: commands run without prompts and without a sandbox. Managed settings only block reading secrets (ssh, gpg, pass, browser profiles) and editing files that run code later (shell/app config, git hooks, editor and Claude settings).
+Launchers run with `--dangerously-skip-permissions`: commands run without prompts and without a sandbox, so we prioritize efficiency where you're working in a safe project.
 
 ## Shell
 
-| Command | Starts |
-| --- | --- |
-| `c [project] [args]` | New session, in `~/Projects/<project>` if given |
-| `cr [project]` | Resume a session |
-| `cq [project]` | Quick session: Haiku, only Bash/Read/Edit/Write |
-| `cqr [project]` | Resume a quick session |
+| Command              |                                                                            |
+| -------------------- | -------------------------------------------------------------------------- |
+| `c [project] [args]` | New session, in `~/Projects/<project>` or in your current dir if not given |
+| `cr [project]`       | Resume a Claude session                                                    |
+| `cq [project]`       | Quick session where we use Haiku, only Bash/Read/Edit/Write.               |
+| `cqr [project]`      | Resume a quick session                                                     |
 
-## Keys inside Claude
+## In Claude Code
 
-No Alt bindings (tmux owns Alt).
-
-| Keys | Action |
-| --- | --- |
+| Keys     | Action                                 |
+| -------- | -------------------------------------- |
 | Ctrl + Q | Cycle mode (normal, plan, auto-accept) |
-| Ctrl + P | Model picker (Opus default; Sonnet, Haiku, Fable) |
-| Ctrl + N | `/clear` |
-| Ctrl + F | `/compact` |
-| Ctrl + Y | `/resume` |
-| Ctrl + B | `/btw` side question |
-| Ctrl + O | Transcript with thinking |
+| Ctrl + P | Model picker                           |
+| Ctrl + N | `/clear`                               |
+| Ctrl + F | `/compact`                             |
+| Ctrl + Y | `/resume`                              |
+| Ctrl + B | `/btw` side question                   |
+| Ctrl + O | Transcript with thinking               |
 
-Auto-compact is off: `/clear` (Ctrl + N) when the context fills. Selecting text copies it.
+**WE DO NOT USE AUTO-COMPACT!!** Please, please use Ctrl+N as often as you can for efficiency. You should learn how to manage context.
 
 ## Skills
 
-| Command | Does |
-| --- | --- |
-| `/handoff` | Writes the session state to a per-project file |
-| `/next` | Continues from the last handoff in a fresh session |
-| `/optimize` | Full repo audit: security, bugs, structure, performance, bloat |
+| Command     | Does                                                                        |
+| ----------- | --------------------------------------------------------------------------- |
+| `/handoff`  | Writes the session state to a per-project file so you can continue it later |
+| `/next`     | Continues from the last handoff (to be used in a new session)               |
+| `/optimize` | Full repo audit: security, bugs, structure, performance, etc                |
 
-## Statusline
+## Caps Lock (`claude-caps`) for long horizon sessions
 
-Left: vim mode, context as `[tokens/percent]` (yellow from 150k), and `+added/-deleted` lines when under `~/Projects`. Right: bars for the 5-hour and 7-day rate limits; the time until reset shows on the bar from 50% (5-hour) and 80% (7-day).
+The caps lock LED on your keyboard (most laptops have this) shows your sessions waiting for your reply! This is really helpful for when you give Claude some work and refocus yourself on some other task - aka long horizon jobs. Then, Claude will notify you if it finishes or needs your input. It appears off for none, on for one, blinking for two or more. You must use this in tmux and just focusing a session's tmux pane will clear it! If you are actively working in a tmux session with that Claude Code session, it will not notify you.
 
-## Caps Lock (`claude-caps`)
+| Keys                    |                                                                    |
+| ----------------------- | ------------------------------------------------------------------ |
+| Caps Lock               | Jump to the oldest waiting session otherwise the last one prompted |
+| Ctrl + Caps Lock        | New session (`c`)                                                  |
+| Shift + Caps Lock       | Resume (`cr`)                                                      |
+| Mod + Caps Lock         | New quick session (`cq`)                                           |
+| Mod + Shift + Caps Lock | Resume a quick session (`cqr`)                                     |
 
-The Caps Lock LED shows sessions waiting on you: off for none, on for one, blinking for two or more. Focusing a session's tmux pane clears it.
-
-| Keys | Action |
-| --- | --- |
-| Caps Lock | Jump to the oldest waiting session, else the last one prompted |
-| Ctrl + Caps Lock | New session (`c`) in a new terminal |
-| Shift + Caps Lock | Resume (`cr`) |
-| Mod + Caps Lock | New quick session (`cq`) |
-| Mod + Shift + Caps Lock | Resume a quick session (`cqr`) |
-
-A Caps session names its tmux session after the project as soon as `c` lands in it. Remote sessions report back over ssh for hosts listed in [`borealis.claudeCaps.sshHosts`](/docs/borealis/options#borealis-claudecaps-sshhosts) (interactive ssh only; their sshd needs `AllowStreamLocalForwarding` and `StreamLocalBindUnlink`). Caps Lock no longer toggles capitals.
+Caps lock as its original functionality will no longer work after you enable this. Personally, I find this a lot more useful.

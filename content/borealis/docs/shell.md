@@ -1,46 +1,41 @@
-# Shell and terminal
+# Shell & terminal
 
-fish is the shell on every host; foot is the desktop terminal (**Mod + Enter**). Desktop terminals start in tmux: see [tmux](/docs/borealis/tmux).
+If you're coming from a distro or operating system that isn't as terminal-centric, you'll need to adjust!!
 
-## foot
+`fish` is the shell for Borealis! Foot is the desktop terminal. We use [tmux](/docs/borealis/tmux) for organized terminal use.
 
-- Iosevka Nerd Font, Nord palette; light/dark follows **Mod + B**.
-- Runs as a server, so new windows (`footclient`) open instantly.
-- Ctrl + Backspace deletes a word, also inside tmux.
-- Ctrl + Shift + C / V copy and paste; Ctrl + + / - / 0 zoom.
+Below are aliases in Fish that you should get to know! They are suuuuper useful:
 
 ## Projects
 
-| Command | Does |
-| --- | --- |
-| `cdp [project]` | cd into `~/Projects/<project>` |
-| `h [project]` | [Helix](/docs/borealis/helix) there |
-| `g [project]` | [gitui](/docs/borealis/gitui) there |
+| Alias                               |                                       |
+| ----------------------------------- | ------------------------------------- |
+| `cdp [project]`                     | cd into `~/Projects/<project>`        |
+| `h [project]`                       | [Helix](/docs/borealis/helix) there   |
+| `g [project]`                       | [gitui](/docs/borealis/gitui) there   |
 | `c` / `cr` / `cq` / `cqr [project]` | [Claude](/docs/borealis/claude) there |
 
-All of them complete project names.
+If you dont specify a project it will just use either your current directory or the Projects directory.
 
 ## Nix
 
-| Command | Runs |
-| --- | --- |
-| `n` | `nix` |
-| `nb` | `nix build` |
-| `nd` | `nix develop` |
-| `nfu` | `nix flake update` |
-| `nfc` | `nix flake check` |
-| `nsp pkg... -c cmd args` | one-off command with packages ([deploying](/docs/borealis/deploying#nsp)) |
-| `nde [flags] [host...]` | deploy ([deploying](/docs/borealis/deploying)) |
+| Alias                    |                                                              |
+| ------------------------ | ------------------------------------------------------------ |
+| `n`                      | `nix` (use it for other commands these alias don't provide!) |
+| `nb`                     | `nix build`                                                  |
+| `nd`                     | `nix develop`                                                |
+| `nfu`                    | `nix flake update`                                           |
+| `nfc`                    | `nix flake check`                                            |
+| `nsp pkg... -c cmd args` | See ([deploying#nsp](/docs/borealis/deploying#nsp))          |
+| `nde [flags] [host...]`  | See ([deploying](/docs/borealis/deploying))                  |
 
 ## System
 
-| Command | Does |
-| --- | --- |
-| `fetch` | System summary; runs at the start of every shell outside tmux |
-| `m` | [System monitor](/docs/borealis/m) |
-| `t [name]` / `tk name` | Attach or create / kill a tmux session |
-| `sudo persist-prune` | List what in `/persist` nothing uses anymore, then delete it after a `y` |
-| `dns-portal` / `dns-portal off` | Relax strict DNS-over-TLS so a captive portal loads / restore it (reboot restores too) |
-| `mesh-*` | Mesh management, see [mesh](/docs/borealis/mesh) |
-
-ssh keeps one connection per host open for 30 minutes, so repeated ssh, nde and nsp calls skip the handshake.
+| Alias                           | Does                                                                              |
+| ------------------------------- | --------------------------------------------------------------------------------- |
+| `fetch`                         | System summary/fetch script (we don't use Neofetch) (you probably dont need this) |
+| `m`                             | [System monitor](/docs/borealis/m)                                                |
+| `t [name]` / `tk name`          | Attach or create / kill a tmux session                                            |
+| `sudo persist-prune`            | List what in `/persist` nothing uses anymore so you can clean up your system!     |
+| `dns-portal` / `dns-portal off` | Relax strict DNS-over-TLS so a captive portal loads                               |
+| `mesh-*`                        | Mesh management, see [mesh](/docs/borealis/mesh)                                  |

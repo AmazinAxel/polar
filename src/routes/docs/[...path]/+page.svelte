@@ -6,8 +6,8 @@
 	let { data }: PageProps = $props();
 
 	const name = (p: string) => p[0].toUpperCase() + p.slice(1);
-	// sidebar: one list, groups (project + section) split by a rule; each project's intro page names it
-	const groups = $derived(Object.values(Object.groupBy(data.nav, (p) => `${p.project}/${p.section}`)));
+	// sidebar: one list per project, apps split off under a Modules label; later projects get a name label
+	const groups = $derived(Object.values(Object.groupBy(data.nav, (p) => `${p.project}/${p.section === 'Apps'}`)));
 	const i = $derived(data.nav.indexOf(data.doc));
 	const prev = $derived(data.nav[i - 1]);
 	const next = $derived(data.nav[i + 1]);
@@ -23,7 +23,7 @@
 		<button class="toggle" onclick={() => (open = !open)} aria-expanded={open}>{open ? 'Close' : 'Pages'}<svg class="glyph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="currentColor" d="M1 5.4142L2.4142 4L8 9.5858L13.5858 4L15 5.4142L8 12.4142Z"/></svg></button>
 		<nav aria-label="Docs">
 			{#each groups as items, gi (gi)}
-				{#if gi}<hr />{/if}
+				{#if items?.[0].section === 'Apps'}<h2 class="label">Modules</h2>{:else if gi}<h2 class="label">{name(items?.[0].project ?? '')}</h2>{/if}
 				<ul>
 					{#each items ?? [] as p (href(p))}
 						{@const cur = href(p) === page.url.pathname}
@@ -55,7 +55,8 @@
 	.logo :global(svg) { width: 100%; height: auto; display: block; }
 
 	ul { list-style: none; margin: 0; padding: 0; }
-	hr { margin: var(--m) 0; border: none; border-top: var(--b) solid var(--dark4); }
+	.label { display: flex; align-items: center; gap: var(--s); margin: var(--m) 0; font-size: 1.1rem; font-weight: 600; color: var(--light4, var(--light3)); }
+	.label::after { content: ""; flex: 1; border-top: var(--b) solid var(--dark4); }
 	/* rows: cabin buttons without the frame --b apart so the cabin hover outline meets the next row, current one .active (blue3 fill) */
 	/* each row sits in a --b transparent frame, neighbors share theirs (-b overlap): the gap between rows IS the frame,
 	   so hover lights exactly the gap pixels at any zoom (cabin outline would round apart from the gap) */

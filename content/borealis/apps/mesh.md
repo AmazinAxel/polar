@@ -1,22 +1,26 @@
 # Mesh
 
-The `mesh` module links your hosts and phones over WireGuard:
+Likely one of the coolest things about Borealis!
 
-- Hosts on the same network connect directly and find each other on their own.
-- Everything else goes through a **hub**, one host reachable from anywhere (a public address or a UDP tunnel).
-- Laptops and desktops can send all their traffic out through the hub as a VPN: the shield button in Flurry's Wi-Fi menu (**V**).
-- ssh and mesh-only services (the [build host's](/docs/borealis/options#borealis-buildhost) cache, [Valent](/docs/borealis/valent)) are reachable over the mesh only.
+The `mesh` module links your hosts and phones over WireGuard, securely! It's like Tailscale but much more efficient, lightweight and faster since it entirely uses the kernel wireguard.
+
+Some of its features:
+
+- Hosts on the same network connect directly and find each other on their own!
+- Everything else goes through a **hub** which is one host reachable from anywhere (a public address or a UDP tunnel from something like Playit)
+- Laptops and desktops can send all their traffic out through the hub as a VPN in case some additional privacy away from home is needed
+- For security, ssh and mesh-only services (like the [build host's](/docs/borealis/options#borealis-buildhost) cache or [Valent](/docs/borealis/valent)) are reachable over the mesh only! No external actors can even reach some of your most vulnerable system access.
 
 ## Setup
 
-Put the same mesh config in every host (a shared file in your flake works well):
+Put the same mesh config in every host (a shared file in your flake works well!)
 
 ```nix
 borealis.mesh = {
-  hub = "server";                  # reachable from anywhere
-  externalInterface = "eth0";      # the hub's internet interface, for the VPN
-  keysFile = ./mesh-keys.json;     # filled in by the mesh-* commands
-  peers = {
+  hub = "server";                  # reachable from anywhere, maybe always on
+  externalInterface = "eth0";      # the hub's internet interface for the VPN
+  keysFile = ./mesh-keys.json;     # filled in by the mesh-* commands for you!
+  peers = { # EXAMPLES!!
     server  = { id = 1; endpoint = "203.0.113.7"; };
     desktop = { id = 2; trusted = true; };
     laptop  = { id = 3; trusted = true; };
@@ -26,57 +30,53 @@ borealis.mesh = {
 };
 ```
 
-| Peer option | Default | Meaning |
-| --- | --- | --- |
-| `id` | required | A number from 1 to 254, unique in the mesh |
-| `trusted` | `false` | May connect to other hosts (ssh in, use the VPN). Untrusted hosts like servers can only answer, and reach `openPorts` |
-| `openPorts` | `[ ]` | TCP ports on this host that any peer may open |
-| `endpoint` | `null` | Hub only: its public address or hostname |
-| `endpoints.{mesh,hub,exit}` | endpoint + default port | Hub only: set these instead of `endpoint` when it sits behind a UDP tunnel (set `hub` and `exit`, leave `mesh` unset) |
-| `mobile` | `false` | A phone using the WireGuard app |
+| Peer option                 | Default                 | Meaning                                                                                                               |
+| --------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `id`                        | required                | A number from 1 to 254, unique in the mesh                                                                            |
+| `trusted`                   | `false`                 | May connect to other hosts (ssh in, use the VPN). Untrusted hosts like servers can only answer, and reach `openPorts` |
+| `openPorts`                 | `[ ]`                   | TCP ports on this host that any peer may open                                                                         |
+| `endpoint`                  | `null`                  | For the hub only - this is its public address or hostname                                                             |
+| `endpoints.{mesh,hub,exit}` | endpoint + default port | For hub only - set these instead of `endpoint` if its behind a UDP tunnel (set `hub` and `exit`, leave `mesh` unset!) |
+| `mobile`                    | `false`                 | A phone using the WireGuard app                                                                                       |
 
-| Mesh option | Default | Meaning |
-| --- | --- | --- |
-| `hub` | required | The peer reachable from anywhere |
-| `externalInterface` | `null` | The hub's internet interface, where VPN traffic leaves. Required on the hub |
-| `keysFile` | `null` | Set to `./mesh-keys.json` at your flake root; the commands below keep it up to date |
-| `presharedKeys` | `null` | Quantum-resistant keys, see [below](#preshared-keys) |
+<br>
+
+| Mesh option         | Default  | Meaning                                                                |
+| ------------------- | -------- | ---------------------------------------------------------------------- |
+| `hub`               | required | The peer reachable from anywhere                                       |
+| `externalInterface` | `null`   | The hub's internet interface where VPN traffic exits, hub requirement! |
+| `keysFile`          | `null`   | Set to `./mesh-keys.json` at your flake root                           |
+| `presharedKeys`     | `null`   | Quantum-resistant keys, see [below](#preshared-keys)                   |
 
 ## Adding hosts
 
 Add the host to `peers`, then from a desktop:
 
-- `mesh-enroll [host...]`: for hosts that are already running. Records their keys and redeploys the mesh.
-- `mesh-provision <host> <root>`: for a new host before its first boot. Pass its mounted `/persist` (for example the SD card); it joins the mesh as soon as it boots.
-
-Commit `mesh-keys.json` afterward.
+- `mesh-enroll [host...]`: for hosts that are already running, it records their keys and redeploys the mesh
+- `mesh-provision <host> <root>`: for a new host before its first boot, just pass its mounted `/persist` (for example the SD card) and it will join the mesh as soon as it boots
 
 ## Phones
 
-1. Add the phone to `peers` with `mobile = true` and deploy.
-2. Run `mesh-phone <phone>`: a QR code appears.
-3. Scan it in the WireGuard app and press Enter. The hub is redeployed with the phone's key.
-
-The private key never touches disk and is cleared from the terminal afterward. Run `mesh-phone` again to replace a phone's key.
+Add the phone to `peers` with `mobile = true` and deploy. Then run `mesh-phone <phone>` and scan the QR code in the WireGuard app and press Enter. The hub is redeployed with the phone's key.
 
 ## Removing a host
 
-`mesh-revoke <host>...` drops a lost or retired host's key and redeploys everyone else. Then remove it from `peers`. If it was a host (not a phone), also follow the printed steps to replace the shared gossip secret.
+`mesh-revoke <host>...` drops a lost or retired host's key and redeploys everyone else. You should remove it from `peers`. If it was a non-phone host you should also follow the steps to replace the shared gossip secret.
 
 ## Preshared keys
 
-Someone recording mesh traffic today might decrypt it once quantum computers can break WireGuard's key exchange. Preshared keys add a second key per pair of hosts that protects against this, at no speed cost. Each host only holds the keys for its own links, and the master seed stays on your trusted desktops.
+Preshared keys add a second key per pair of hosts that protects against this at no speed cost to you! Each host only holds the keys for its own links, and the master seed stays on your trusted desktops!!
 
-| Command | Does |
-| --- | --- |
-| `mesh-psk init` | Create the seed on this desktop |
-| `mesh-psk copy <desktop>` | Give another trusted desktop the seed |
-| `mesh-psk push [-e epoch] [host...]` | Send every host (or the named ones) its keys |
+| Command                                   |                                                 |
+| ----------------------------------------- | ----------------------------------------------- |
+| `mesh-psk init`                           | Create the seed on this desktop                 |
+| `mesh-psk copy <desktop>`                 | Give another trusted desktop the seed           |
+| `mesh-psk push [-e epoch] [host...]`      | Send every host (or the named ones) its keys    |
 | `mesh-psk write [-e epoch] <host> <root>` | Write a host's keys onto its mounted `/persist` |
 
-`mesh-enroll`, `mesh-provision` and `mesh-phone` handle the keys for new hosts on their own.
-
 ### Turning them on
+
+**For the rest of this document, please direct your agent to this doc page and help you set it up. There are many mistakes I have personally made which locked me out of my devices while setting up the mesh, and I spent many hours trying to recover my mesh connections. The remaining part of this document is left as generated, not to be read by a human like you!**
 
 Two hosts only connect when both have the key, so every host has to switch at the same time. Never turn them on with a `switch` deploy: the first host to switch would lose its links mid-deploy.
 
@@ -103,6 +103,7 @@ key. Recorded traffic then stays sealed even against someone who later steals th
 the mesh (forward secrecy). Speed: none on the data path; one exchange of about 1 KB per pair every two minutes.
 
 ## Design
+
 - **Keys:** each host makes its own Rosenpass key pair on the first deploy with `rosenpass = true`
   (`mesh-rosenpass-key.service`: `/var/lib/wireguard/rosenpass/secret`, root 0600, and `public`, 524 KB, 0644, on
   /persist). The public keys go in the flake (`rosenpassKeys = ./rosenpass-keys`, `<host>.pk`, via `mesh-rp collect`).
@@ -130,14 +131,17 @@ the mesh (forward secrecy). Speed: none on the data path; one exchange of about 
   the static keys), secret key passed as a credential, Rosenpass keys only in its 0700 runtime directory (RAM).
 
 ## Commands
+
 - `mesh-rp collect [host...]` (a desktop or the build host): copy each host's public key into
   `rosenpass-keys/` on the build host's checkout (git add -N), then commit and `nde -a`.
 - `mesh-rp status`: this host's peers, `pq` (fresh Rosenpass key), `static` (fallback) or `unknown` (just started,
   settles within 3 minutes), and the service's recent log.
 
 ## Rollout
+
 Needs the static keys on first (above). Every step is a plain switch: a pair changes keys only when both ends have
 both public keys, and then both change in the same exchange.
+
 1. Set `borealis.mesh.rosenpass = true;` and `rosenpassKeys = ./rosenpass-keys;` (the directory in git, empty but for
    a README), `nde -a`. Each host makes its key pair; nothing changes on the wire.
 2. `mesh-rp collect`, commit `rosenpass-keys/` on the build host, `nde -a`. Pairs start exchanging as each host
@@ -150,6 +154,7 @@ key that its other end dropped).
 A new host: `mesh-provision`/`mesh-enroll` as usual; it makes its key on first boot. Then `mesh-rp collect <host>`,
 commit, `nde -a`. A lost host: `mesh-revoke` also deletes its `.pk`; nothing to rotate. New epoch of the static keys:
 as above; Rosenpass restarts with the new keys on the same reboot.
+
 ### A host that missed the rollout
 
 It still runs without keys, so the others refuse it. From a trusted desktop on the same network:
@@ -159,4 +164,3 @@ It still runs without keys, so the others refuse it. From a trusted desktop on t
 3. `sudo systemctl restart systemd-networkd` here and on the build host.
 
 For a server off your network, deploy it through a connection outside the mesh (the provider's console, for example).
-

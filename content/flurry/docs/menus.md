@@ -1,130 +1,120 @@
 # Using Flurry
 
-What each window is for and how to drive it. Keys in parentheses are the [Borealis defaults](/docs/borealis/keybinds); the full key reference is [Keybinds](/docs/flurry/keybinds).
+You can mostly reference the keybinds at <https://amazinaxel.com/borealis> but there's some special behavior here that you may want to inform yourself of!
 
-Every window works the same way: it opens on the focused monitor, Esc closes it, Tab and the arrow keys (or H J K L) move focus, Enter activates. Rows in lists are numbered, so a digit (Ctrl + digit in search windows) picks a row without moving to it.
+Every widget/flurry window you open works the same way, so everything is consistent! It opens on the focused monitor, Esc closes it, Tab and the arrow keys (or vim keybinds H J K L) move focus and Enter activates something. Rows in lists are numbered, so a digit (Shift + digit in search windows) picks a row without moving to it!
 
 ## Launcher (Mod + Space)
 
-Type to search apps and tmux sessions. Sessions show as `tmux: name` for local ones and `host: name` for `tmuxHosts`; picking one attaches to it in a terminal. Enter opens the selected row (↑ ↓ or Ctrl + K J move), Ctrl + 1–9 opens that row.
+Type to search apps and tmux sessions. Sessions show as `tmux: name` for local ones and `host: name` for `tmuxHosts`! Enter opens the selected row (↑ ↓ or Ctrl + K or J move), Shift + 1–9 uses that row!
 
-While focus mode is on, apps in `focusBlocked` don't open directly: Shift + Enter starts a break for one (see [Focus mode](#focus-mode-mod-t)).
+While focus mode is on, apps in `focusBlocked` have to be opened with Shift + Enter to start a break for that app (see [Focus mode](#focus-mode-mod-t)).
 
 ## Clipboard (Mod + V)
 
-Everything copied in the last 24 hours, newest first: text, images and videos (with thumbnails) and files. It lives in RAM only, and copies from password managers (`clipboardExclude`) are never recorded.
+- Type to search, Enter copies the selected entry back, Ctrl + 1–9 copies that row. (this is consistent everywhere!!)
+- Ctrl + C copies the second newest entry, the quick way to swap back to what you had before!
+- On an image: Ctrl + E edits it in swappy, Ctrl + G opens it in the image viewer (gthumb)
+- On a video: Ctrl + M compresses it (Tab picks the target size, Enter starts, you can also use shift+tab to go back) the result is copied and you can see the status as a green progress bar at the bottom of your screen! This is very, very useful for Discord compression or for sites with upload limits.
+- Ctrl + N shows the file in the file manager
+- Ctrl + Shift + W wipes the whole history!
 
-- Type to search, Enter copies the selected entry back, Ctrl + 1–9 copies that row.
-- Ctrl + C copies the second newest entry, the quick way to swap back to what you had before.
-- On an image: Ctrl + E edits it in swappy, Ctrl + G opens it in the image viewer.
-- On a video: Ctrl + M compresses it (Tab picks the target size, Enter starts); the result is copied as a file.
-- Ctrl + N shows the file in the file manager.
-- Ctrl + Shift + W wipes the whole history.
+Know that in streamer mode, your entries will become less helpful/obfuscated for privacy.
 
 ## Passwords (Mod + P)
 
-Searches the pass store by entry name (from 2 characters). Enter copies the login pair: the password, and the user from a `login:`, `username:`, `user:` or `email:` second line (else the entry's last path part). Any other second line is never copied, since it may be a secret. When gpg-agent is locked, the pinentry dialog takes the window's place.
+Just type to start searching. Selecting something will copy the login, which includes the password and the user from a `login:`, `username:`, `user:` or `email:` second line, and any other second line is never copied, since it may be a secret.
 
 ### Save a password (Ctrl + Mod + P)
 
-Three fields: entry name, user, password. Enter moves to the next field and saves from the last. Tab in the password field generates a random 20-character password (and copies it; the field turns blue). Saving over an existing entry needs a second Enter (the name turns orange first). After saving, `passSyncCommand` runs if its program is installed.
+Press enter or tab to switch between fields, and press tab in the password field to generate a random password and copy it to your clipboard (the field turns blue if you do this, meaning its a securely generated password)
 
 ## Status menu (Mod + Z)
 
-The panel on the right: clock, battery, media card, volume and brightness, and the audio output list.
+- Scroll over the media area to change the player's volume, anywhere else on the card for system volume!
+- For sink/audio output, press Enter (or its digit) to play through only that output. Press Shift + Enter (or Shift + digit) to add or removes an output from the combined output! This is a neat feature which allows you to play on two or more devices at once (needs [system setup](/docs/flurry/system-setup#combined-output); Borealis' [`bluetooth-audio`](/docs/borealis/bluetooth-audio) does it for you).
 
-- Scroll over the media card to change the player's volume, anywhere else on the card for system volume.
-- Output list: Enter (or its digit) plays through only that output. Shift + Enter (Shift + digit) adds or removes an output from the combined output, to play on two at once (needs [system setup](/docs/flurry/system-setup#combined-output); Borealis' [`bluetooth-audio`](/docs/borealis/bluetooth-audio) does it for you).
-- Mod + X closes any menu.
+Mod + X closes any menu!
 
 ### Calendar (Ctrl + Mod + C)
 
-← → (H L) change month, Ctrl + ← → change year, T jumps back to today.
+← → (H L) change month, Ctrl + ← → change year, T jumps back to today!
 
 ### Bluetooth (Ctrl + Mod + Z)
 
-Known devices on top, in your order; nearby ones below while scanning.
-
-- Enter or a digit connects or disconnects. Connecting audio switches output to it.
-- R starts or stops a scan, Q turns the adapter on or off.
+- Enter or use a digit to connect or disconnect. Connecting audio switches output to it automagically!
+- R starts or stops a scan, Q turns the adapter on or off (by default it will be off, so you need to press Q to turn it on)
 - Shift + ↑ ↓ (K J) reorders known devices.
-- Backspace forgets the focused device; during a pairing confirmation it rejects the request.
+- Backspace forgets the focused device or if during a pairing confirmation it rejects the request
 
 ### Wi-Fi (Ctrl + Mod + X)
 
-- Enter or a digit joins a network; secured new ones open an inline password field (Esc closes it).
-- R rescans, Q turns Wi-Fi on or off, V toggles the VPN (when `vpn` is set).
-- Backspace forgets the focused known network.
-- On a wired connection the menu just shows that (and the VPN when it's up); with `wiredWifiOff` Wi-Fi turns off once a cable has a route.
+- Enter or a digit joins a network
+- R rescans, Q turns Wi-Fi on or off, V toggles the VPN
+- Backspace forgets the focused known network
+- On a wired connection the menu just shows an ethernet icon (even if you are using USB tethering)
 
 ## Music
 
-Flurry plays music through MPD, and controls any other player (Spotify, a browser) over MPRIS.
+Flurry plays music through MPD and can control any other player like Spotify or a browser over MPRIS!
 
-- The status menu's media card shows the MPD song, or the other player's track while MPD is paused. Its button plays or pauses.
-- Mod + / plays or pauses MPD; Ctrl + Mod + . / , skip tracks.
-- Mod + > / < switch to the next or previous playlist from the `playlists` setting, shuffled. The media card takes the playlist's color.
-- Shift + volume keys change MPD's own volume.
-- Ctrl + Mod + S, D and A play/pause, skip and go back in the other player.
+- The status menu's media card shows the MPD song, or the other player's track while MPD is paused
+- The media card takes the playlist's color
+- Shift + volume keys change MPD's volume, which you can see faintly as the bar on the mpd widget
 
 ## Power menu (Mod + Shift + S or the power key)
 
-One key each: Q shut down, R restart, S suspend, H hibernate, L lock, D lock and turn the display off. Suspend and hibernate lock first.
+The screen will dim because there is no power widget. Q for shut down (quit), R restart, S suspend, H hibernate, L lock, D turns the display off. Suspend and hibernate and display off also lock.
 
 ## Lock screen
 
-Type the password and press Enter, or touch the fingerprint reader (`services.fprintd`). Ctrl + S / H / Q suspend, hibernate or shut down from the lock screen; Ctrl + D turns the display off (any key wakes it); Ctrl + C clears the field. Pasting is disabled. Media, volume, brightness and dim keys still work while locked.
+Type the password and press Enter, or touch the fingerprint reader, there is no other feedback than the changing color of the time. Inside this menu you can also press Ctrl + S / H / Q to suspend, hibernate or shut down from the lock screen or Ctrl + D to turn the display off.
+Ctrl + C also clears the field if you mistyped your password.
 
 ## Screenshot (Print) and color picker (Mod + Y)
 
-The screen freezes. Drag to select a region, or click (or press Space) to take the whole monitor; Esc or another mouse button cancels. Screenshots go to the clipboard as PNG; open the clipboard (Mod + V) and press Ctrl + E to edit one in swappy, which saves to `~/Pictures/Screenshots`. The color picker copies the clicked pixel's color as `#rrggbb`.
+During a screenshot or color picker, the screen freezes. Drag to select a region for a screenshot or click (or press Space) to take the whole monitor. For the color picker, just click anywhere. You can press Esc or another mouse button to cancel out of the frozen state. Everything will go to your clipboard automagically!
 
 ## Recorder (Mod + Shift + R)
 
-- Space starts recording the focused monitor; Mod + Shift + R again stops it. Recordings go to `~/Videos/Captures`.
-- C saves the last 30 seconds from the always-on replay buffer to `~/Videos/Clips`.
-- R toggles the microphone.
+- Space starts recording the focused monitor and Mod + Shift + R again stops it. Recordings go to `~/Videos/Captures` and it copies to your clipboard automatically!
+- C saves the last 30 seconds from the always-on replay buffer to `~/Videos/Clips` and copies to your clipboard
+- R toggles the microphone (the icon changes!)
 
-Needs gpu-screen-recorder on PATH.
+Needs gpu-screen-recorder for all these features
 
 ## Notifications
 
-Cards stack in the corner, oldest first.
+Press Mod+C to close the oldest notification. Use Mod+M to use the first action, or ctrl+mod+M for the second or shift+mod+M for the third!
 
-| Keys | Action |
-| --- | --- |
-| Mod + C | Close the oldest |
-| Mod + M | Its first action (Ctrl + Mod + M second, Shift + Mod + M third) |
-
-Streaming mode and focus mode hold back other apps' notifications (Flurry's own and critical ones still show); held ones appear when the mode ends. `notificationFilters` drops or rewrites notifications by app or text.
-
-Flurry's own cards: battery at 20, 10 and 3% (suspends 10 s after 3% unless plugged in), a weekly **Sync** reminder (runs `syncCommand`), and a **Cleanup** reminder when Downloads grows past 100 MB (its button opens Downloads in the file manager). Each reminder comes back at most once a day.
+Streaming mode and focus mode hold back other apps' notifications but Flurry's own (like battery notifications) and critical ones will still show.
+The ones during streaming mode or focus mode will reappear when the mode ends!
 
 ## Sideview (Ctrl + Mod + Q / W / E)
 
-A web panel docked at the side, one page per setting name; the built-in `assistant` page chats with Claude. Ctrl + Mod + Tab hides it or reopens the last page, Mod + A moves keyboard focus in and out, Mod + G toggles its width, Ctrl + Mod + R closes it. Inside: Ctrl + R reloads, Ctrl + V pastes. See [Sideview](/docs/flurry/sideview).
+Ctrl + Mod + Tab hides any side view or reopens the last page.
+
+Mod + A moves keyboard focus in and out
+
+Mod + G toggles its width which makes it skinny or large and Ctrl + Mod + R kills the sideview.
 
 ## Focus mode (Mod + T)
 
-Type what you're working on and press Enter: it shows at the top of the screen, the screen turns grayscale (with sway's Vulkan renderer), notifications are held, and `focusBlocked` apps won't open from the launcher. Shift + Enter on a blocked app starts a break: a 10 s wait, then the app runs for 5 minutes and closes after a 15 s warning. Mod + Esc cancels a break; Mod + T again ends focus mode.
+Just type what you want to focus on. It'll move to the top of your screen, make everything grayscale (for less eye stimulation) and stop apps and put a timer on your distracting apps.
+
+You will need to press Shift + Enter on a blocked app to start a break. There is a 10 s wait timer, then the app will stay open for 5 minutes and will close after a 15s warning.
+
+You can press Mod + Esc to cancel a break timer, and press mod+t to close out of focus mode.
 
 ## Toggles
 
-| Keys | Does |
-| --- | --- |
-| Mod + B | Dark/light theme: GTK apps, the terminal and night light follow |
-| Mod + O | Dim the screen to 40% |
-| Mod + I | Random wallpaper from `wallpaperDir` |
-| Mod + S | Streaming mode: holds notifications, hides clipboard thumbnails and the Wi-Fi network list (a crossed-out bell shows in the status menu) |
+| Keys    | Does                                                                                           |
+| ------- | ---------------------------------------------------------------------------------------------- |
+| Mod + B | Dark/light theme                                                                               |
+| Mod + O | Dim the screen to 40% past your minimum brightness so you can work in the dark                 |
+| Mod + I | Random wallpaper from `wallpaperDir` :D                                                        |
+| Mod + S | Streaming mode which stops notifications & hides clipboard previews and the Wi-Fi network list |
 
 ## Pinentry
 
-gpg-agent's passphrase prompt is a Flurry dialog over a dimmed screen. Enter submits, Esc cancels; confirm prompts take Enter alone. Without a running shell the request is cancelled.
-
-## Text fields
-
-Every field supports Ctrl + A (select all), Ctrl + C / X / V (copy, cut, paste; no copying out of password fields), Ctrl + Backspace / Delete (word), Home / End, and Shift + arrows to select.
-
-## On-screen indicators
-
-Volume and brightness changes show a small level bar; switching workspaces flashes the workspace row (including the scratchpad count).
+If you see a lock icon, just enter your gpg password or press escape to exit.

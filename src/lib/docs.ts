@@ -1,4 +1,4 @@
-import { Marked } from 'marked';
+import { Marked, Renderer } from 'marked';
 import { createHighlighterCoreSync, createCssVariablesTheme } from 'shiki/core';
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 import nix from 'shiki/langs/nix.mjs';
@@ -35,6 +35,15 @@ const slug = (s: string) => s.toLowerCase().replace(/<[^>]+>|`/g, '').replace(/[
 // screenshots: imgs/<name>, referenced by name from ```figure <name> blocks
 const images = import.meta.glob('/imgs/*.{avif,png,webp,jpg}', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+// arrow keys (←↑→↓) in prose become flurry-style arrow icons, served by amazinaxel.com (source: polar/static/media/icons);
+// code spans/blocks keep the characters
+const arrowIcons: Record<string, [string, string]> = { '←': ['left', 'Left'], '↑': ['up', 'Up'], '→': ['right', 'Right'], '↓': ['down', 'Down'] };
+const arrows = (html: string) => html.replace(/[←↑→↓]/g, (c) => {
+	const [name, label] = arrowIcons[c];
+	return `<span class="glyph" style="--icon: url(https://amazinaxel.com/media/icons/${name}.svg)" role="img" aria-label="${label}"></span>`;
+});
+const baseRenderer = new Renderer();
 
 // ```figure name.png [wide]
 // Caption (optional, inline markdown)
@@ -73,6 +82,9 @@ function render(src: string) {
 	const headings: Heading[] = [];
 	const md = new Marked({
 		renderer: {
+			text(token) {
+				return arrows(baseRenderer.text.call(this, token));
+			},
 			code({ text, lang }): string | false {
 				const m = lang?.match(/^figure\s+(\S+)(\s+wide)?$/);
 				return m ? figure(md, m[1], text, !!m[2]) : highlight(text, lang ?? '');

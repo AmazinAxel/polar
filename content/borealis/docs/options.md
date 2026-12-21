@@ -1,36 +1,38 @@
 # Options
 
-## borealis.user _(REQUIRED!)_
+## borealis.user _(REQUIRED! - text)_
 
 Your login username
 
-## borealis.flake
+## borealis.flake _(text)_
 
-Text, default `/home/<user>/Projects/flake`. Where your flake lives; [`nde`](/docs/borealis/deploying) builds it.
+Defaults to `/home/<user>/Projects/flake`, this is where your flake source is locally so [`nde`](/docs/borealis/deploying) can build it
 
 ## borealis.deploy
 
-Default `{ }`. What `nde` does on each host when you give neither `-s` nor `-r`: `"boot"`, `"switch"` or `"reboot"`. `nde -a` deploys every host named here.
+Default `{ }`, this is what `nde` does for each host when you dont give `-s` or `-r`. You can declare `"boot"`, `"switch"` or `"reboot"` and `nde -a` will deploy every single host in this list!
 
 ```nix
 borealis.deploy = { desktop = "switch"; server = "boot"; pi = "reboot"; };
 ```
 
-## borealis.buildHost
+I recommend having lesser capable devices (ones with less than 2 gigs of memory use either "boot" or "reboot")
 
-Host name, default `null`. One machine that builds for all the others over ssh. It also serves what it built as a cache on port 5000 (over the [mesh](/docs/borealis/mesh) only) and keeps build tools around, so rebuilds are fast. Every other host downloads from it after cache.nixos.org.
+## borealis.buildHost _(text)_
+
+Set this to a powerful compute machine in your mesh! It will cache and keep builds very fast. Otherwise it will evaluate and build locally whenever you deploy.
 
 ## borealis.buildHostCaches
 
-List of URLs, default `[ ]`. Extra caches to try after the build host's own.
+List of extra cache URLs other than the build host (default `[ ]`)
 
 ## borealis.persistKeep
 
-List of paths, default `[ ]`. Paths under `/persist` that `sudo persist-prune` must never offer to delete, for things you use in place there.
+Paths to persist where persist-prune should never delete, so you can store things otherwise not persisted or bind-mounted.
 
 ## borealis.yaziHosts
 
-Default `{ }`. Hosts [yazi](/docs/borealis/yazi#remote-hosts) can open over sftp: `g` + key opens that host's home directory.
+SFTP/SSH hosts that [yazi](/docs/borealis/yazi#remote-hosts) can open! `g` + that host key will open that host.
 
 ```nix
 borealis.yaziHosts = { p = "server"; };
@@ -38,8 +40,8 @@ borealis.yaziHosts = { p = "server"; };
 
 ## borealis.claudeCaps.sshHosts
 
-List of hosts, default `[ ]`. With [`claude-caps`](/docs/borealis/claude#caps-lock-claude-caps), Claude sessions on these hosts (over interactive ssh) also light the Caps Lock LED. Each host's sshd needs `AllowStreamLocalForwarding` and `StreamLocalBindUnlink` enabled.
+In [`claude-caps`](/docs/borealis/claude#caps-lock-claude-caps), if you are running any Claude Code sessions on these hosts will also turn on your Caps Lock LED on your keyboard. You will need to ensure that each host's sshd has `AllowStreamLocalForwarding` and `StreamLocalBindUnlink` enabled!
 
 ## borealis.passSync.signers
 
-List of GPG fingerprints, default `[ ]`. Used by [`pass-sync`](/docs/borealis/pass-sync).
+List of GPG fingerprints used by [`pass-sync`](/docs/borealis/pass-sync) for additional pass store security.
