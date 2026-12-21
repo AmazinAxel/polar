@@ -12,6 +12,7 @@ export type Showcase = {
 	images?: ShowcaseImage[];
 	source?: string;
 	links?: Link[];
+	url?: string; // external site: the tile links there instead of opening a project modal
 };
 
 export const launcherDefaults: string[] = [
@@ -30,6 +31,12 @@ export const intro = {
 
 export const otherShowcases: Showcase[] = [
 	{
+		title: 'Flurry + Borealis',
+		slug: 'borealis',
+		image: 'flake.avif',
+		description: `A highly keyboard-optimized, opinionated NixOS desktop configuration for productive daily use`,
+		url: 'https://borealis.amazinaxel.com/'
+	}, {
 		title: 'Wintergreen',
 		slug: 'wintergreen',
 		image: 'wintergreen/wintergreen.avif',
@@ -122,22 +129,6 @@ export const otherShowcases: Showcase[] = [
 			{ label: 'Layout', modal: 'snowboard', icon: 'keyboard' }
 		]
 	}, {
-		title: 'Flurry + Borealis',
-		slug: 'borealis',
-		image: 'flake.avif',
-		description: `A highly keyboard-optimized, opinionated NixOS desktop configuration for productive daily use`,
-		body: `I'm making a dedicated website for this project! More info on Flurry, Borealis, Snowflake and related projects soon!!`,
-		images: [
-			{ src: 'flurry/flake.avif', description: '' },
-			{ src: 'flurry/my-devices.avif', description: 'All my devices run Borealis!' },
-			{ src: 'flurry/chat.avif', description: 'An actually productive assistant' },
-		],
-		links: [
-			{ label: 'Borealis source', url: 'https://github.com/AmazinAxel/borealis', icon: 'source' },
-			{ label: 'Flurry source', url: 'https://github.com/AmazinAxel/flurry', icon: 'source' },
-			{ label: 'Keybinds', modal: 'borealis', icon: 'keyboard' }
-		]
-	}, {
 		title: 'Firewatch',
 		image: 'firewatch/firewatch.avif',
 		images: [
@@ -186,7 +177,7 @@ export const otherShowcases: Showcase[] = [
 
 			The display panel (snowpane!) is used for displaying the status of these services, for viewing logs and for on-premise control of the device.
 
-			For my own security and privacy, the source of my homelab's configuration flake is private. It's based on <a href="/projects/borealis">Borealis</a>, so you can make your own!
+			For my own security and privacy, the source of my homelab's configuration flake is private. It's based on <a href="https://borealis.amazinaxel.com/" target="_blank" rel="noopener noreferrer">Borealis</a>, so you can make your own!
 		`,
 		images: [
 			{ src: 'snowpane/homelab.avif', description: 'My homelab!' },
@@ -235,7 +226,7 @@ export const otherShowcases: Showcase[] = [
 		source: 'https://github.com/AmazinAxel/aurora',
 		description: `Lightweight, highly legible e-ink watch firmware integrating a Pomodoro focus timer`,
 		body: `
-			Being able to focus on a single task is one of my greatest shortcomings. I found a Pomodoro timer to help with focus, but I realized that a phone app is distracting and embedding it into <a href="/projects/borealis">Flurry</a> wouldn't help me for hardware tasks away from my computer.
+			Being able to focus on a single task is one of my greatest shortcomings. I found a Pomodoro timer to help with focus, but I realized that a phone app is distracting and embedding it into <a href="https://borealis.amazinaxel.com/" target="_blank" rel="noopener noreferrer">Flurry</a> wouldn't help me for hardware tasks away from my computer.
 
 			I made Aurora so I could stay efficient no matter what I'm doing. It utilizes the Watchy's built in vibration motor and sticks with its original philosophy of being minimal and lightweight. My Watchy uses a custom, low profile case which blends well with the minimalism of Aurora.
 

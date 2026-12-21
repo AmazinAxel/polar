@@ -17,6 +17,8 @@
 	.group > .scene { align-self: stretch; }
 	.actions { display: flex; flex-wrap: wrap; gap: var(--b); }
 	.tiles { grid-template-columns: 1fr; } /* one column here; the journal uses the default grid */
+	/* external tiles: arrow pinned to the card's right edge */
+	.ext { display: flex; justify-content: space-between; align-items: center; gap: var(--m); }
 	.footer { display: flex; justify-content: space-between; align-items: center; }
 	h2 { margin: 0; padding: 2rem 0 1rem; }
 	/* icon-only logo button: square, same height as text buttons (1lh + padding + border), glyph centered; glyph scaled so its ink matches the text cap height */
@@ -24,12 +26,19 @@
 	.logo > :global(.glyph) { width: 1.5em; height: 1.5em; vertical-align: 0; }
 </style>
 
-{#snippet showcase({ title, description, image }: { title: string; description: string; image: string }, i: number)}
+{#snippet showcase({ title, description, image, url }: { title: string; description: string; image: string; url?: string }, i: number)}
+	{#if url}
+	<a class="tile" href={url} target="_blank" rel="noopener noreferrer">
+		<img class="bg" src={thumb(`showcases/${image}`)} alt="" loading="lazy" decoding="async">
+		<div><h3 class="ext">{title} <Icon name="external"/></h3><p>{description}</p></div>
+	</a>
+	{:else}
 	<a class="tile" href={toPath({ modal: "project", project: i })}
 		onclick={(e) => { if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); openProject(i); }}>
 		<img class="bg" src={thumb(`showcases/${image}`)} alt="" loading="lazy" decoding="async">
 		<div><h3>{title}</h3><p>{description}</p></div>
 	</a>
+	{/if}
 {/snippet}
 
 <svelte:head><title>Home</title></svelte:head>

@@ -15,7 +15,7 @@ export function fromPath(path: string): Open | undefined {
 	if (rest.length) return;
 	if (!first) return { modal: null, project: 0 };
 	if (first === 'projects') {
-		const project = otherShowcases.findIndex((p) => p.slug === second);
+		const project = otherShowcases.findIndex((p) => p.slug === second && !p.url);
 		return project < 0 ? undefined : { modal: 'project', project };
 	}
 	if (second || !(modals as readonly string[]).includes(first)) return;
@@ -24,5 +24,5 @@ export function fromPath(path: string): Open | undefined {
 
 export const modalPaths = [
 	...modals.map((m) => `/${m}`),
-	...otherShowcases.map((p) => `/projects/${p.slug}`)
+	...otherShowcases.filter((p) => !p.url).map((p) => `/projects/${p.slug}`)
 ];

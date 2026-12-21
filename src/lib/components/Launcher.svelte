@@ -20,7 +20,7 @@
 		{ name: 'My journal', run: open('https://journal.amazinaxel.com'), external: true, journal: true, aliases: ['blog', 'posts', 'writing'] },
 		{ name: 'Site source', run: open('https://github.com/AmazinAxel/polar'), external: true, aliases: ['github', 'code', 'repo'] },
 		{ name: 'Playboard Discord server', run: open('https://discord.playboardmc.com'), external: true, aliases: ['chat', 'community'] },
-		...otherShowcases.map((p, i) => ({ name: p.title, run: () => openProject(i) })),
+		...otherShowcases.map((p, i) => ({ name: p.title, run: () => (p.url ? window.open(p.url, '_blank', 'noopener') : openProject(i)) })),
 		...minecraftServers.flatMap((s) =>
 			s.links.map((l) => ({ name: l.launcher, run: open(l.href), external: true }))),
 				{ name: 'Site keybinds', run: () => toggleModal('keybinds'), aliases: ['shortcuts', 'hotkeys', 'keys'] },
