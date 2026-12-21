@@ -1,4 +1,4 @@
-import { error } from '@sveltejs/kit';
+import { redirect } from '@sveltejs/kit';
 import { href, pages } from '#lib/docs.ts';
 import type { EntryGenerator, PageLoad } from './$types';
 
@@ -9,6 +9,6 @@ export const entries: EntryGenerator = () => pages.map((p) => ({ path: path(p) }
 
 export const load: PageLoad = ({ params }) => {
 	const doc = pages.find((p) => path(p) === params.path.replace(/\/$/, ''));
-	if (!doc) error(404, 'Not found');
+	if (!doc) redirect(307, '/');
 	return { doc, nav: pages };
 };
