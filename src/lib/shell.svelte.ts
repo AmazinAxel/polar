@@ -2,9 +2,9 @@
 import { heroItems } from '#lib/config';
 
 // Modals whose URL is just /name; 'project' lives at /projects/slug
-export const modals = ['launcher', 'keybinds', 'contact', 'textconverter', 'emojipicker', 'snowboard', 'borealis'] as const;
+export const modals = ['launcher', 'keybinds', 'contact', 'textconverter', 'emojipicker', 'snowboard'] as const;
 export type ModalName = (typeof modals)[number] | 'project' | null;
-export type Action = { label: string; run: () => void; mobileOnly?: boolean };
+export type Action = { label: string; run: () => void };
 export type Note = { id: number; summary: string; body?: string; actions: Action[]; tip?: boolean };
 
 export const shell = $state({
@@ -15,6 +15,14 @@ export const shell = $state({
 });
 
 export const toggleModal = (m: Exclude<ModalName, null>) => (shell.modal = shell.modal === m ? null : m);
+// What the launcher's field starts with; the launcher takes it as it opens, so the next one starts empty
+let launcherQuery = '';
+export const searchLauncher = (query: string) => ((launcherQuery = query), (shell.modal = 'launcher'));
+export function takeLauncherQuery() {
+	const query = launcherQuery;
+	launcherQuery = '';
+	return query;
+}
 export const closeModal = () => (shell.modal = null);
 export const openProject = (i: number) => ((shell.project = i), (shell.modal = 'project'));
 
@@ -36,7 +44,6 @@ export function randomHero() {
 	if (n > 1) shell.hero = (shell.hero + 1 + Math.floor(Math.random() * (n - 1))) % n;
 }
 
-export const touch = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
 // Touch at call time: a coarse pointer, or a page that marked <html>/<body> .touch (UA sniffing)
 export const isTouch = () =>
 	typeof document !== 'undefined' &&
@@ -72,7 +79,7 @@ export function clearOldest() {
 export function invokeOldest() {
 	const n = shell.notes[0];
 	const a = n?.actions[0];
-	if (!a || (a.mobileOnly && !touch)) return;
+	if (!a) return;
 	a.run();
 	dismiss(n.id);
 }

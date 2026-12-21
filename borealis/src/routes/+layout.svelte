@@ -6,9 +6,11 @@
 	let { children } = $props();
 
 	const site = 'https://borealis.amazinaxel.com';
-	const description = 'Opinionated NixOS flake for power users!';
+	// A page's own title and description (its load): the docs' doc, or title + about
+	const own = $derived(page.data as { title?: string; about?: string });
+	const description = $derived(own.about ?? 'Opinionated NixOS flake for power users!');
 	const doc = $derived((page.data as { doc?: { title: string; project: string; code: boolean } }).doc);
-	const title = $derived(doc ? `${doc.title} · ${doc.project[0].toUpperCase()}${doc.project.slice(1)} docs` : 'Borealis');
+	const title = $derived(doc ? `${doc.title} · ${doc.project[0].toUpperCase()}${doc.project.slice(1)} docs` : own.title ? `${own.title} · Borealis` : 'Borealis');
 	// Pages are separate documents (no client router): Chrome prerenders a link's page while it is hovered
 	// or pressed, so following it is instant
 	const speculation = '<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</' + 'script>';
@@ -32,8 +34,8 @@
 	{@html speculation}
 </svelte:head>
 
-<!-- docs: a wider column for the sidebar, Iosevka preloaded where there is code -->
-<Page source="https://github.com/AmazinAxel/polar/tree/main/borealis" width={doc && '82rem'} mono={doc?.code}>
+<!-- docs, keybinds: a wider column for the sidebar or the board, Iosevka preloaded where there is code -->
+<Page source="https://github.com/AmazinAxel/polar/tree/main/borealis" width={doc || own.title ? '82rem' : undefined} mono={doc?.code ?? !!own.title}>
 	{@render children()}
 	{#snippet links()}
 		{#if doc}<a href="https://github.com/AmazinAxel/{doc.project}" target="_blank" rel="noopener noreferrer">Source <Icon name="external"/></a>{/if}

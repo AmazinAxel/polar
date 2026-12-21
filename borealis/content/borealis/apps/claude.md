@@ -15,17 +15,9 @@ Launchers run with `--dangerously-skip-permissions`: commands run without prompt
 
 ## In Claude Code
 
-| Keys     | Action                                 |
-| -------- | -------------------------------------- |
-| Ctrl + Q | Cycle mode (normal, plan, auto-accept) |
-| Ctrl + P | Model picker                           |
-| Ctrl + N | `/clear`                               |
-| Ctrl + F | `/compact`                             |
-| Ctrl + Y | `/resume`                              |
-| Ctrl + B | `/btw` side question                   |
-| Ctrl + O | Transcript with thinking               |
+Learn and practice every keybind on the [keybinds page](/keybinds#claude)!
 
-**WE DO NOT USE AUTO-COMPACT!!** Please, please use Ctrl+N as often as you can for efficiency. You should learn how to manage context.
+**WE DO NOT USE AUTO-COMPACT!!** Please, please [start new sessions](/keybinds#claude) as often as you can for efficiency. You should learn how to manage context.
 
 ## Skills
 
@@ -39,12 +31,6 @@ Launchers run with `--dangerously-skip-permissions`: commands run without prompt
 
 The caps lock LED on your keyboard (most laptops have this) shows your sessions waiting for your reply! This is really helpful for when you give Claude some work and refocus yourself on some other task - aka long horizon jobs. Then, Claude will notify you if it finishes or needs your input. It appears off for none, on for one, blinking for two or more. You must use this in tmux and just focusing a session's tmux pane will clear it! If you are actively working in a tmux session with that Claude Code session, it will not notify you.
 
-| Keys                    |                                                                    |
-| ----------------------- | ------------------------------------------------------------------ |
-| Caps Lock               | Jump to the oldest waiting session otherwise the last one prompted |
-| Ctrl + Caps Lock        | New session (`c`)                                                  |
-| Shift + Caps Lock       | Resume (`cr`)                                                      |
-| Mod + Caps Lock         | New quick session (`cq`)                                           |
-| Mod + Shift + Caps Lock | Resume a quick session (`cqr`)                                     |
+The key itself jumps to the oldest waiting session, otherwise the last one prompted. With modifiers it [starts and resumes sessions](/keybinds#caps).
 
 Caps lock as its original functionality will no longer work after you enable this. Personally, I find this a lot more useful.

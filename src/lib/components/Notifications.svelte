@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { shell, dismiss, touch } from '#lib/shell.svelte';
+	import { shell, dismiss } from '#lib/shell.svelte';
 
 	// Always open (an empty stack takes no space), so the live region below stays rendered and
 	// announces. Re-raised only when a modal opens or closes, so notes stay above the dialog
@@ -23,7 +23,7 @@
 			{#if n.actions.length}
 				<div class="actions">
 					{#each n.actions as a}
-						<button disabled={a.mobileOnly && !touch} onclick={() => { a.run(); dismiss(n.id); }}>{a.label}</button>
+						<button onclick={() => { a.run(); dismiss(n.id); }}>{a.label}</button>
 					{/each}
 				</div>
 			{/if}
@@ -116,9 +116,5 @@
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
-	}
-
-	.actions button:disabled {
-		opacity: 1;
 	}
 </style>

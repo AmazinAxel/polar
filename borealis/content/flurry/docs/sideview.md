@@ -11,14 +11,7 @@ programs.flurry.settings.sideview = {
 };
 ```
 
-Borealis binds `plan` (**Ctrl + Mod + Q**), `assistant` (**Ctrl + Mod + W**) and `custom` (**Ctrl + Mod + E**)!
-
-| Keys (Borealis)  | Action                        |
-| ---------------- | ----------------------------- |
-| Ctrl + Mod + Tab | Hide or reopen the last page  |
-| Mod + A          | Move keyboard focus in or out |
-| Mod + G          | Toggle width                  |
-| Ctrl + Mod + R   | Close                         |
+Borealis binds `plan`, `assistant` and `custom`, see the [keybinds](/keybinds#sideview)!
 
 ## Assistant
 

@@ -22,6 +22,7 @@
 		<input id="menu" class="sr-only" type="checkbox" />
 		<label class="button" for="menu"><span class="closed">Pages</span><span class="opened">Close</span><Icon name="chevron" /></label>
 		<nav aria-label="Docs">
+			<ul><li><a class="button" href="/keybinds">Keybinds</a></li></ul>
 			{#each groups as items, gi (gi)}
 				{#if items[0].section === 'Apps'}<h2>Modules</h2>{:else if gi}<h2>{name(items[0].project)}</h2>{/if}
 				<ul>

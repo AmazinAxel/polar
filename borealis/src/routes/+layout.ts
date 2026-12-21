@@ -1,3 +1,3 @@
-// Fully static: every page prerendered, no client JS (nothing is interactive; the docs page menu is CSS-only)
+// Fully static: every page prerendered, no client JS (the docs page menu is CSS-only), but for /keybinds
 export const prerender = true;
 export const csr = false;

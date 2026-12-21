@@ -1,7 +1,5 @@
 # yazi
 
-Terminal file manager, open with **Mod + N** or **Mod + Shift + N** for root, or **Alt + N** inside tmux!!
+Terminal file manager! It opens from anywhere on the desktop, inside tmux and from Flurry's clipboard.
 
-It also opens in Flurry's clipboard (Ctrl + N)
-
-For all Yazi keybinds, please refer to <https://amazinaxel.com/borealis>!
+Learn and practice every yazi keybind on the [keybinds page](/keybinds#yazi)!

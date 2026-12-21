@@ -15,21 +15,8 @@
 | `gu`                | unstage everything                               |
 | `guc`               | undo the last commit and keep the changes        |
 
-Press ctrl+G in Helix to open gitui on the current repo!
+You can also open gitui on the current repo from Helix!
 
 ## gitui
 
-| Keys              | Action                                                  |
-| ----------------- | ------------------------------------------------------- |
-| 1–5               | Status, Log, Files, Stashing, Stashes tabs              |
-| Tab / Shift + Tab | Next / previous tab                                     |
-| ↑↓ / ←→           | Move / switch pane                                      |
-| Enter             | Stage or unstage (status), open (log)                   |
-| a                 | Stage all                                               |
-| D                 | Discard changes                                         |
-| c                 | Commit (opens Helix with `Ctrl + E` in the message box) |
-| p / Shift + P     | Push / force push                                       |
-| f / Shift + F     | Pull / fetch                                            |
-| b                 | Branches                                                |
-| ?                 | Every key in the current view                           |
-| Esc / q           | Back / quit                                             |
+Learn and practice every gitui keybind on the [keybinds page](/keybinds#gitui)!

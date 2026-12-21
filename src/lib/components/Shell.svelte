@@ -2,8 +2,8 @@
 	import { page } from '$app/state';
 	import Icon from 'cabin/Icon.svelte';
 	import { replaceState } from '$app/navigation';
-	import { shell, toggleModal, clearOldest, invokeOldest, randomHero, notify, resetNotes, type ModalName } from '#lib/shell.svelte';
-	import { fromPath, toPath } from '#lib/routes';
+	import { shell, toggleModal, searchLauncher, clearOldest, invokeOldest, randomHero, notify, resetNotes, type ModalName } from '#lib/shell.svelte';
+	import { fromPath, toPath, toQuery } from '#lib/routes';
 	import Notifications from './Notifications.svelte';
 	import { modalComponents } from '#lib/modals';
 
@@ -16,10 +16,13 @@
 	Object.assign(shell, initial ?? { modal: null });
 
 	resetNotes();
-	if (!initial)
+	if (!initial) {
+		// read now: the URL becomes / right after
+		const query = toQuery(page.url.pathname);
 		notify("Error 404", "That resource isn't here!", [
-			{ label: 'Search in Launcher', run: () => toggleModal('launcher'), mobileOnly: true }
+			{ label: 'Search in Launcher', run: () => searchLauncher(query) }
 		]);
+	}
 
 	$effect(() => {
 		const path = toPath(shell);

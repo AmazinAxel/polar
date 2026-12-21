@@ -22,6 +22,13 @@ export function fromPath(path: string): Open | undefined {
 	return { modal: first as ModalName, project: 0 };
 }
 
+/** A missing path as a launcher search: its last part, as words (/a/my-page.html: "my page"). */
+export function toQuery(path: string) {
+	let last = path.split('/').filter(Boolean).at(-1) ?? '';
+	try { last = decodeURIComponent(last); } catch {}
+	return last.replace(/\.\w+$/, '').replace(/[-_+\s]+/g, ' ').trim();
+}
+
 export const modalPaths = [
 	...modals.map((m) => `/${m}`),
 	...otherShowcases.filter((p) => !p.url).map((p) => `/projects/${p.slug}`)

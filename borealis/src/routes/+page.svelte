@@ -74,6 +74,7 @@
 
 <nav class="buttons" aria-label="Links">
 	<a class="button" href="/docs">Documentation</a>
+	<a class="button" href="/keybinds">Keybinds</a>
 	<a class="button" href="https://github.com/AmazinAxel/borealis" target="_blank" rel="noopener noreferrer">Source <Icon name="external"/></a>
 </nav>
 

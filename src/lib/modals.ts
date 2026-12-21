@@ -8,7 +8,6 @@ import TextConverter from './components/TextConverter.svelte';
 import EmojiPicker from './components/EmojiPicker.svelte';
 import Project from './components/Project.svelte';
 import Snowboard from './components/Snowboard.svelte';
-import Borealis from './components/Borealis.svelte';
 
 export const modalComponents: Record<Exclude<ModalName, null>, { component: Component<any>; props?: object }> = {
 	launcher: { component: Launcher },
@@ -17,6 +16,5 @@ export const modalComponents: Record<Exclude<ModalName, null>, { component: Comp
 	textconverter: { component: TextConverter },
 	emojipicker: { component: EmojiPicker },
 	project: { component: Project },
-	snowboard: { component: Snowboard },
-	borealis: { component: Borealis }
+	snowboard: { component: Snowboard }
 };

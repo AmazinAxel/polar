@@ -26,7 +26,7 @@ export const launcherDefaults: string[] = [
 export const intro = {
 	image: 'me.avif',
 	text: `<strong>Hi! I'm Alec!</strong> You may know me from some <a href="#mc">MC projects</a> or from one of my <a href="#projects">other projects</a>. You can find me <a href="https://journal.amazinaxel.com">journaling</a> and I'm always <a href="/contact">happy to talk</a>!!`,
-	desktop: `Also: this site is modal & keyboard-navigable - you can press <kbd>space</kbd> to open a launcher inspired by my <a href="/borealis">Flurry</a> design language!`
+	desktop: `Also: this site is modal & keyboard-navigable - you can press <kbd>space</kbd> to open a launcher inspired by my <a href="https://borealis.amazinaxel.com/">Flurry</a> design language!`
 };
 
 export const otherShowcases: Showcase[] = [

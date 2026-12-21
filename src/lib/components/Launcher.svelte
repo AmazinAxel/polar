@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { otherShowcases, minecraftServers, launcherDefaults } from '#lib/config';
-	import { closeModal, toggleModal, openProject } from '#lib/shell.svelte';
+	import { closeModal, toggleModal, openProject, takeLauncherQuery } from '#lib/shell.svelte';
 	import Modal from './Modal.svelte';
 	import Icon from 'cabin/Icon.svelte';
 
@@ -24,7 +24,7 @@
 		...minecraftServers.flatMap((s) =>
 			s.links.map((l) => ({ name: l.launcher, run: open(l.href), external: true }))),
 				{ name: 'Site keybinds', run: () => toggleModal('keybinds'), aliases: ['shortcuts', 'hotkeys', 'keys'] },
-		{ name: 'Borealis keybinds', run: () => toggleModal('borealis'), aliases: ['shortcuts', 'hotkeys', 'keys'] },
+		{ name: 'Borealis keybinds', run: open('https://borealis.amazinaxel.com/keybinds'), external: true, aliases: ['shortcuts', 'hotkeys', 'keys'] },
 		{ name: 'Snowboard keyboard layout', run: () => toggleModal('snowboard'), aliases: ['keyboard', 'layout'] },
 		...(page.data.journal as { title: string; url: string }[]).map((e) => ({ name: e.title, run: open(e.url), external: true, journal: true })),
 	]);
@@ -42,7 +42,7 @@
 				.sort((a, b) => Number(named(b, q)) - Number(named(a, q)) || Number(starts(b, q)) - Number(starts(a, q)) || a.name.length - b.name.length).slice(0, 5)
 			: launcherDefaults.map((n) => items.find((i) => i.name === n)).filter((i): i is Item => !!i);
 
-	let query = $state('');
+	let query = $state(takeLauncherQuery());
 	let selected = $state(0);
 	const results = $derived(search(query));
 	// The right-side arrow-keys tip points at the first journal entry in the results

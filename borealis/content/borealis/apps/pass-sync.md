@@ -6,7 +6,7 @@ Syncs your [pass](https://www.passwordstore.org/) password store with its git re
 pass-sync
 ```
 
-It pulls then pushes your own commits to the store. Usually you don't need to do this since Flurry runs `pass-sync` on its own after you [save a password](/docs/flurry/menus#save-a-password-ctrl-mod-p).
+It pulls then pushes your own commits to the store. Usually you don't need to do this since Flurry runs `pass-sync` on its own after you [save a password](/docs/flurry/menus#save-a-password).
 
 ## Setup
 

@@ -21,7 +21,7 @@ const files = import.meta.glob(['/content/*/README.md', '/content/*/docs/*.md', 
 // Sidebar order: projects, sections, then pages within one; anything unlisted follows alphabetically
 const projects = ['borealis', 'flurry'];
 const sections: Record<string, string> = { '': 'Introduction', docs: 'Guide', apps: 'Apps' };
-const order = ['profiles', 'options', 'apps', 'deploying', 'keybinds', 'shell', 'menus', 'sideview'];
+const order = ['profiles', 'options', 'apps', 'deploying', 'shell', 'menus', 'sideview'];
 const rank = (list: string[], item: string) => (list.indexOf(item) + 1 || list.length + 1);
 
 // Code blocks: token colors are CSS variables (--shiki-*), mapped to the cabin palette by the docs page.
