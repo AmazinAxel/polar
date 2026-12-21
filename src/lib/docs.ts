@@ -1,6 +1,16 @@
 import { Marked } from 'marked';
+import { createHighlighterCoreSync, createCssVariablesTheme } from 'shiki/core';
+import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
+import nix from 'shiki/langs/nix.mjs';
+import fish from 'shiki/langs/fish.mjs';
 
-// docs live in each project's repo (git submodules under content/): README.md is the index, docs/*.md and apps/*.md the pages
+// code blocks: highlighted at build time; token colors are CSS vars (--shiki-*) mapped to the cabin palette in the docs page
+const theme = createCssVariablesTheme({ name: 'cabin', variablePrefix: '--shiki-' });
+const highlighter = createHighlighterCoreSync({ themes: [theme], langs: [nix, fish], engine: createJavaScriptRegexEngine() });
+const highlight = (text: string, lang: string) =>
+	highlighter.getLoadedLanguages().includes(lang) ? highlighter.codeToHtml(text, { lang, theme: 'cabin' }) + '\n' : false;
+
+// docs live in content/<project>/: README.md is the index, docs/*.md and apps/*.md the pages
 const files = import.meta.glob(['/content/*/README.md', '/content/*/docs/*.md', '/content/*/apps/*.md'], {
 	query: '?raw',
 	import: 'default',
@@ -63,15 +73,15 @@ function render(src: string) {
 	const headings: Heading[] = [];
 	const md = new Marked({
 		renderer: {
-			code({ text, lang }) {
+			code({ text, lang }): string | false {
 				const m = lang?.match(/^figure\s+(\S+)(\s+wide)?$/);
-				return m ? figure(md, m[1], text, !!m[2]) : false;
+				return m ? figure(md, m[1], text, !!m[2]) : highlight(text, lang ?? '');
 			},
 			heading({ tokens, depth }) {
 				const text = this.parser.parseInline(tokens);
 				const id = slug(text);
 				if (depth === 2) headings.push({ id, text });
-				return `<a href="#${id}" class="ribbonAnchor"><h${depth} id="${id}">${text}</h${depth}></a>\n`;
+				return `<h${depth} id="${id}"><a href="#${id}" class="ribbonAnchor">${text}</a></h${depth}>\n`;
 			}
 		}
 	});

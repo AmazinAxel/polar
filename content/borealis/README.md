@@ -1,0 +1,55 @@
+# Borealis is an opinionated NixOS base config that you can import in your own flake!
+
+You get preconfigured apps and a configuration that is speedy and highly secure!
+
+**If you're using an agent:** point it toward `https://raw.githubusercontent.com/AmazinAxel/borealis/main/AGENTS.md` for a guided setup - it can even set up Borealis for you!
+
+## Create a flake (if you don't have one already)
+
+```fish
+mkdir -p ~/Projects/flake; cd ~/Projects/flake
+nix flake init -t github:AmazinAxel/borealis
+nixos-generate-config --show-hardware-config > hardware-configuration.nix
+```
+
+The Borealis template gives you `flake.nix` and `host.nix`:
+
+```nix
+# flake.nix
+modules = [
+  borealis.nixosModules.laptop # or desktop if you dont want laptop-related features like battery, power profiles or bluetooth
+  borealis.nixosModules.discord # apps, like this!!
+  ./hardware-configuration.nix # you need this!!! Borealis does NOT supply this, since its specific to your computer!
+  ./host.nix
+];
+```
+
+```nix
+# host.nix
+{
+  borealis.user = "me"; # password is "nixos", set your username here!
+  networking.hostName = "nixos";
+  time.timeZone = "America/Los_Angeles";
+  programs.git.config.user = { name = "Me"; email = "me@example.com"; };
+}
+```
+
+## Also set:
+
+`borealis.flake` or where your flake is, which is used by [`nde`](/docs/borealis/deploying). Defaults to `~/Projects/flake` - if you don't configure this properly you can fall back to a traditional nixos-rebuild command
+
+Then pick a [profile](/docs/borealis/profiles) and add some [apps](/docs/borealis/apps). You can also review every setting in [Options](/docs/borealis/options)!
+
+## Persist your password
+
+**This is important!! The default `nixos` password is not secure.**
+
+Please set your password with `passwd` after booting!
+
+## Rebuild after you're done with everything
+
+```fish
+sudo nixos-rebuild switch --flake .#nixos
+```
+
+Rename nixos to your chosen host. After that, you should deploy with `nde` (short for **n**ix **de**ploy). See [Deploying](/docs/borealis/deploying)

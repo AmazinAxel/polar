@@ -73,15 +73,24 @@
 	.toggle[aria-expanded="true"] .glyph { rotate: 180deg; }
 
 	article { min-width: 0; }
-	/* headings: journal's ribbonAnchor (link wraps the heading, "# " prefix in blue3) */
-	article :global(a.ribbonAnchor) { display: block; width: fit-content; }
-	article :global(.ribbonAnchor :is(h1, h2, h3, h4)::before) { content: '# '; color: var(--blue3); }
+	/* headings: journal's ribbonAnchor (link inside the heading, "# " prefix in blue3) */
+	/* inline link inside the heading so the hover bar follows each wrapped line */
+	article :global(a.ribbonAnchor::before) { content: '# '; color: var(--blue3); }
 	article :global(:is(h1, h2, h3, h4)) { margin: 2.5rem 0 var(--m); scroll-margin-top: var(--l); }
 	article :global(:is(h3, h4)) { margin-top: 2rem; }
 	article > :global(:first-child), article > :global(:first-child :is(h1, h2, h3, h4)) { margin-top: 0; }
 	article :global(table) { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
 	article :global(:is(th, td)) { border: var(--b) solid var(--dark4); padding: var(--s) var(--m); text-align: left; }
 	article :global(pre) { overflow-x: auto; }
+	article :global(:is(pre, code)) { text-shadow: none; }
+	/* syntax highlighting (shiki css-variables theme): tokens mapped to the cabin palette; pre keeps cabin's own background */
+	article :global(pre.shiki) { background: var(--dark2) !important; color: var(--light1) !important; }
+	article { --shiki-foreground: var(--light1); --shiki-background: var(--dark2); --shiki-token-keyword: var(--purple); --shiki-token-string: var(--green); --shiki-token-string-expression: var(--green); --shiki-token-constant: var(--yellow); --shiki-token-function: var(--blue1); --shiki-token-parameter: var(--light1); --shiki-token-punctuation: var(--light3); --shiki-token-comment: var(--light3); --shiki-token-link: var(--blue2); }
+	article :global(.shiki [style*="token-comment"]) { font-style: italic; }
+	/* code inside links: link color, and the bar drawn over the code chip (its background hid the link's) */
+	article :global(a code) { color: inherit; }
+	article :global(a:has(code)) { filter: none; }
+	article :global(a:is(:hover, :focus-visible) code), article :global(:is(p, li, figcaption) a code) { box-decoration-break: clone; -webkit-box-decoration-break: clone; background: linear-gradient(var(--blue3), var(--blue3)) 0 calc(100% - 0.15em) / 100% var(--b) no-repeat, var(--dark2); }
 
 	/* annotated screenshots (```figure blocks): image in the middle, numbered notes in the gutters */
 	article :global(.fig) { margin: calc(var(--l) * 2) 0; }
