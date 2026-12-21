@@ -33,7 +33,7 @@ export const otherShowcases: Showcase[] = [
 	{
 		title: 'Flurry + Borealis',
 		slug: 'borealis',
-		image: 'flake.avif',
+		image: 'borealis/hero.avif',
 		description: `A highly keyboard-optimized, opinionated NixOS desktop configuration for productive daily use`,
 		url: 'https://borealis.amazinaxel.com/'
 	}, {
