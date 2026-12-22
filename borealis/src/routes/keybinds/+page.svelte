@@ -1,9 +1,10 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import Icon from 'cabin/Icon.svelte';
 	import { arrows } from 'cabin/icons.ts';
-	import Logo from '#lib/Logo.svelte';
-	import { apps, entries, essentials, how, rows, MODS, type Chord, type Entry, type Group } from '#lib/keybinds';
+	import Sidebar from '#lib/Sidebar.svelte';
+	import hero from '/imgs/sm/hero.avif?url';
+	import { apps, entries, essentials, rows, MODS, type Chord, type Entry, type Group } from '#lib/keybinds';
 
 	type Step = { mods: string; id: string };
 	const join = (mods: Iterable<string>) => { const set = new Set(mods); return MODS.filter((m) => set.has(m)).join('+'); };
@@ -32,11 +33,15 @@
 	let query = $state('');
 	let search: HTMLInputElement;
 	let board: HTMLElement;
+	let menu = $state(false); // phones: the sidebar, unfolded
 
 	const list = $derived(inGroup(group));
 	const held = $derived(physical ? join([...split(physical), ...split(latched).filter((m) => m === 'Super')]) : latched);
 
 	function open(g: Group) {
+		target = null;
+		query = '';
+		menu = false;
 		app = apps.find((a) => a.groups.includes(g))!;
 		group = g;
 		back();
@@ -48,8 +53,9 @@
 		nothing = '';
 	}
 	// Show a bind on the board, one step before its last key
-	function show(e: Entry) {
+	async function show(e: Entry) {
 		target = null;
+		query = '';
 		app = e.app;
 		group = e.group;
 		const alt = e.alts[0], last = alt[alt.length - 1];
@@ -58,6 +64,7 @@
 		selected = e;
 		nothing = '';
 		done = true;
+		await tick(); // the board is hidden while searching
 		board.scrollIntoView({ block: 'nearest' });
 	}
 
@@ -102,6 +109,7 @@
 	}
 
 	const names = new Map(rows.flat().map(([id, label]) => [id, label]));
+	const extra = new Set(rows[rows.length - 1].map(([id]) => id));
 	const isMod = (id: string) => MODS.includes(id);
 	function click(id: string) {
 		if (isMod(id)) {
@@ -120,7 +128,6 @@
 	let target = $state.raw<Entry | null>(null);
 	let typed = $state.raw<Step[]>([]);
 	let missed = $state(false);
-	let last = $state.raw<Entry | null>(null);
 	const pool = $derived(scope === 'essentials' ? essentials : scope === 'app' ? entries.filter((e) => e.app === app) : scope === 'group' ? list : entries);
 	const learned = $derived(pool.filter((e) => streaks[e.id] >= LEARNED).length);
 	const hint = $derived(target && (missed || !(target.id in streaks)));
@@ -143,7 +150,6 @@
 	function practice() {
 		if (target) { target = null; return back(); }
 		query = '';
-		last = null;
 		ask();
 	}
 	function answer(step: Step) {
@@ -156,7 +162,6 @@
 			save(target!.id, 0);
 		} else if (alts.some((alt) => alt.length === so.length)) {
 			save(target!.id, hint ? 0 : (streaks[target!.id] ?? 0) + 1);
-			last = target;
 			ask();
 		} else typed = so;
 	}
@@ -206,8 +211,8 @@
 	}
 	const keyup = (e: KeyboardEvent) => { physical = join(modsOf(e).filter((m) => m !== MOD_KEYS[e.key])); };
 
-	// A mouse click doesn't keep the button focused: Space and Enter would press it again instead of reaching the board
-	const clicked = (e: MouseEvent) => { if (e.detail) (e.target as Element).closest('button')?.blur(); };
+	// A mouse click doesn't keep the button or link focused: Space and Enter would press it again instead of reaching the board
+	const clicked = (e: MouseEvent) => { if (e.detail) (e.target as Element).closest<HTMLElement>('button, a')?.blur(); };
 
 	// Fuzzy: every word is in the text, or a subsequence of it; tighter matches first
 	function score(words: string[], text: string) {
@@ -234,12 +239,16 @@
 	const SHOWN = 80;
 
 	const shown = $derived((hovered && !target && layer.get(hovered)?.entry) || selected);
+	// Of its ways, the one on the hovered key
+	const way = $derived(shown && (shown.alts.find((alt) => hovered && alt[alt.length - 1].ids.includes(hovered)) ?? shown.alts[0]));
+	// The mouse and media keys' row, only where something is on it
+	const visible = $derived(target || list.some((e) => e.alts.some((alt) => alt.some((c) => c.ids.some((id) => extra.has(id))))) ? rows : rows.slice(0, -1));
 
 	onMount(() => {
 		streaks = JSON.parse(localStorage.getItem('keybinds') ?? '{}');
 		const go = () => {
 			const g = apps.flatMap((a) => a.groups).find((g) => g.id === location.hash.slice(1));
-			if (g) { target = null; open(g); }
+			if (g) open(g);
 		};
 		go();
 		addEventListener('hashchange', go);
@@ -250,161 +259,149 @@
 <svelte:window onkeydown={keydown} onkeyup={keyup} onclick={clicked} onblur={() => (physical = '')} />
 
 {#snippet cap(text: string)}{#if arrows[text]}<Icon name={arrows[text][0]} label={arrows[text][1]} />{:else}{text}{/if}{/snippet}
-{#snippet keys(alt: Chord[])}
-	<span class="chord">
-		{#each alt as c, i}{#if i}<span class="dim then">then</span>{/if}{#each c.caps as text, j}{#if j}<span class="dim">+</span>{/if}<kbd>{@render cap(text)}</kbd>{/each}{/each}
-	</span>
+{#snippet keys(alts: Chord[][])}
+	<kbd>{#each alts as alt, i}{i ? ' / ' : ''}<span class="way">{#each alt as c, j}{j ? ' ' : ''}{#each c.caps as text, n}{n ? '+' : ''}{@render cap(text)}{/each}{/each}</span>{/each}</kbd>
 {/snippet}
 
-<header>
-	<a class="logo" href="/" aria-label="Borealis home"><Logo /></a>
-	<nav class="buttons" aria-label="Links"><a class="button" href="/docs">Documentation</a></nav>
-</header>
+<div class="page">
+	<Sidebar label="Apps" bind:open={menu}>
+		<ul><li><a class="button" href="/docs">Documentation</a></li></ul>
+		<h2>Keybinds</h2>
+		<ul>
+			{#each apps as a}
+				<li>
+					<a class="button" href="#{a.groups[0].id}" aria-expanded={a === app} onclick={() => open(a.groups[0])}>{a.name}</a>
+					<!-- Every app's, so links to /keybinds#<id> have their target (the build checks them) -->
+					<ul hidden={a !== app}>
+						{#each a.groups as g}<li><a class="button" class:active={g === group} id={g.id} href="#{g.id}" aria-current={g === group ? 'true' : undefined} onclick={() => open(g)}>{g.name}</a></li>{/each}
+					</ul>
+				</li>
+			{/each}
+		</ul>
+	</Sidebar>
 
-<h1>Keybinds</h1>
-<p>Press keys on your keyboard or click them here to see what they do. Click Ctrl, Super, Alt or Shift to hold it. <kbd>F2</kbd> searches.</p>
-
-<div class="bar">
-	<input bind:this={search} bind:value={query} oninput={() => target && practice()} type="search" placeholder="Search {entries.length} keybinds by what they do, or by key" aria-label="Search keybinds" spellcheck="false" autocomplete="off" />
-	<button aria-pressed={!!target} onclick={practice}>{target ? 'Stop practicing' : 'Practice'}</button>
-</div>
-
-{#if !target}
-	<div class="buttons tabs" role="group" aria-label="App">
-		{#each apps as a}<button aria-pressed={a === app} onclick={() => open(a.groups[0])}>{a.name}</button>{/each}
-	</div>
-	<!-- Every app's, so links to /keybinds#<id> have their target (the build checks them) -->
-	{#each apps as a}
-		<div class="buttons tabs small" role="group" aria-label="Part of {a.name}" hidden={a !== app || a.groups.length < 2}>
-			{#each a.groups as g}<button id={g.id} aria-pressed={g === group} onclick={() => open(g)}>{g.name}</button>{/each}
+	<article>
+		<h1 class="sr-only">Keybinds</h1>
+		<div class="scene search" style="--img: url({hero})">
+			<input bind:this={search} bind:value={query} oninput={() => target && practice()} type="search" placeholder="Search keybinds" aria-label="Search keybinds" spellcheck="false" autocomplete="off" />
+			<kbd>F2</kbd>
+			<button aria-pressed={!!target} onclick={practice}>Practice</button>
 		</div>
-	{/each}
-{/if}
 
-<section class="card focused now" aria-live="polite">
-	{#if target}
-		<div class="ask">
-			<div>
-				<p class="dim">{target.app.name} · {target.group.name}{target.group.note ? ` (${target.group.note})` : ''}</p>
-				<p class="action">{target.action}</p>
-				<p>
-					{#if hint}{missed ? 'Not quite. ' : 'New one! '}{@render keys(target.alts[0])} <span class="dim">{how(target.alts[0])}</span>
-					{:else if typed.length}<span class="dim">Go on...</span>
-					{:else if last}<span class="dim">Right! {last.action}: {how(last.alts[0])}</span>
-					{:else}<span class="dim">Press it, or click the keys</span>{/if}
-				</p>
+		<div hidden={!!found}>
+			<!-- One line, whatever it says: the board under it stays put -->
+			<div class="now" aria-live="polite">
+				{#if target}
+					<p><b>{target.action}</b> <span class="dim">{target.app.name}, {target.group.name}</span></p>
+					{#if hint}<span class="hinted" class:missed>{@render keys([target.alts[0]])}</span>{/if}
+					<div class="buttons">
+						{#if !hint}<button onclick={() => { missed = true; typed = []; save(target!.id, 0); }}>Show</button>{/if}
+						<button onclick={ask}>Skip</button>
+					</div>
+				{:else if shown}
+					<p><b>{shown.action}</b> {#if shown.note}<span class="dim">{shown.note}</span>{/if}</p>
+					{@render keys([way!])}
+				{:else if path.length}
+					<p><kbd>{path.map((s) => [...split(s.mods), names.get(s.id)].join('+')).join(' ')}</kbd> ...</p>
+					<button onclick={back} aria-label="Back"><Icon name="left" /></button>
+				{:else}
+					<p><b>{group.name}</b> <span class="dim">{nothing ? `${nothing} does nothing` : group.note}</span></p>
+				{/if}
 			</div>
-			<div class="buttons">
-				<button onclick={() => { missed = true; typed = []; save(target!.id, 0); }}>Show me</button>
-				<button onclick={ask}>Skip</button>
+
+			<div class="scroll" bind:this={board}>
+				<div class="board">
+					{#each visible as row}
+						<div class="row">
+							{#each row as [id, label, width = 4]}
+								{@const k = target ? undefined : layer.get(id)}
+								{@const mod = isMod(id)}
+								{@const lit = reveal && (mod ? split(reveal.mods).includes(id) : reveal.ids.includes(id))}
+								<button class="key" class:lit={k || lit} class:other={!k && (target || elsewhere.has(id))}
+									aria-pressed={mod ? held.includes(id) : !!shown && k?.entry === shown}
+									aria-label={k?.entry && `${label}: ${k.entry.action}`}
+									style:flex="{width} 1 0"
+									onpointerdown={(e) => e.preventDefault()}
+									onpointerenter={(e) => e.pointerType === 'mouse' && !mod && (hovered = id)} onpointerleave={() => (hovered = null)}
+									onclick={() => click(id)}>{@render cap(label)}</button>
+							{/each}
+						</div>
+					{/each}
+				</div>
 			</div>
 		</div>
-		<div class="bar">
-			<select bind:value={scope} onchange={(e) => { e.currentTarget.blur(); ask(); }} aria-label="What to practice">
-				<option value="essentials">The essentials</option>
-				<option value="group">{group.name}</option>
-				<option value="app">All of {app.name}</option>
-				<option value="all">Everything</option>
-			</select>
-			<progress value={learned} max={pool.length} aria-label="Learned"></progress>
-			<span>{learned} / {pool.length}</span>
-			<button onclick={forget} disabled={!pool.some((e) => e.id in streaks)}>Start over</button>
-		</div>
-	{:else if shown}
-		<p class="action">{shown.action}</p>
-		<p>{#each shown.alts as alt, i}{#if i}<span class="dim or">or</span>{/if}{@render keys(alt)}{/each}</p>
-		<p class="dim">{how(shown.alts[0])}{shown.note ? `. ${shown.note}` : ''}</p>
-	{:else if path.length}
-		<p class="action">{path.map((s) => [...split(s.mods), names.get(s.id)].join(' + ')).join(', ')}, then...</p>
-		<p class="dim">Let go, then press one of the lit keys</p>
-		<p><button onclick={back}>Back</button></p>
-	{:else}
-		<p class="action">{group.name}</p>
-		<p class="dim">{nothing ? `${nothing} does nothing here` : group.note ?? 'Press a lit key'}</p>
-	{/if}
-</section>
 
-<div class="scroll" bind:this={board}>
-	<div class="board">
-		{#each rows as row}
-			<div class="row">
-				{#each row as [id, label, width = 4]}
-					{@const k = target ? undefined : layer.get(id)}
-					{@const mod = isMod(id)}
-					{@const lit = reveal && (mod ? split(reveal.mods).includes(id) : reveal.ids.includes(id))}
-					<button class="key" class:lit={k?.entry} class:more={k?.more} class:other={!k && (target || elsewhere.has(id))} class:answer={lit}
-						aria-pressed={mod ? held.includes(id) : !!shown && k?.entry === shown}
-						style:flex="{width} 1 0"
-						onpointerdown={(e) => e.preventDefault()}
-						onpointerenter={(e) => e.pointerType === 'mouse' && !mod && (hovered = id)} onpointerleave={() => (hovered = null)}
-						onclick={() => click(id)}>
-						<span class="label">{@render cap(label)}</span>
-						{#if k}<span class="does">{k.entry?.action ?? `${k.more} more...`}</span>{/if}
-					</button>
+		{#if target}
+			<div class="progress">
+				<select bind:value={scope} onchange={(e) => { e.currentTarget.blur(); ask(); }} aria-label="What to practice">
+					<option value="essentials">Essentials</option>
+					<option value="group">{group.name}</option>
+					<option value="app">{app.name}</option>
+					<option value="all">Everything!</option>
+				</select>
+				<progress value={learned} max={pool.length} aria-label="Learned"></progress>
+				<span>{learned}/{pool.length}</span>
+				<button onclick={forget} disabled={!pool.some((e) => e.id in streaks)}>Reset</button>
+			</div>
+		{:else}
+			<ul>
+				{#each (found ?? list).slice(0, found ? SHOWN : undefined) as e (e.id)}
+					{@const about = [found && `${e.app.name}, ${e.group.name}`, e.note].filter(Boolean).join('. ')}
+					<li>
+						<button aria-pressed={e === selected} onclick={() => show(e)}>
+							<span class:known={streaks[e.id] >= LEARNED}>{e.action} {#if about}<span class="dim">{about}</span>{/if}</span>
+							{@render keys(e.alts)}
+						</button>
+					</li>
+				{:else}
+					<li class="dim">Couldn't find anything ;(</li>
 				{/each}
-			</div>
-		{/each}
-	</div>
+			</ul>
+			{#if found && found.length > SHOWN}<p class="dim">+{found.length - SHOWN} more</p>{/if}
+		{/if}
+	</article>
 </div>
-
-{#if !target}
-	<h2>{found ? `${found.length} found` : `${app.name}: ${group.name}`}</h2>
-	<ul>
-		{#each (found ?? list).slice(0, found ? SHOWN : undefined) as e (e.id)}
-			<li>
-				<button aria-pressed={e === selected} onclick={() => show(e)}>
-					<span>{e.action}{#if streaks[e.id] >= LEARNED}<span class="known"> learned</span>{/if}
-						{#if found || e.note}<span class="dim note">{[found && `${e.app.name}: ${e.group.name}`, e.note].filter(Boolean).join('. ')}</span>{/if}</span>
-					<span class="alts">{#each e.alts as alt, i}{#if i}<span class="dim or">or</span>{/if}{@render keys(alt)}{/each}</span>
-				</button>
-			</li>
-		{/each}
-	</ul>
-	{#if found && found.length > SHOWN}<p class="dim">{found.length - SHOWN} more: type a bit more to narrow it down</p>{/if}
-{/if}
 
 <style>
-	header { display: flex; justify-content: space-between; align-items: center; gap: var(--l); }
-	.logo { width: 12rem; }
-	.logo :global(svg) { display: block; width: 100%; height: auto; }
+	/* The docs' layout */
+	.page { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: calc(2 * var(--l)); align-items: start; }
+	.page :global(li ul) { margin: var(--b) 0 var(--b) var(--m); border-left: var(--b) solid var(--dark4); }
+	article { min-width: 0; }
 
-	.bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--m); }
-	.bar input { flex: 1 1 16rem; min-width: 0; }
-	.bar progress { flex: 1 1 8rem; width: auto; }
-	.tabs { margin-top: var(--m); }
-	.tabs button { flex: 1 0 auto; }
-	.small button { padding: var(--s) var(--m); font-size: 0.85rem; }
+	/* The launcher's header: type straight into the wallpaper */
+	.search { display: flex; align-items: center; gap: var(--m); }
+	.search input { flex: 1; min-width: 0; }
+	@media not (pointer: fine) { .search kbd { display: none; } }
 
-	/* Tall enough for its longest text, so the board under it stays put */
-	.now { min-height: 10rem; margin: var(--m) 0; }
-	.now p { margin: 0 0 var(--m); }
-	.now p:last-child { margin: 0; }
-	.now .action { font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
-	.ask { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: var(--m); }
-	.ask > :first-child { flex: 1 1 20rem; }
-	.ask + .bar { margin-top: var(--m); }
+	kbd { padding: 0 var(--m); }
+	.way { white-space: nowrap; }
+	.dim { font-size: 0.8rem; }
 
-	kbd { display: inline-block; min-width: 1.9em; padding: 0 0.4em; text-align: center; white-space: nowrap; }
-	.chord { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s); }
-	.then, .or { margin: 0 var(--s); font-size: 0.8rem; }
+	.now { display: flex; align-items: center; gap: var(--m); height: 42px; margin: var(--l) 0 var(--m); }
+	.now p { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.now b { font-size: 1.25rem; color: var(--light3); }
+	.now .dim { margin-left: var(--s); }
+	.now > kbd, .hinted { flex: none; }
+	.missed :global(kbd) { border-color: var(--red); }
 
 	/* Phones scroll the board sideways instead of shrinking it past touch size; the padding is room for the hover outline */
 	.scroll { overflow-x: auto; padding: var(--b); margin: 0 calc(-1 * var(--b)); }
 	.board { container-type: inline-size; min-width: 44rem; display: flex; flex-direction: column; gap: var(--b); }
 	.row { display: flex; gap: var(--b); }
-	.key { display: flex; flex-direction: column; min-width: 0; height: max(2.5rem, 5.4cqi); padding: 2px 4px; overflow: hidden; text-align: left; opacity: 0.3; touch-action: manipulation; }
+	.key { min-width: 0; height: max(2.5rem, 4.6cqi); padding: 0; overflow: hidden; font-size: max(0.65rem, 1.15cqi); white-space: nowrap; opacity: 0.35; touch-action: manipulation; }
 	.key.other { opacity: 0.65; }
-	.key:is(.lit, .more, .answer, [aria-pressed=true]) { opacity: 1; }
+	.key:is(.lit, [aria-pressed=true]) { opacity: 1; }
 	.key.lit { border-color: var(--blue3); }
-	.key.more { border-color: var(--purple); }
-	.key.answer { border-color: var(--yellow); background: color-mix(in srgb, var(--yellow) 25%, transparent); }
-	.label { font-size: max(0.65rem, 1.05cqi); white-space: nowrap; }
-	.does { display: none; font-size: 0.65rem; line-height: 1.15; font-weight: 400; hyphens: auto; overflow-wrap: break-word; }
-	@container (min-width: 60rem) { .does { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; } }
 
-	ul { display: grid; gap: var(--b); margin: 0; padding: 0; list-style: none; }
-	li button { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s) var(--l); width: 100%; text-align: left; font-weight: 400; }
-	.alts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s) 0; }
-	.note { display: block; font-size: 0.8rem; }
-	.known { font-size: 0.8rem; color: var(--green); }
+	.progress { display: flex; flex-wrap: wrap; align-items: center; gap: var(--m); margin-top: var(--m); }
+	.progress progress { flex: 1 1 8rem; width: auto; }
+
+	/* Rows like the sidebar's: no box until hovered or open */
+	article ul { display: grid; gap: var(--b); margin: var(--l) 0 0; padding: 0; list-style: none; }
+	li button { display: flex; justify-content: space-between; align-items: center; gap: var(--l); width: 100%; padding: var(--s) var(--m); text-align: left; font-weight: 400; }
+	li button:not([aria-pressed=true]) { background: none; border-color: transparent; }
+	li .dim { margin-left: var(--s); }
+	.known { color: var(--green); }
+
+	@media (max-width: 48rem) { .page { grid-template-columns: minmax(0, 1fr); gap: var(--l); } }
 </style>
