@@ -171,6 +171,13 @@ a:not(.card, .button, .tile):is(:hover, :focus-visible),
 	color: var(--blue1);
 }
 
+/* Text with a hover tip: the link bar, dotted. On an inline element, so it follows each wrapped line */
+.hint {
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	background: repeating-linear-gradient(90deg, var(--blue3) 0 var(--b), transparent var(--b) calc(2 * var(--b))) no-repeat 0 calc(100% - 0.15em) / 100% var(--b);
+}
+
 img,
 video {
 	display: block;
@@ -304,6 +311,94 @@ input::-webkit-inner-spin-button,
 input::-webkit-outer-spin-button {
 	appearance: none;
 	margin: 0;
+}
+
+/*
+ * Checkbox: the slider's knob (below): a 19px square rotated 45deg, light1 in a 5px blue2 border when
+ * checked; unchecked, an empty dark4 outline.
+ */
+input[type=checkbox] {
+	appearance: none;
+	box-sizing: border-box;
+	flex-shrink: 0;
+	width: 19px;
+	height: 19px;
+	/* room for the corners: 27px tip to tip */
+	margin: 4px;
+	padding: 0;
+	transform: rotate(45deg);
+	cursor: pointer;
+}
+
+input[type=checkbox]:checked {
+	border: 0;
+	/* one background, not a border around one: rotated, their antialiased edges leave a dark seam */
+	background: linear-gradient(var(--light1), var(--light1)) center / 9px 9px no-repeat, var(--blue2);
+	box-shadow: 0 0 4px #2e3440cc;
+}
+
+/*
+ * Slider: flurry's (widgets/status/quicksettings/quicksettings.rs slider): a 5px light1 trough, blue2
+ * up to the knob, a 19px square knob (9px light1 + 5px blue2 border) rotated 45deg. The knob's center
+ * stops 10.5px from either end, so its tip goes 3px past. No engine-neutral way to color the filled
+ * part: set --value (0 to 1) on the input along with its value.
+ */
+input[type=range] {
+	appearance: none;
+	height: 27px;
+	margin: 0;
+	/* 1px + half the knob = the 10.5px above */
+	padding: 0 1px;
+	border: 0;
+	background: linear-gradient(to right, var(--blue2) calc(10.5px + var(--value, 0) * (100% - 21px)), var(--light1) 0) center / 100% 5px no-repeat;
+	cursor: pointer;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+	height: 19px;
+	background: none;
+}
+
+input[type=range]::-moz-range-track {
+	background: none;
+}
+
+/* Same knob twice: one unknown pseudo-element would drop a shared rule */
+input[type=range]::-webkit-slider-thumb {
+	appearance: none;
+	box-sizing: border-box;
+	width: 19px;
+	height: 19px;
+	border: 0;
+	border-radius: 0;
+	/* one background, not a border around one: rotated, their antialiased edges leave a dark seam */
+	background: linear-gradient(var(--light1), var(--light1)) center / 9px 9px no-repeat, var(--blue2);
+	box-shadow: 0 0 4px #2e3440cc;
+	transform: rotate(45deg);
+}
+
+input[type=range]::-moz-range-thumb {
+	box-sizing: border-box;
+	width: 19px;
+	height: 19px;
+	border: 0;
+	border-radius: 0;
+	/* one background, not a border around one: rotated, their antialiased edges leave a dark seam */
+	background: linear-gradient(var(--light1), var(--light1)) center / 9px 9px no-repeat, var(--blue2);
+	box-shadow: 0 0 4px #2e3440cc;
+	transform: rotate(45deg);
+}
+
+:is(input[type=checkbox], input[type=range]):focus-visible {
+	outline: var(--b) solid var(--blue2);
+}
+
+/* The knob grown by the outline's width, not an outline: two rotated edges meeting leave a dark seam */
+input[type=checkbox]:checked:focus-visible {
+	width: calc(19px + 2 * var(--b));
+	height: calc(19px + 2 * var(--b));
+	margin: calc(4px - var(--b));
+	outline: none;
 }
 
 /*

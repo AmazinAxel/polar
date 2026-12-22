@@ -50,9 +50,8 @@
 <Modal>
 	{#snippet header()}MC emoji picker{/snippet}
 	<div class="field"><label>
-		Search
+		<MoreInfo>Search{#snippet tip()}Search feature only available for some common characters{/snippet}</MoreInfo>
 		<input type="text" name="search" bind:this={searchInput} bind:value={query}></label>
-		<MoreInfo>Search feature only available for some common characters</MoreInfo>
 	</div>
 	<div class="grid" class:ready>
 		{#each showSearchResults ? results : iconList as icon}

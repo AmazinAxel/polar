@@ -104,10 +104,9 @@
 	.right li { justify-content: flex-end; }
 	.right li::before { content: none; }
 
-	/* An item with a note: cabin's link bar, dotted, under each line (inline: in a span, not the flex item itself); the note hangs below while hovered */
+	/* An item with a note: cabin's .hint bar under each line (inline: in a span, not the flex item itself); the note hangs below while hovered */
 	.tip { position: relative; width: fit-content; cursor: help; }
 	.right .tip { margin-left: auto; }
-	.hint { -webkit-box-decoration-break: clone; box-decoration-break: clone; background: repeating-linear-gradient(90deg, var(--blue3) 0 var(--b), transparent var(--b) calc(2 * var(--b))) no-repeat 0 calc(100% - 0.15em) / 100% var(--b); }
 	.popover { display: none; top: 100%; font-size: 1rem; text-align: left; --frost: #2e3440f2; }
 	.right .popover { left: auto; right: 0; }
 	.tip:hover .popover { display: block; }

@@ -1,5 +1,7 @@
 <script lang="ts">
-	let { children }: { children: () => any } = $props();
+	// Hover text: the children are the visible text (dotted underline); hovering, focusing or tapping it shows the tip
+	import type { Snippet } from 'svelte';
+	let { children, tip }: { children: Snippet; tip: Snippet } = $props();
 	let hovering = $state(false);
 	let pinned = $state(false);
 	const show = $derived(hovering || pinned);
@@ -14,14 +16,17 @@
 	}
 </script>
 <style>
-	span { position: relative; }
-	button { padding: 0; border: 0; background: none; color: var(--blue2); cursor: help; }
+	.anchor { position: relative; display: inline-block; }
+	.hint { cursor: help; }
+	.hint:focus-visible { outline: var(--b) solid var(--blue2); }
+	.popover { top: calc(100% + var(--s)); max-width: min(24rem, 80vw); }
+	.popover :global(img) { display: block; max-width: 100%; }
 </style>
 
-<!-- Hover, focus or tap shows the tip; it stays while the pointer is over it -->
-<!-- svelte-ignore a11y_no_static_element_interactions (hover only; the button is the keyboard path) -->
-<span onmouseenter={() => (hovering = true)} onmouseleave={() => (hovering = false)}>
-	<button type="button" aria-label="More info" aria-expanded={show} aria-controls={id} {onkeydown}
-		onfocus={() => (pinned = true)} onblur={() => (pinned = false)}>ⓘ</button>
-	{#if show}<span class="card frost popover" {id} role="tooltip">{@render children?.()}</span>{/if}
+<!-- svelte-ignore a11y_no_static_element_interactions (hover only; the focusable text is the keyboard path) -->
+<span class="anchor" onmouseenter={() => (hovering = true)} onmouseleave={() => (hovering = false)}>
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex (focus shows the tip) -->
+	<span class="hint" tabindex="0" aria-describedby={id} {onkeydown}
+		onfocus={() => (pinned = true)} onblur={() => (pinned = false)}>{@render children()}</span>
+	{#if show}<span class="card frost popover" {id} role="tooltip">{@render tip()}</span>{/if}
 </span>
