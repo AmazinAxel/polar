@@ -1,6 +1,7 @@
 // The Vite + SvelteKit config every site in this repo uses: vite.config.js is `export default site()`
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { checkMedia } from './media.js';
 
 const dir = decodeURIComponent(new URL('.', import.meta.url).pathname);
 
@@ -21,6 +22,14 @@ function now() {
  */
 export const site = (kit = {}, { inlineFonts = false } = {}) => ({
 	plugins: [
+		{
+			name: 'cabin-media',
+			apply: 'build',
+			buildStart() {
+				const bad = checkMedia();
+				if (bad.length) throw new Error(`Metadata in images or videos, run scripts/optimize-media.sh:\n${bad.join('\n')}`);
+			}
+		},
 		// cabin.css's whole-font faces are for sites linking it from amazinaxel.com; bundled, faces.css replaces them
 		{
 			name: 'cabin-faces',
