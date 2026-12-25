@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
 # Converts every PNG/JPEG/WebP image to AVIF and every TTF/OTF font to WOFF2, then points references at
 # the new files. An original is deleted only once its replacement exists and is smaller.
+# Then takes the metadata (GPS position, camera, date) out of every image and video, and fails if any is left.
 #   images: static/media (amazinaxel.com), borealis/imgs (docs screenshots, ![alt](name) in borealis/content)
+#   videos: static/media, borealis/imgs, borealis/static
 #   fonts:  cabin/fonts, src/lib/fonts, borealis/src/lib/fonts
 # Usage: scripts/optimize-media.sh [file...]   (no args: everything)
 set -euo pipefail
-command -v magick >/dev/null && command -v avifenc >/dev/null && command -v woff2_compress >/dev/null ||
-	exec nsp imagemagick libavif woff2 -c bash "$0" "$@"
+command -v magick >/dev/null && command -v avifenc >/dev/null && command -v woff2_compress >/dev/null &&
+	command -v exiftool >/dev/null && command -v ffmpeg >/dev/null ||
+	exec nsp imagemagick libavif woff2 exiftool ffmpeg -c bash "$0" "$@"
 cd "$(dirname "$0")/.."
 
 MAX=${MAX:-2400}           # longest image side in px
@@ -62,6 +65,27 @@ font() {
 	rm "$src"
 }
 
+# In place, the picture itself untouched: orientation and color profile stay
+strip_image() { exiftool -q -q -overwrite_original -all= --icc_profile:all -tagsfromfile @ -orientation "$1"; }
+
+# Copies the video and sound tracks only: phones and cameras put GPS in tracks of their own too
+strip_video() {
+	local out="$tmp/video.${1##*.}"
+	ffmpeg -v error -y -i "$1" -map 0:V -map '0:a?' -map_metadata -1 -map_metadata:s -1 -map_chapters -1 \
+		-fflags +bitexact -c copy -movflags +faststart "$out" </dev/null
+	cat "$out" > "$1"
+}
+
+clean() {
+	local f=$1
+	bun cabin/media.js "$f" 2>/dev/null && return
+	case ${f,,} in
+		*.mp4|*.mov|*.m4v|*.webm|*.mkv) strip_video "$f" ;;
+		*) strip_image "$f" ;;
+	esac
+	echo "$f: metadata removed"
+}
+
 if (( $# )); then files=("$@"); else
 	mapfile -t files < <(find static/media borealis/imgs cabin/fonts src/lib/fonts borealis/src/lib/fonts -type f \
 		\( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.ttf' -o -iname '*.otf' \) | sort)
@@ -70,6 +94,12 @@ fi
 for f in "${files[@]}"; do
 	case ${f,,} in
 		*.ttf|*.otf) font "$f" ;;
-		*) image "$f" ;;
+		*.png|*.jpg|*.jpeg|*.webp) image "$f" ;;
 	esac
 done
+
+find static src borealis/imgs borealis/static borealis/src -type f \
+	\( -iname '*.avif' -o -iname '*.gif' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \
+	-o -iname '*.mp4' -o -iname '*.mov' -o -iname '*.m4v' -o -iname '*.webm' -o -iname '*.mkv' \) |
+	while read -r f; do clean "$f"; done
+bun cabin/media.js # everything again, as the build does
