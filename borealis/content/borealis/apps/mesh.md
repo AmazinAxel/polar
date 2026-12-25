@@ -55,6 +55,8 @@ Add the host to `peers`, then from a desktop:
 - `mesh-enroll [host...]`: for hosts that are already running, it records their keys and redeploys the mesh
 - `mesh-provision <host> <root>`: for a new host before its first boot, just pass its mounted `/persist` (for example the SD card) and it will join the mesh as soon as it boots
 
+If a host shows up with a different key than the one already recorded, both ask you before replacing it. Only say yes if you reinstalled that host yourself! Otherwise keep the old key and take a look at that host, since a hacked one could be posing with someone else's key.
+
 ## Phones
 
 Add the phone to `peers` with `mobile = true` and deploy. Then run `mesh-phone <phone>` and scan the QR code in the WireGuard app and press Enter. The hub is redeployed with the phone's key.
@@ -114,8 +116,12 @@ the mesh (forward secrecy). Speed: none on the data path; one exchange of about 
   host with every host. Never two untrusted hosts (they can't reach each other anyway) or a phone (the stock WireGuard
   app has no Rosenpass): those keep the static key.
 - **Path:** inside the mesh, to the peer's relay address on UDP 51823 (wg0 while direct, else through the hub). No new
-  port on the internet or the LAN, no new playit tunnel. Hosts open the exchange toward the hub, trusted hosts toward
-  everyone; the hub and untrusted hosts only answer (mesh-trust lets them reply, not start).
+  port on the internet or the LAN, no new playit tunnel. Exactly one side opens each pair's exchange (two at once left
+  the ends with different keys): every host toward the hub, a trusted host toward an untrusted one, and between two
+  trusted hosts the one with the lower `id`. The other side only answers. The hub takes these packets only from hosts
+  with a Rosenpass key, a few per second each.
+- **One bad peer stays one bad peer:** a peer Rosenpass can't load (no static key pushed yet, a damaged or duplicate
+  `.pk`) is left out and keeps the static key; the others run on. Two hosts with the same public key fail the build.
 - **Never strands a host:** `mesh-rosenpass` (rosenpass plus `apps/mesh-rosenpass.sh`) sets every mesh peer's key:
   the pair's Rosenpass key while one is fresh, the static key otherwise. Fresh means made within 3 minutes by the boot
   clock, so a laptop waking from sleep drops to the static key at once, as its peers did while it slept. Rosenpass's own
@@ -124,16 +130,17 @@ the mesh (forward secrecy). Speed: none on the data path; one exchange of about 
   keys with everyone, which still handshake.
 - **Short hiccups, never a stuck link:** when one end loses its Rosenpass key while the other still holds it, the pair
   can't handshake until the other end's key ages out: at most about 3 minutes. That happens after one host reboots
-  (its peers held the pair's key) and when `mesh-rosenpass` restarts with its peers still fresh (a deploy that changes
-  Rosenpass peers or keys). A whole-mesh `nde -a -r` reboots everyone together, so no pair waits. A deploy that
-  recreates a mesh interface doesn't count: the service puts the current key back within 5 seconds.
-- **Hardening:** runs as a dynamic user with only CAP_NET_ADMIN (for `wg set`) and the systemd-network group (reads
-  the static keys), secret key passed as a credential, Rosenpass keys only in its 0700 runtime directory (RAM).
+  (its peers held the pair's key). A whole-mesh `nde -a -r` reboots everyone together, so no pair waits. Restarting
+  `mesh-rosenpass` doesn't count, it remembers which keys are still good, and neither does a deploy that recreates a
+  mesh interface or restarts networkd: the service puts the current keys back within seconds.
+- **Hardening:** runs as a dynamic user with only CAP_NET_ADMIN (for `wg set`), which Rosenpass itself doesn't get; the
+  secret key and the static keys are passed as credentials, Rosenpass keys only in its 0700 runtime directory (RAM).
 
 ### Commands
 
 - `mesh-rp collect [host...]` (a desktop or the build host): copy each host's public key into
-  `rosenpass-keys/` on the build host's checkout (git add -N), then commit and `nde -a`.
+  `rosenpass-keys/` on the build host's checkout (git add -N), then commit and `nde -a`. It refuses a key another host
+  already has, and asks before replacing one that changed (yes only for a host you reinstalled).
 - `mesh-rp status`: this host's peers, `pq` (fresh Rosenpass key), `static` (fallback) or `unknown` (just started,
   settles within 3 minutes), and the service's recent log.
 
