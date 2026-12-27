@@ -187,6 +187,8 @@ export const apps: App[] = [
 					...dirs('', 'Move focus', ['left', 'down', 'up', 'right']),
 					['enter / 1-9', 'Use only this audio output'],
 					['Shift+enter / Shift+1-9', 'Add or remove this audio output', 'To play on several at once'],
+					['J / Shift+down', 'Add or remove next audio output', 'Moves focus there too'],
+					['K / Shift+up', 'Add or remove previous audio output'],
 					['esc', 'Close']
 				]
 			}, {
