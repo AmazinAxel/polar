@@ -1,7 +1,5 @@
 # Using Flurry
 
-Every keybind is on the [keybinds page](/keybinds#menus), where you can try and practice them! Here's the special behavior that you may want to inform yourself of.
-
 Every widget/flurry window you open works the same way, so everything is consistent! It opens on the focused monitor, and you can do everything in it from your keyboard. Rows in lists are numbered so you can pick one without moving to it!
 
 ## Launcher
@@ -130,8 +128,6 @@ You will need to [start a break](/keybinds#launcher) to open a blocked app. Ther
 - Dim the screen to 40% past your minimum brightness so you can work in the dark
 - Random wallpaper from `wallpaperDir` :D
 - Streaming mode which stops notifications & hides clipboard previews and the Wi-Fi network list
-
-They all have [a keybind](/keybinds#desktop)!
 
 ![Status menu in Streaming mode](streaming-status.avif) ![Wi-Fi list hidden in Streaming mode](streaming-wifi.avif)
 

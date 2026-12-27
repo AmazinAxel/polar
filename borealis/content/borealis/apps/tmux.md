@@ -10,7 +10,3 @@ A simple way to remember the keybinds of tmux is basically like a mini Sway in y
 | `t`          | New session                   |
 | `t name`     | Attach to `name` or create it |
 | `tk name...` | Kill sessions                 |
-
-## Keybinds
-
-Learn and practice them all on the [keybinds page](/keybinds#tmux)!

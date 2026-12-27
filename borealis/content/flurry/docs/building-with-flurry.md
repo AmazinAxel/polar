@@ -19,7 +19,7 @@ home-manager.users.me = {
 
 Flurry starts with your sway session and restarts on its own if it ever stops. It has no command line tool: you bind sway keys to Flurry commands (`bindsym Mod4+space nop flurry toggle launcher`). See [Commands](#commands) for the list.
 
-Flurry has no global keybinds of its own. Sway sends commands as `nop flurry <cmd> [arg]`, and each window handles its own keys while open. Borealis sets default bindings, all on the [keybinds page](/keybinds#menus). For what each window does, see [Using Flurry](/docs/flurry/menus).
+Flurry has no global keybinds of its own. Sway sends commands as `nop flurry <cmd> [arg]`, and each window handles its own keys while open. Borealis sets default bindings. For what each window does, see [Using Flurry](/docs/flurry/menus).
 
 ## Commands
 

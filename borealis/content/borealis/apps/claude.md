@@ -15,8 +15,6 @@ Launchers run with `--dangerously-skip-permissions`: commands run without prompt
 
 ## In Claude Code
 
-Learn and practice every keybind on the [keybinds page](/keybinds#claude)!
-
 **WE DO NOT USE AUTO-COMPACT!!** Please, please [start new sessions](/keybinds#claude) as often as you can for efficiency. You should learn how to manage context.
 
 ## Skills

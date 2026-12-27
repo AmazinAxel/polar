@@ -32,7 +32,7 @@ Paths to persist where persist-prune should never delete, so you can store thing
 
 ## borealis.yaziHosts
 
-SFTP/SSH hosts that [yazi](/docs/borealis/yazi) can open! `g` + that host key will open that host.
+SFTP/SSH hosts that yazi can open! `g` + that host key will open that host.
 
 ```nix
 borealis.yaziHosts = { p = "server"; };

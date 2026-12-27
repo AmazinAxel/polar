@@ -11,7 +11,7 @@ programs.flurry.settings.sideview = {
 };
 ```
 
-Borealis binds `plan`, `assistant` and `custom`, see the [keybinds](/keybinds#sideview)!
+Borealis binds `plan`, `assistant` and `custom`.
 
 ## Assistant
 

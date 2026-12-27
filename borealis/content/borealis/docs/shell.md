@@ -11,7 +11,7 @@ Below are aliases in Fish that you should get to know! They are suuuuper useful:
 | Alias                               |                                       |
 | ----------------------------------- | ------------------------------------- |
 | `cdp [project]`                     | cd into `~/Projects/<project>`        |
-| `h [project]`                       | [Helix](/docs/borealis/helix) there   |
+| `h [project]`                       | Helix there   |
 | `g [project]`                       | [gitui](/docs/borealis/gitui) there   |
 | `c` / `cr` / `cq` / `cqr [project]` | [Claude](/docs/borealis/claude) there |
 

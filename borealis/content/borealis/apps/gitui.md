@@ -16,7 +16,3 @@
 | `guc`               | undo the last commit and keep the changes        |
 
 You can also open gitui on the current repo from Helix!
-
-## gitui
-
-Learn and practice every gitui keybind on the [keybinds page](/keybinds#gitui)!

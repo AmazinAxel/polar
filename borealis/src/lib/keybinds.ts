@@ -1,4 +1,4 @@
-// Every keybind on a Borealis desktop, for /keybinds: the board, the practice mode and the search all read this.
+// Every keybind on a Borealis desktop, for /keybinds: the board and the search both read this.
 // Sources: borealis home-manager/sway/keybinds.nix, apps/{tmux,helix,yazi,gitui,claude,claude-caps,zen}.nix, apps/m.c;
 // flurry lib/{menuWindow,searchDialog,inputControl,wrapFocus}.rs, ui/entry.rs, widgets/*, sideview/;
 // and each app's own defaults at the version Borealis ships, minus what Borealis rebinds
@@ -37,15 +37,9 @@ export const apps: App[] = [
 					...dirs('Super+Shift+', 'Move window'),
 					...steps('Ctrl+Super+', 'Previous workspace', 'Next workspace'),
 					...steps('Ctrl+Super+Shift+', 'Move window to previous workspace', 'Move window to next workspace'),
-					['Super+scrollup', 'Previous workspace (scroll)'],
-					['Super+scrolldown', 'Next workspace (scroll)'],
-					['Ctrl+Super+scrollup', 'Move window to previous workspace (scroll)'],
-					['Ctrl+Super+scrolldown', 'Move window to next workspace (scroll)'],
 					['Super+tab', 'Last workspace'],
 					['Super+q', 'Close window'],
 					['Super+f', 'Toggle floating'],
-					['Super+drag', 'Move window with mouse'],
-					['Super+rightdrag', 'Resize window with mouse'],
 					['f11', 'Toggle fullscreen'],
 					['Super+-', 'Send window to scratchpad'],
 					['Super+=', 'Show or hide scratchpad'],
@@ -78,7 +72,7 @@ export const apps: App[] = [
 					['Super+x', 'Close menu'],
 					['Super+S / power', 'Power menu'],
 					['print', 'Screenshot'],
-					['Super+d', 'Screenshot (laptop)', 'Or side mouse button'],
+					['Super+d', 'Screenshot (laptop)'],
 					['Super+y', 'Color picker'],
 					['Super+R', 'Recorder, or stop recording'],
 					['Super+t', 'Toggle focus mode'],
@@ -194,8 +188,6 @@ export const apps: App[] = [
 					...dirs('', 'Move focus', ['left', 'down', 'up', 'right']),
 					['enter / 1-9', 'Use only this audio output'],
 					['Shift+enter / Shift+1-9', 'Add or remove this audio output', 'To play on several at once'],
-					['scrollup', 'Volume up', "Over media card: player's volume"],
-					['scrolldown', 'Volume down', "Over media card: player's volume"],
 					['esc', 'Close']
 				]
 			}, {
@@ -265,10 +257,8 @@ export const apps: App[] = [
 			}, {
 				id: 'screenshot', name: 'Screenshot & color picker', note: 'Print, Super + Y',
 				binds: [
-					['drag', 'Capture a region'],
-					['click', 'Capture monitor / pick color'],
 					['space', 'Capture monitor'],
-					['esc / rightclick / middleclick', 'Cancel']
+					['esc', 'Cancel']
 				]
 			}, {
 				id: 'assistant', name: 'Assistant', note: 'Ctrl + Super + W',
@@ -337,17 +327,13 @@ export const apps: App[] = [
 					['Alt+=', 'Scratch session popup', 'Again to hide it'],
 					['Alt+n', 'yazi popup'],
 					['Alt+N', 'yazi popup as root'],
-					['Alt+v', 'Copy mode'],
-					['Alt+scrollup', 'Previous window (scroll)'],
-					['Alt+scrolldown', 'Next window (scroll)'],
-					['Ctrl+Alt+scrollup', 'Move pane to previous window (scroll)'],
-					['Ctrl+Alt+scrolldown', 'Move pane to next window (scroll)']
+					['Alt+v', 'Copy mode']
 				]
 			}, {
 				id: 'tmux-resize', name: 'Resize mode', note: 'Alt + R',
 				binds: dirs('', 'Resize', ['left', 'down', 'up', 'right'])
 			}, {
-				id: 'tmux-copy', name: 'Copy mode', note: 'Alt + V, or scroll up',
+				id: 'tmux-copy', name: 'Copy mode', note: 'Alt + V',
 				binds: [
 					['v / space', 'Start selecting'],
 					['V', 'Select line'],
@@ -441,19 +427,6 @@ export const apps: App[] = [
 					['f1 / Ctrl+h', 'Help'],
 					['q / esc', 'Close']
 				]
-			}, {
-				id: 'tmux-mouse', name: 'Mouse',
-				binds: [
-					['click', 'Focus pane, or switch to that window'],
-					['drag', 'Select and copy, or resize on a border'],
-					['middleclick', 'Paste'],
-					['rightclick', 'Menu'],
-					['scrollup', 'Scroll history', 'Over status line: previous window'],
-					['scrolldown', 'Scroll back down', 'Over status line: next window'],
-					['Alt+drag', 'Move pane'],
-					['Ctrl+drag', 'New floating pane'],
-					['Ctrl+click', 'Swap with that window', 'On status line']
-				]
 			}
 		]
 	}, {
@@ -529,7 +502,7 @@ export const apps: App[] = [
 				binds: [
 					['Ctrl+C', 'Copy'],
 					['Ctrl+V', 'Paste'],
-					['Shift+ins / middleclick', 'Paste last selection'],
+					['Shift+ins', 'Paste last selection'],
 					['Ctrl+N', 'New terminal in this directory'],
 					['Ctrl+O', 'Open a link: type letters'],
 					['Ctrl+R', 'Search scrollback'],
@@ -537,15 +510,10 @@ export const apps: App[] = [
 					['Shift+pgdn', 'Scroll down'],
 					['Ctrl+Z', 'Jump to previous prompt'],
 					['Ctrl+X', 'Jump to next prompt'],
-					['Ctrl++ / Ctrl+= / Ctrl+scrollup', 'Bigger text'],
-					['Ctrl+- / Ctrl+scrolldown', 'Smaller text'],
+					['Ctrl++ / Ctrl+=', 'Bigger text'],
+					['Ctrl+-', 'Smaller text'],
 					['Ctrl+0', 'Reset text size'],
-					['Ctrl+U', 'Type a character by Unicode number'],
-					['drag', 'Select'],
-					['Ctrl+drag', 'Select a block'],
-					['rightclick', 'Extend selection'],
-					['Ctrl+rightclick', 'Extend selection by character'],
-					['Shift+drag', 'Select even when app takes mouse']
+					['Ctrl+U', 'Type a character by Unicode number']
 				]
 			}, {
 				id: 'foot-links', name: 'foot: links', note: 'Ctrl + Shift + O',
@@ -1539,8 +1507,6 @@ export const apps: App[] = [
 					['pgdn', 'Half a page down'],
 					['Ctrl+home', 'Start of conversation'],
 					['Ctrl+end', 'Latest message'],
-					['scrollup', 'Scroll up'],
-					['scrolldown', 'Scroll down'],
 					['Shift+left', 'Extend selection left'],
 					['Shift+right', 'Extend selection right'],
 					['Shift+up', 'Extend selection up'],
@@ -1672,8 +1638,6 @@ export const apps: App[] = [
 					['f', 'Toggle filled shapes'],
 					['T', 'Toggle transparency'],
 					['x / k', 'Clear everything', "Can't be undone"],
-					['Ctrl+drag', 'Draw a shape from center'],
-					['Shift+drag', 'Draw a square or circle'],
 					['Ctrl+z', 'Undo'],
 					['Ctrl+Z / Ctrl+y', 'Redo'],
 					['Ctrl+s', 'Save'],
@@ -1714,20 +1678,22 @@ export const rows: Key[][] = [
 	[['caps', 'Caps', 7], ...chars("asdfghjkl;'"), ['enter', 'Enter', 9], ['pgup', 'PgUp']],
 	[['Shift', 'Shift', 9], ...chars('zxcvbnm,./'), ['Shift', 'Shift', 7], ['up', '↑'], ['pgdn', 'PgDn']],
 	[['Ctrl', 'Ctrl', 6], ['Super', 'Super', 5], ['Alt', 'Alt', 5], ['space', 'Space', 24], ['Alt', 'Alt', 6], ['Ctrl', 'Ctrl', 6], ['left', '←'], ['down', '↓'], ['right', '→']],
-	[['power', 'Power'], ['bright-', 'Dimmer', 4.5], ['bright+', 'Brighter', 5], ['mute', 'Mute'], ['vol-', 'Vol −'], ['vol+', 'Vol +'],
-		['click', 'Click'], ['middleclick', 'Middle click', 7], ['rightclick', 'Right click', 6], ['drag', 'Drag'], ['rightdrag', 'Right drag', 6], ['scrollup', 'Scroll up', 6], ['scrolldown', 'Scroll down', 7]]
+	[['power', 'Power'], ['bright-', 'Dimmer', 4.5], ['bright+', 'Brighter', 5], ['mute', 'Mute'], ['vol-', 'Vol −'], ['vol+', 'Vol +']]
 ];
 
 export const MODS = ['Ctrl', 'Super', 'Alt', 'Shift'];
 // Characters typed with Shift -> the key they are on
 const SHIFTED: Record<string, string> = Object.fromEntries([...'~!@#$%^&*()_+{}|:"<>?'].map((c, i) => [c, "`1234567890-=[]\\;',./"[i]]));
-const labels = new Map(rows.flat().map(([id, label]) => [id, label]));
+export const labels = new Map(rows.flat().map(([id, label]) => [id, label]));
 
+// A key as drawn. shift: it types the shifted character by itself (Snowboard's symbols)
+export type Cell = { id: string; label: string; shift?: boolean };
 // One step: modifiers held (in MODS order), the keys that do it (several for 1-9), and its keycaps as shown
 export type Chord = { mods: string; ids: string[]; caps: string[] };
-export type Entry = { id: string; app: App; group: Group; action: string; note?: string; alts: Chord[][]; text: string };
+// alts: every way to do it. brief: those shown, without h j k l where the arrow does the same
+export type Entry = { id: string; app: App; group: Group; action: string; note?: string; alts: Chord[][]; brief: Chord[][]; text: string };
 
-function chord(step: string): Chord {
+export function chord(step: string): Chord {
 	const held = new Set<string>();
 	let key = step;
 	for (let m; (m = key.match(/^(Ctrl|Super|Alt|Shift)\+(?=.)/)); key = key.slice(m[0].length)) held.add(m[1]);
@@ -1740,73 +1706,19 @@ function chord(step: string): Chord {
 	return { mods: mods.join('+'), ids, caps: [...mods, label] };
 }
 
+const ARROWS: Record<string, string> = { h: 'left', j: 'down', k: 'up', l: 'right' };
+const spell = (alt: Chord[]) => alt.map((c) => `${c.mods} ${c.ids}`).join(' ');
+function brief(alts: Chord[][]) {
+	const ways = new Set(alts.map(spell));
+	return alts.filter((alt) => {
+		const last = alt[alt.length - 1], arrow = ARROWS[last.ids[0]];
+		return !arrow || !ways.has(spell([...alt.slice(0, -1), { ...last, ids: [arrow] }]));
+	});
+}
+
 export const entries: Entry[] = apps.flatMap((app) => app.groups.flatMap((group) => group.binds.map(([keys, action, note]) => {
 	// (?!): a step can be the / key itself, "z / / Z /"
 	const alts = keys.split(/ \/ (?!\/(?: |$))/).map((alt) => alt.split(' ').map(chord));
 	const spelled = alts.map((alt) => alt.map((c) => c.caps.join('+')).join(' ')).join(' ');
-	return { id: `${group.id} ${keys}`, app, group, action, note, alts, text: `${action} ${spelled} ${app.name} ${group.name} ${note ?? ''}`.toLowerCase() };
+	return { id: `${group.id} ${keys}`, app, group, action, note, alts, brief: brief(alts), text: `${action} ${spelled} ${app.name} ${group.name} ${note ?? ''}`.toLowerCase() };
 })));
-
-// Where practice starts: enough to get around without the mouse, in the order to learn them
-export const essentials: Entry[] = [
-	'desktop Super+space',
-	'desktop Super+enter',
-	'desktop Super+e',
-	'windows Super+h / Super+left',
-	'windows Super+l / Super+right',
-	'windows Super+k / Super+up',
-	'windows Super+j / Super+down',
-	'windows Super+q',
-	'windows Ctrl+Super+l / Ctrl+Super+j / Ctrl+Super+right / Ctrl+Super+down',
-	'windows Ctrl+Super+h / Ctrl+Super+k / Ctrl+Super+left / Ctrl+Super+up',
-	'windows Super+tab',
-	'windows Super+f',
-	'windows f11',
-	'menus esc',
-	'menus enter',
-	'launcher down / Ctrl+j',
-	'launcher up / Ctrl+k',
-	'launcher Shift+1-9 / Ctrl+1-9',
-	'desktop Super+v',
-	'clipboard Ctrl+c',
-	'desktop Super+p',
-	'desktop Super+z',
-	'desktop print',
-	'desktop Super+S / power',
-	'desktop Super+c',
-	'tmux Alt+enter',
-	'tmux Alt+h / Alt+left',
-	'tmux Alt+l / Alt+right',
-	'tmux Alt+q',
-	'tmux Alt+1-9',
-	'tmux Alt+space',
-	'fish Ctrl+r',
-	'fish right / Ctrl+f',
-	'desktop Super+n',
-	'yazi l / enter',
-	'yazi h / left',
-	'yazi-files space',
-	'yazi-files y',
-	'yazi-files p',
-	'yazi-files d',
-	'yazi q',
-	'helix i',
-	'helix esc',
-	'helix-move w',
-	'helix-select x',
-	'helix d',
-	'helix Ctrl+z / u',
-	'helix-space space f',
-	'helix Ctrl+s',
-	'helix Ctrl+q',
-	'helix Ctrl+g',
-	'gitui-status a',
-	'gitui-status c',
-	'gitui-status p',
-	'claude Ctrl+n',
-	'claude esc'
-].map((id) => {
-	const entry = entries.find((e) => e.id === id);
-	if (!entry) throw new Error(`keybinds: no bind "${id}"`);
-	return entry;
-});

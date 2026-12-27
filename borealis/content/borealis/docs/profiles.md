@@ -14,7 +14,7 @@ A host HAS to import exactly one profile, which sets a bunch of settings dependi
 ## Desktop
 
 Uses CachyOS kernel and has secure boot support, graphical, and configured with
-[yazi](/docs/borealis/yazi), [tmux](/docs/borealis/tmux), [gitui](/docs/borealis/gitui), [Helix](/docs/borealis/helix), [Zen](/docs/borealis/zen) and [GNOME Text Editor](/docs/borealis/gnome-text-editor).
+yazi, [tmux](/docs/borealis/tmux), [gitui](/docs/borealis/gitui), Helix, [Zen](/docs/borealis/zen) and GNOME Text Editor.
 
 ## Laptop
 

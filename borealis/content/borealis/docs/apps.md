@@ -14,7 +14,7 @@ Graphical configs or apps on headless hosts are skipped!
 
 ## Included with desktop profile:
 
-[`yazi`](/docs/borealis/yazi), [`tmux`](/docs/borealis/tmux), [`gitui`](/docs/borealis/gitui), [`Helix`](/docs/borealis/helix), [`Zen`](/docs/borealis/zen), [`GNOME Text Editor`](/docs/borealis/gnome-text-editor)
+`yazi`, [`tmux`](/docs/borealis/tmux), [`gitui`](/docs/borealis/gitui), `Helix`, [`Zen`](/docs/borealis/zen), `GNOME Text Editor`
 
 ## Desktop apps that you can add:
 

@@ -30,7 +30,7 @@ Includes CSV, GitHub Actions, Live Server, Remote SSH & Live Share by default
 
 ### skript
 
-Syntax highlighting and indentation for Skript files in [Helix](/docs/borealis/helix)
+Syntax highlighting and indentation for Skript files in Helix
 
 ### dns-strict
 
