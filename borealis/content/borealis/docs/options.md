@@ -30,6 +30,24 @@ List of extra cache URLs other than the build host (default `[ ]`)
 
 Paths to persist where persist-prune should never delete, so you can store things otherwise not persisted or bind-mounted.
 
+## borealis.sshKeys
+
+The keys in `~/.ssh` to keep across reboots (default `[ "id_ed25519" ]`), each with its `.pub`. Only these and `known_hosts` stay, everything else in `~/.ssh` is gone after a reboot!
+
+## borealis.appFolders
+
+Some [apps are contained](/docs/borealis/apps#contained-apps) and can only see a few of your folders. Use this to give them more:
+
+```nix
+borealis.appFolders = { kicad = [ "Projects/board" ]; };
+```
+
+Works with `aseprite`, `flashprint`, `kicad`, `libreoffice`, `libresprite` and `thunderbird`.
+
+## borealis.usbGuard
+
+For laptops (default `false`). USB devices that get plugged in while your screen is locked won't work until you unlock it, so nobody can plug in a sketchy USB stick or fake keyboard while you're away! Anything plugged in before you locked keeps working.
+
 ## borealis.yaziHosts
 
 SFTP/SSH hosts that yazi can open! `g` + that host key will open that host.

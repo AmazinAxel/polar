@@ -24,7 +24,7 @@ If you don't specify a project it will just use either your current directory or
 | `n`                      | `nix` (use it for other commands these aliases don't provide!) |
 | `nb`                     | `nix build`                                                  |
 | `nd`                     | `nix develop`                                                |
-| `nfu`                    | `nix flake update`                                           |
+| `nfu`                    | `nix flake update` (with your `gh` login if you have one, so GitHub doesn't rate limit you) |
 | `nfc`                    | `nix flake check`                                            |
 | `nsp pkg... -c cmd args` | See ([deploying#nsp](/docs/borealis/deploying#nsp))        |
 | `nde [flags] [host...]`  | See ([deploying](/docs/borealis/deploying))                |
@@ -37,5 +37,5 @@ If you don't specify a project it will just use either your current directory or
 | `m`                             | [System monitor](/docs/borealis/m)                                                |
 | `t [name]` / `tk name`          | Attach or create / kill a tmux session                                            |
 | `sudo persist-prune`            | List what in `/persist` nothing uses anymore so you can clean up your system!     |
-| `dns-portal` / `dns-portal off` | Relax strict DNS-over-TLS so a captive portal loads                               |
+| `dns-portal` / `dns-portal off` | Relax strict DNS-over-TLS for 15 minutes so a captive portal loads                |
 | `mesh-*`                        | Mesh management, see [mesh](/docs/borealis/mesh)                                  |

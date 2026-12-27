@@ -21,9 +21,9 @@ const dirs = (mods: string, action: string, [left, down, up, right] = ['left', '
 	([['h', 'left', left], ['j', 'down', down], ['k', 'up', up], ['l', 'right', right]])
 		.map(([vim, arrow, to]) => [`${mods}${vim} / ${mods}${arrow}`, `${action} ${to}`]);
 // h k / l j step back and forth through a row of things
-const steps = (mods: string, prev: string, next: string): Bind[] => [
-	[['h', 'k', 'left', 'up'].map((k) => mods + k).join(' / '), prev],
-	[['l', 'j', 'right', 'down'].map((k) => mods + k).join(' / '), next]
+const steps = (mods: string, prev: string, next: string, note?: string): Bind[] => [
+	[['h', 'k', 'left', 'up'].map((k) => mods + k).join(' / '), prev, note],
+	[['l', 'j', 'right', 'down'].map((k) => mods + k).join(' / '), next, note]
 ];
 
 export const apps: App[] = [
@@ -35,8 +35,8 @@ export const apps: App[] = [
 				binds: [
 					...dirs('Super+', 'Focus window'),
 					...dirs('Super+Shift+', 'Move window'),
-					...steps('Ctrl+Super+', 'Previous workspace', 'Next workspace'),
-					...steps('Ctrl+Super+Shift+', 'Move window to previous workspace', 'Move window to next workspace'),
+					...steps('Ctrl+Super+', 'Previous workspace', 'Next workspace', 'Or Super + scroll'),
+					...steps('Ctrl+Super+Shift+', 'Move window to previous workspace', 'Move window to next workspace', 'Or Ctrl + Super + scroll'),
 					['Super+tab', 'Last workspace'],
 					['Super+q', 'Close window'],
 					['Super+f', 'Toggle floating'],
@@ -77,9 +77,8 @@ export const apps: App[] = [
 					['Super+R', 'Recorder, or stop recording'],
 					['Super+t', 'Toggle focus mode'],
 					['Super+esc', 'Cancel focus break'],
-					['Super+s', 'Toggle streaming mode'],
+					['Super+s', 'Toggle silent mode', 'Holds back notifications'],
 					['Super+b', 'Switch dark / light theme'],
-					['Super+o', 'Dim screen'],
 					['Super+i', 'Random wallpaper'],
 					['Super+c', 'Close oldest notification'],
 					['Super+m', "Oldest notification's 1st action"],
@@ -92,8 +91,8 @@ export const apps: App[] = [
 					['vol+', 'Volume up'],
 					['vol-', 'Volume down'],
 					['mute', 'Mute'],
-					['bright+', 'Brightness up'],
-					['bright-', 'Brightness down'],
+					['bright+', 'Brightness up', 'Leaves night dim first'],
+					['bright-', 'Brightness down', 'Once more at 0% for night dim'],
 					['Super+/', 'Play / pause (MPD)'],
 					['Ctrl+Super+.', 'Next track (MPD)'],
 					['Ctrl+Super+,', 'Previous track (MPD)'],
@@ -108,9 +107,9 @@ export const apps: App[] = [
 			}, {
 				id: 'sideview', name: 'Sideview', note: 'Web panel at the side of the screen',
 				binds: [
-					['Ctrl+Super+q', 'Open plan page'],
-					['Ctrl+Super+w', 'Open assistant'],
-					['Ctrl+Super+e', 'Open custom page'],
+					['Ctrl+Super+q', 'Open plan page', 'Again to hide it'],
+					['Ctrl+Super+w', 'Open assistant', 'Again to hide it'],
+					['Ctrl+Super+e', 'Open custom page', 'Again to hide it'],
 					['Ctrl+Super+tab', 'Hide, or reopen last page'],
 					['Ctrl+Super+r', 'Close sideview'],
 					['Super+a', 'Move focus in or out'],
@@ -146,7 +145,7 @@ export const apps: App[] = [
 				binds: [
 					['down / Ctrl+j', 'Next row'],
 					['up / Ctrl+k', 'Previous row'],
-					['enter', 'Open app / copy login'],
+					['enter', 'Open app / copy login', 'Happens by itself once one result is left'],
 					['Shift+1-9 / Ctrl+1-9', 'Open that row'],
 					['Shift+enter', 'Start a break for a blocked app', 'In launcher, while focus mode is on'],
 					['esc', 'Close']
@@ -156,7 +155,7 @@ export const apps: App[] = [
 				binds: [
 					['down / Ctrl+j / Ctrl+down', 'Next entry'],
 					['up / Ctrl+k / Ctrl+up', 'Previous entry'],
-					['enter / Ctrl+enter', 'Copy entry'],
+					['enter / Ctrl+enter', 'Copy entry', 'Happens by itself once one result is left'],
 					['Shift+1-9 / Ctrl+1-9', 'Copy that row'],
 					['Ctrl+c', 'Copy 2nd newest entry', 'Swaps back to what you had before'],
 					['Ctrl+e', 'Edit image in swappy'],
@@ -211,7 +210,7 @@ export const apps: App[] = [
 					['v', 'Toggle VPN'],
 					['j / down', 'Next network'],
 					['k / up', 'Previous network'],
-					['enter / space / 1-9', 'Join network'],
+					['enter / space / 1-9', 'Join or disconnect', 'Twice to join a new open network'],
 					['backspace', 'Forget network'],
 					['esc', 'Close password field, then menu']
 				]
@@ -314,8 +313,8 @@ export const apps: App[] = [
 				binds: [
 					...dirs('Alt+', 'Focus pane'),
 					...dirs('Alt+Shift+', 'Swap with pane'),
-					...steps('Ctrl+Alt+', 'Previous window', 'Next window, or a new one'),
-					...steps('Ctrl+Alt+Shift+', 'Move pane to previous window', 'Move pane to next window'),
+					...steps('Ctrl+Alt+', 'Previous window', 'Next window, or a new one', 'Or Alt + scroll'),
+					...steps('Ctrl+Alt+Shift+', 'Move pane to previous window', 'Move pane to next window', 'Or Ctrl + Alt + scroll'),
 					['Alt+1-9', 'Go to that window, or create it'],
 					['Alt+tab', 'Last window'],
 					['Alt+enter', 'Split along longer side'],
@@ -1092,14 +1091,15 @@ export const apps: App[] = [
 					['g h', 'Home'],
 					['g d', 'Downloads'],
 					['g t', 'Trash'],
-					['g q', 'A project in ~/Projects'],
+					['g q', 'A project in ~/Projects', 'Type start of its name'],
+					['g e', 'Edit current path and go there'],
 					['g r', 'Root of git repo'],
 					['g v', 'Changed files in git'],
 					['g f', 'Target of symlink'],
 					['g space', 'Type where to go'],
 					['g p', 'A remote host', 'One key per host in borealis.yaziHosts'],
 					['M', 'USB drives'],
-					['E', 'Eject USB drive']
+					['E', 'Eject USB drive', 'Does nothing while a file is still copying to it']
 				]
 			}, {
 				id: 'yazi-tabs', name: 'Tabs',
@@ -1477,6 +1477,8 @@ export const apps: App[] = [
 					['Ctrl+x enter', 'Queue message'],
 					['Ctrl+x Ctrl+k', 'Stop every background agent (twice)'],
 					['Alt+w', 'Dismiss or restore ultracode keyword'],
+					['Shift+up', 'More effort', 'Newest models only'],
+					['Shift+down', 'Less effort', 'Newest models only'],
 					['space', 'Dictate', 'On an empty prompt; again to stop and send'],
 					['/', 'Commands', 'On an empty prompt'],
 					['!', 'Run a shell command', 'On an empty prompt'],
@@ -1507,13 +1509,14 @@ export const apps: App[] = [
 					['pgdn', 'Half a page down'],
 					['Ctrl+home', 'Start of conversation'],
 					['Ctrl+end', 'Latest message'],
-					['Shift+left', 'Extend selection left'],
+					['Shift+left', 'Extend selection left', 'On an empty prompt, shows a cursor to select from'],
 					['Shift+right', 'Extend selection right'],
 					['Shift+up', 'Extend selection up'],
 					['Shift+down', 'Extend selection down'],
 					['Shift+home', 'Extend selection to start of line'],
 					['Shift+end', 'Extend selection to end of line'],
-					['Ctrl+C', 'Copy selection']
+					['Ctrl+C', 'Copy selection'],
+					['Ctrl+]', 'Open link under cursor']
 				]
 			}, {
 				id: 'claude-dialogs', name: 'Dialogs & lists',
@@ -1532,6 +1535,7 @@ export const apps: App[] = [
 					['Ctrl+x r / Ctrl+x Ctrl+r', 'Report an unwanted permission prompt'],
 					['Ctrl+x y', 'Allow command auto mode blocked'],
 					['Ctrl+x o', 'Allow it once'],
+					['Ctrl+x d', 'Deny it and go to next prompt'],
 					['backspace / del', 'Remove attached image']
 				]
 			}, {

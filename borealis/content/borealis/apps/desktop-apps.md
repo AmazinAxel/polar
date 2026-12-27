@@ -1,5 +1,7 @@
 # Desktop apps
 
+Most of these are [contained](/docs/borealis/apps#contained-apps), so they only see a few of your folders!
+
 ## aseprite
 
 ## Discord
@@ -14,6 +16,10 @@ Plain Discord without the FHS environment (so it's ~530 MB smaller!)
 
 Includes Writer, Calc, Impress
 
+## LibreSprite
+
+A free version of Aseprite that runs on Wayland!
+
 ## Prism Launcher
 
 ## Spotify (spicetify)
@@ -22,7 +28,7 @@ Includes Writer, Calc, Impress
 
 ## VS Code
 
-Includes CSV, GitHub Actions, Live Server, Remote SSH & Live Share by default
+Includes CSV, GitHub Actions, Live Server, Remote SSH & Live Share by default, with telemetry off
 
 # Non-apps that you might want
 

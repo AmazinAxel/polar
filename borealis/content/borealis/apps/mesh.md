@@ -35,18 +35,27 @@ borealis.mesh = {
 | `id`                        | required                | A number from 1 to 254, unique in the mesh                                                                             |
 | `trusted`                   | `false`                 | May connect to other hosts (ssh in, use the VPN). Untrusted hosts like servers can only answer, and reach `openPorts`  |
 | `openPorts`                 | `[ ]`                   | TCP ports on this host that any peer may open                                                                          |
+| `ports`                     | `null`                  | For trusted hosts - only let it reach these TCP ports on the others (by default it can reach all of them)              |
+| `roams`                     | `false`                 | For laptops - untrusted hosts (the hub too!) aren't told which network it's on                                         |
+| `lan`                       | `true`                  | Set to `false` for a host that's never on your home network, like a VPS                                                |
 | `endpoint`                  | `null`                  | For the hub only - this is its public address or hostname                                                              |
 | `endpoints.{mesh,hub,exit}` | endpoint + default port | For hub only - set these instead of `endpoint` if it's behind a UDP tunnel (set `hub` and `exit`, leave `mesh` unset!) |
 | `mobile`                    | `false`                 | A phone using the WireGuard app                                                                                        |
 
 <br>
 
-| Mesh option         | Default  | Meaning                                                                |
-| ------------------- | -------- | ---------------------------------------------------------------------- |
-| `hub`               | required | The peer reachable from anywhere                                       |
-| `externalInterface` | `null`   | The hub's internet interface where VPN traffic exits, hub requirement! |
-| `keysFile`          | `null`   | Set to `./mesh-keys.json` at your flake root                           |
-| `presharedKeys`     | `null`   | Quantum-resistant keys, see [below](#preshared-keys)                   |
+| Mesh option         | Default  | Meaning                                                                                                |
+| ------------------- | -------- | ------------------------------------------------------------------------------------------------------ |
+| `hub`               | required | The peer reachable from anywhere                                                                       |
+| `externalInterface` | `null`   | The hub's internet interface where VPN traffic exits, hub requirement!                                 |
+| `keysFile`          | `null`   | Set to `./mesh-keys.json` at your flake root                                                           |
+| `presharedKeys`     | `null`   | Quantum-resistant keys, see [below](#preshared-keys)                                                   |
+| `rosenpass`         | `false`  | Fresh quantum-resistant keys every two minutes, see [below](#rosenpass-on-top-borealis-mesh-rosenpass) |
+| `rosenpassKeys`     | `null`   | Set to `./rosenpass-keys` at your flake root                                                           |
+| `rosenpassStrict`   | `false`  | Never relay with only the static key, see [below](#strict)                                             |
+| `sealRelay`         | `"off"`  | Encrypt relayed traffic so even the hub can't read it, see [below](#sealed-relay)                      |
+| `moshServer`        | `false`  | Lets your trusted hosts use `mosh` on this host, great for laggy connections!                          |
+| `phoneDns`          | `[ ]`    | DNS servers (then search domains) your phones use on the mesh                                          |
 
 ## Adding hosts
 
@@ -63,7 +72,9 @@ Add the phone to `peers` with `mobile = true` and deploy. Then run `mesh-phone <
 
 ## Removing a host
 
-`mesh-revoke <host>...` drops a lost or retired host's key and redeploys everyone else. You should remove it from `peers`. If it was a non-phone host you should also follow the steps to replace the shared gossip secret.
+**Lost a device?** Run `mesh-revoke -l <host>` right away! It cuts it off everywhere in seconds without deploying anything.
+
+`mesh-revoke <host>...` cuts it off too, but also drops its key and redeploys everyone else. It tells you if any offline hosts still trust it, so deploy those when they're back! You should also remove it from `peers`. If it was a non-phone host you should also follow the steps to replace the shared gossip secret.
 
 ## Preshared keys
 
@@ -161,6 +172,23 @@ key that its other end dropped).
 A new host: `mesh-provision`/`mesh-enroll` as usual; it makes its key on first boot. Then `mesh-rp collect <host>`,
 commit, `nde -a`. A lost host: `mesh-revoke` also deletes its `.pk`; nothing to rotate. New epoch of the static keys:
 as above; Rosenpass restarts with the new keys on the same reboot.
+
+### Strict
+
+`rosenpassStrict = true` (needs `sealRelay = "on"`) on the sealed relay a pair without a fresh Rosenpass key gets no
+working key at all instead of the static one, so relayed traffic never runs on the static key alone!
+However, two hosts that only reach each other over the relay are cut off while Rosenpass can't exchange. But the direct links (`wg0`), `wg1` and the exit keep the static fallback, so a host on the same network stays reachable for recovery
+
+## Sealed relay
+
+Without a direct link, traffic between two hosts goes through the hub, which could read it. `sealRelay` puts it in a
+second WireGuard tunnel (`wgr`) inside `wg1` with the pair's own keys so the hub can only pass it on or drop it (it protects it from pretending like its another host)
+
+You must run:
+
+1. `sealRelay = "ready";`, `nde -a`: every host makes `wgr` and accepts it, but still sends as before
+2. Check that every host has it (`ip link show wgr`) and then `sealRelay = "on";` to deploy the trusted hosts first, then
+   `nde -a`. From then on hosts refuse relayed traffic from each other that isn't sealed!
 
 #### A host that missed the rollout
 

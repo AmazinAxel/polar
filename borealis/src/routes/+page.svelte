@@ -27,9 +27,11 @@
 				['Purely open source dependency chain'],
 				['No reliance on other programs, APIs, or companies'],
 				['No telemetry'],
+				['Apps are contained', 'Discord, Minecraft mods, KiCad and more can only see their own folders, never your keys or projects!'],
+				['Hides your private info when you share your screen!', 'Clipboard, Wi-Fi networks & notifications hide themselves, and an indicator shows when something is recording you'],
 				['Use it on your servers too!']
 			],
-			more: ['Ephemeral root filesystem', 'Secure boot support', 'Out-of-the-box kernel & system hardening']
+			more: ['Ephemeral root filesystem', 'Secure boot support', 'Out-of-the-box kernel & system hardening', 'New USB devices can wait until you unlock']
 		}, {
 			// RAM: same config in a 4GB QEMU VM, free -m "used" 60s after autologin (sway, flurry, foot, pipewire): 683MB
 			title: 'Extremely Optimized', side: 'left', image: 'full-m',

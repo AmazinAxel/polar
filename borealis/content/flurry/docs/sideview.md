@@ -11,7 +11,9 @@ programs.flurry.settings.sideview = {
 };
 ```
 
-Borealis binds `plan`, `assistant` and `custom`.
+Borealis binds `plan`, `assistant` and `custom`. Press the same [keybind](/keybinds#sideview) again to hide it!
+
+Pages run in a sandbox: they can reach the public internet and the pages you configured, but nothing else on your home network!
 
 ## Assistant
 

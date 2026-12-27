@@ -15,7 +15,8 @@ It features:
 - Notifications that are entirely keyboard controlled
 - Focus mode that holds notifications and blocks distracting apps with app breaks
 - A sideview, or a web widget at the side of the screen that can display any app!
-- Dark/light theme switching, night light, dimming, random wallpapers and a Streaming mode which hides private info, and more!!
+- Your private info hides itself while your screen is shared or recorded, and an indicator shows when something is recording you!
+- Dark/light theme switching, night light, night dim, random wallpapers, a Silent mode and more!!
 
 ![Workspace indicator](workspaces.avif) ![Volume popup](osd.avif)
 

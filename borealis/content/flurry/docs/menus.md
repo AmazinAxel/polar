@@ -4,7 +4,7 @@ Every widget/flurry window you open works the same way, so everything is consist
 
 ## Launcher
 
-Type to search apps and tmux sessions. Sessions show as `tmux: name` for local ones and `host: name` for `tmuxHosts`!
+Type to search apps and tmux sessions. Once there's only one result left it opens by itself, so you don't even need to press Enter! Sessions show as `tmux: name` for local ones and `host: name` for `tmuxHosts`!
 
 ![Searching apps in the launcher](launcher.avif) ![Launcher showing local and remote tmux sessions](tmux.avif)
 
@@ -16,16 +16,16 @@ While focus mode is on, apps in `focusBlocked` only open by starting a break for
 
 ![Clipboard history with image and video thumbnails](clipboard.avif) ![Compressing a video from the clipboard](compress.avif)
 
-- Type to search your history and copy an entry back, or [swap back to the second newest one](/keybinds#clipboard) without looking for it!
+- Type to search your history and copy an entry back (it copies by itself once only one is left!), or [swap back to the second newest one](/keybinds#clipboard) without looking for it!
 - Images can be edited in swappy or opened in the image viewer (gthumb)
 - Videos can be compressed to a target size. The result is copied and you can see the status as a green progress bar at the bottom of your screen! This is very, very useful for Discord compression or for sites with upload limits.
 - Any file can be shown in the file manager
 
-Know that in Streaming mode, your entries will become less helpful/obfuscated for privacy. It also is only kept for 24 hours and password clipboard manager copies are not saved
+While your screen is being [shared or recorded](#privacy), your entries only show what kind of thing they are. Entries are only kept for an hour, locking your screen wipes all of them, and copies from password managers are never saved!
 
 ## Passwords
 
-Just type to start searching. Selecting something will copy the login, which includes the password and the user from a `login:`, `username:`, `user:` or `email:` second line, and any other second line is never copied, since it may be a secret.
+Just type at least 2 letters to start searching. Selecting something will copy the login, which includes the password and the user from a `login:`, `username:`, `user:` or `email:` second line, and any other second line is never copied, since it may be a secret.
 
 ![Searching the pass store](passwords.avif)
 
@@ -61,6 +61,7 @@ If you are overwriting a password the text turns orange and you have to confirm 
 ![Wi-Fi menu](wifi.avif)
 
 - You can [toggle the VPN](/keybinds#wifi) from here too
+- Networks without a password say "open", and you have to pick a new one twice to join it so you don't join a sketchy one on accident!
 - On a wired connection the menu just shows an ethernet icon (even if you are using USB tethering)
 
 ## Music
@@ -79,7 +80,7 @@ The screen will dim because there is no power widget, so learn [its keys](/keybi
 
 ## Lock screen
 
-Type the password or touch the fingerprint reader, there is no other feedback than the changing color of the time. You can also suspend, hibernate, shut down or turn the display off [from the lock screen](/keybinds#lock).
+Type the password or touch the fingerprint reader, there is no other feedback than the changing color of the time. After 5 wrong passwords you'll have to wait 30 seconds, and it doubles every time after that! You can also suspend, hibernate, shut down or turn the display off [from the lock screen](/keybinds#lock).
 
 ![Lock screen](lockscreen.avif) ![Wrong password: the clock turns red](lockscreen-failed.avif)
 
@@ -101,10 +102,15 @@ Needs gpu-screen-recorder for all these features
 
 You can close the oldest notification or use its actions [from anywhere](/keybinds#desktop)!
 
-![Notifications with actions](notifications.avif) ![Low disk space and battery reminders](reminders.avif)
+![Notifications with actions](notifications.avif) ![Downloads and battery reminders](reminders.avif)
 
-Streaming mode and focus mode hold back other apps' notifications but Flurry's own (like battery notifications) and critical ones will still show.
-The ones during Streaming mode or focus mode will reappear when the mode ends!
+Flurry also has a few of its own:
+
+- **Battery** at 20%, 10% and 3%. At 3% you get 10 seconds to find a charger before it goes to sleep!
+- **Cleanup** if your Downloads folder is over 100MB. It only checks once every boot so it won't bug you!
+- **Sync** every week if you set a `syncCommand`
+
+[Silent mode](#silent-mode), focus mode and [sharing or recording your screen](#privacy) hold back other apps' notifications, but Flurry's own and critical ones will still show. The ones you missed will reappear when it ends!
 
 ## Sideview
 
@@ -122,14 +128,38 @@ Just type what you want to focus on. It'll move to the top of your screen, make 
 
 You will need to [start a break](/keybinds#launcher) to open a blocked app. There is a 10 s wait timer, then the app will stay open for 5 minutes and will close after a 15s warning.
 
+## Privacy
+
+![Recording indicator in the corner](recording-indicator.avif)
+
+A little red card shows up in the bottom right corner (and in the status menu) whenever something is capturing something! The icon says what it is, like a microphone for audio, or two squares for a shared screen, and one square for a Flurry screen recording. You should know that cameras aren't shown in the shell since most already have their own LED light
+
+While your screen is shared or recorded, your private stuff also hides itself automagically:
+
+- The clipboard only shows what kind of entries you have and NOT the content in them
+- The Wi-Fi menu hides your networks
+- Notifications are held back until you're done
+
+![Clipboard while recording](recording-clipboard.avif) ![Status menu while recording](recording-status.avif)
+
+![Wi-Fi menu while recording](recording-wifi.avif)
+
+## Silent mode
+
+Holds back notifications and nothing else! You'll see a crossed out bell in the status menu while it's [on](/keybinds#desktop).
+
+![Status menu in Silent mode](silent-status.avif)
+
+## Night dim
+
+If the lowest brightness is still too bright, just press brightness down one more time! It dims the screen to 40% so you can work in the dark.
+
+![Brightness popup with night dim on](night-dim.avif)
+
 ## Toggles
 
 - Dark/light theme
-- Dim the screen to 40% past your minimum brightness so you can work in the dark
 - Random wallpaper from `wallpaperDir` :D
-- Streaming mode which stops notifications & hides clipboard previews and the Wi-Fi network list
-
-![Status menu in Streaming mode](streaming-status.avif) ![Wi-Fi list hidden in Streaming mode](streaming-wifi.avif)
 
 ## Pinentry
 

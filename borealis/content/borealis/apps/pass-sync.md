@@ -8,6 +8,8 @@ pass-sync
 
 It pulls then pushes your own commits to the store. Usually you don't need to do this since Flurry runs `pass-sync` on its own after you [save a password](/docs/flurry/menus#save-a-password).
 
+If you changed the same password on two hosts it will stop and leave your store as it was. You can settle it with `pass git rebase`!
+
 ## Setup
 
 1. Add your key's fingerprint from `gpg --fingerprint`:

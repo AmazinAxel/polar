@@ -16,9 +16,13 @@ A host HAS to import exactly one profile, which sets a bunch of settings dependi
 Uses CachyOS kernel and has secure boot support, graphical, and configured with
 yazi, [tmux](/docs/borealis/tmux), [gitui](/docs/borealis/gitui), Helix, [Zen](/docs/borealis/zen) and GNOME Text Editor.
 
+It locks itself after 5 minutes of doing nothing and before it goes to sleep! Sleeping also makes it forget your unlocked SSH and GPG keys.
+
 ## Laptop
 
 Everything in the desktop profile but with bluetooth, tlp power management & laptop-specific keybinds!
+
+Closing the lid with an external monitor plugged in locks it instead of sleeping, and `sudo` only remembers you for a minute. I also recommend turning on [`borealis.usbGuard`](/docs/borealis/options#borealis-usbguard)!
 
 ## Arm
 

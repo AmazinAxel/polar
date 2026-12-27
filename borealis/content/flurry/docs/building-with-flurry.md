@@ -33,7 +33,7 @@ Bind these in sway, e.g. `bindsym Mod4+space nop flurry toggle launcher`.
 | `terminal [arg]`                                                                   | Open the terminal                                                                       |
 | `workspace + \| - \| move+ \| move-`                                               | Next/previous workspace (1–9), or move the window there                                 |
 | `volume up \| down \| mute`                                                        | System volume                                                                           |
-| `brightness up \| down`                                                            | Brightness                                                                              |
+| `brightness up \| down`                                                            | Brightness; `down` once more at 0% turns on night dim, `up` turns it off first          |
 | `media next \| prev \| toggle \| nextPlaylist \| prevPlaylist \| volUp \| volDown` | MPD                                                                                     |
 | `mpris toggle \| next \| prev`                                                     | MPRIS player                                                                            |
 | `screenshot`                                                                       | Screenshot                                                                              |
@@ -47,11 +47,10 @@ Bind these in sway, e.g. `bindsym Mod4+space nop flurry toggle launcher`.
 | `toggleSideviewFocus` / `toggleSideviewSize`                                       | Sideview focus / size                                                                   |
 | `randomWallpaper`                                                                  | Random wallpaper                                                                        |
 | `theme`                                                                            | Toggle dark/light                                                                       |
-| `dim`                                                                              | Toggle dim                                                                              |
-| `toggleStreamingMode`                                                              | Toggle Streaming mode                                                                   |
+| `toggleSilentMode`                                                                 | Toggle Silent mode (holds back notifications)                                           |
 | `toggleFocus` / `cancelBreak`                                                      | Focus mode / cancel break                                                               |
 
-While locked, only `lock`, `media`, `mpris`, `brightness`, `volume` and `dim` work.
+While locked, only `lock`, `media`, `mpris`, `brightness` and `volume` work.
 
 # Settings
 
@@ -196,6 +195,7 @@ Flurry uses these if installed:
 | Program                      | For                                       |
 | ---------------------------- | ----------------------------------------- |
 | `gpu-screen-recorder`        | the recorder                              |
+| `bwrap` (bundled)            | sandboxed video thumbnails & compression  |
 | `pass`                       | passwords                                 |
 | `claude`                     | the sideview assistant                    |
 | `wl-gammarelay-rs` (running) | night light and dimming                   |

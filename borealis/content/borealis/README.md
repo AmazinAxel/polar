@@ -29,7 +29,8 @@ modules = [
 ```nix
 # host.nix
 {
-  borealis.user = "me"; # password is "nixos", set your username here!
+  borealis.user = "me"; # set your username here!
+  users.users.me.initialHashedPassword = "..."; # paste the output of mkpasswd here (and rename "me"!)
   networking.hostName = "nixos";
   time.timeZone = "America/Los_Angeles";
   programs.git.config.user = { name = "Me"; email = "me@example.com"; };
@@ -40,11 +41,11 @@ You should also set `borealis.flake` which is where your flake is that is used b
 
 Then pick a [profile](/docs/borealis/profiles) and add some [apps](/docs/borealis/apps). You can also review every setting in [Options](/docs/borealis/options)!
 
-## Persist your password
+## Set your password
 
-**This is important!! The default `nixos` password is not secure.**
+**This is important!! There is no default password so your account will be locked if you don't set one!!** If you skip this, you won't be able to log in at all!
 
-Please set your password with `passwd` after booting!
+Run `mkpasswd`, type the password you want, and paste what it gives you into `initialHashedPassword` before you rebuild. You can always change it later with `passwd`!
 
 ## Rebuild after you're done with everything
 
