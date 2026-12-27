@@ -74,7 +74,6 @@
 
 <nav class="buttons" aria-label="Links">
 	<a class="button" href="/docs">Documentation</a>
-	<a class="button" href="/keybinds">Keybinds</a>
 	<a class="button" href="https://github.com/AmazinAxel/borealis" target="_blank" rel="noopener noreferrer">Source <Icon name="external"/></a>
 </nav>
 
@@ -112,16 +111,16 @@
 	.tip:hover .popover { display: block; }
 
 	details, details ul { margin-top: var(--m); }
-	/* A disclosure row: the ◆ cut in half (flat side on the bullet column's center, tip toward the text, down when
+	/* A disclosure row: the ◆ cut in half, centered in the bullet column (tip toward the text, down when
 	   open), then a rule out to the scene's edge while open */
 	summary { display: flex; align-items: center; gap: 0.75rem; width: fit-content; list-style: none; cursor: pointer; opacity: 0.7; }
 	summary::-webkit-details-marker { display: none; }
 	summary:hover { opacity: 1; }
 	.right summary { margin-left: auto; flex-direction: row-reverse; }
-	summary::before { content: ''; flex: none; width: 0.9rem; height: 0.9rem; background: currentColor; clip-path: polygon(50% calc(50% - 0.45rem), calc(50% + 0.45rem) 50%, 50% calc(50% + 0.45rem)); }
-	.right summary::before { clip-path: polygon(50% calc(50% - 0.45rem), calc(50% - 0.45rem) 50%, 50% calc(50% + 0.45rem)); }
+	summary::before { content: ''; flex: none; width: 0.9rem; height: 0.9rem; background: currentColor; clip-path: polygon(calc(50% - 0.225rem) calc(50% - 0.45rem), calc(50% + 0.225rem) 50%, calc(50% - 0.225rem) calc(50% + 0.45rem)); }
+	.right summary::before { clip-path: polygon(calc(50% + 0.225rem) calc(50% - 0.45rem), calc(50% - 0.225rem) 50%, calc(50% + 0.225rem) calc(50% + 0.45rem)); }
 	[open] > summary { width: auto; }
-	[open] > summary::before { clip-path: polygon(calc(50% - 0.45rem) 50%, calc(50% + 0.45rem) 50%, 50% calc(50% + 0.45rem)); }
+	[open] > summary::before { clip-path: polygon(calc(50% - 0.45rem) calc(50% - 0.225rem), calc(50% + 0.45rem) calc(50% - 0.225rem), 50% calc(50% + 0.225rem)); }
 	[open] > summary::after { content: ''; flex: 1; height: var(--b); background: currentColor; opacity: 0.4; }
 
 	nav { justify-content: space-between; }

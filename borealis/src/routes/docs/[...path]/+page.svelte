@@ -17,7 +17,7 @@
 
 <div class="docs">
 	<Sidebar label="Pages">
-		<ul><li><a class="button" href="/keybinds">Keybinds</a></li></ul>
+		<h2>Pages</h2>
 		{#each groups as items, gi (gi)}
 			{#if items[0].section === 'Apps'}<h2>Modules</h2>{:else if gi}<h2>{name(items[0].project)}</h2>{/if}
 			<ul>

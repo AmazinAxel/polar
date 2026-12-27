@@ -54,6 +54,6 @@ export const site = (kit = {}, { inlineFonts = false } = {}) => ({
 		})
 	],
 	build: { assetsInlineLimit: (/** @type {string} */ file) => (inlineFonts && file.endsWith('-sub.woff2')) || undefined },
-	// cabin/ sits outside each site's root
-	server: { fs: { allow: [dir] } }
+	// SvelteKit only allows src/ and the like: add cabin/, outside each site's root, and borealis's imgs/
+	server: { fs: { allow: [dir, 'imgs'] } }
 });

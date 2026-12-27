@@ -3,7 +3,7 @@
 	import Icon from 'cabin/Icon.svelte';
 	import { arrows } from 'cabin/icons.ts';
 	import Sidebar from '#lib/Sidebar.svelte';
-	import hero from '/imgs/sm/hero.avif?url';
+	import stoneForest from '/imgs/sm/stone-forest.avif?url';
 	import { apps, entries, essentials, rows, MODS, type Chord, type Entry, type Group } from '#lib/keybinds';
 
 	type Step = { mods: string; id: string };
@@ -265,8 +265,7 @@
 
 <div class="page">
 	<Sidebar label="Apps" bind:open={menu}>
-		<ul><li><a class="button" href="/docs">Documentation</a></li></ul>
-		<h2>Keybinds</h2>
+		<h2>Apps</h2>
 		<ul>
 			{#each apps as a}
 				<li>
@@ -282,7 +281,7 @@
 
 	<article>
 		<h1 class="sr-only">Keybinds</h1>
-		<div class="scene search" style="--img: url({hero})">
+		<div class="scene search" style="--img: url({stoneForest})">
 			<input bind:this={search} bind:value={query} oninput={() => target && practice()} type="search" placeholder="Search keybinds" aria-label="Search keybinds" spellcheck="false" autocomplete="off" />
 			<kbd>F2</kbd>
 			<button aria-pressed={!!target} onclick={practice}>Practice</button>

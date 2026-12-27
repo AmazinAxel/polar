@@ -6,7 +6,7 @@ const files = import.meta.glob('./icons/*.svg', { query: '?raw', import: 'defaul
 export const paths: Record<string, string> = Object.fromEntries(Object.entries(files).map(([file, svg]) =>
 	[file.slice(8, -4), svg.match(/ d="([^"]+)"/)![1]]));
 
-export type IconName = 'calendar' | 'chevron' | 'clock' | 'discord' | 'down' | 'external' | 'keyboard' | 'left' | 'location'
+export type IconName = 'calendar' | 'chevron' | 'clock' | 'discord' | 'document' | 'down' | 'external' | 'keyboard' | 'left' | 'location'
 	| 'new-list' | 'plus' | 'redo' | 'right' | 'rss' | 'search' | 'sitemap' | 'source' | 'trash' | 'undo' | 'up' | 'view';
 
 /** Arrow keys written as characters (keybinds, prose) -> [icon, spoken label] */
