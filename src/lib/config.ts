@@ -198,7 +198,7 @@ export const otherShowcases: Showcase[] = [
 		],
 		slug: 'bark',
 		source: 'https://github.com/AmazinAxel/bark',
-		description: `Pen plotter firmware + hardware intended for automated precise, high speed poster & stickersheet handwriting`,
+		description: `Pen plotter firmware + hardware intended for automated precise, high speed poster & sticker handwriting`,
 		body: `
 			Hack Club's Blot is a pen plotter. Originally made for programmable art, I joined the Stardance Ambassador program and wanted to use it for printing posters with a unique hand-drawn look.
 
