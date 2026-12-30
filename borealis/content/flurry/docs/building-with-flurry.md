@@ -32,6 +32,7 @@ Bind these in sway, e.g. `bindsym Mod4+space nop flurry toggle launcher`.
 | `closeMenu`                                                                        | Close the open menu                                                                     |
 | `terminal [arg]`                                                                   | Open the terminal                                                                       |
 | `workspace + \| - \| move+ \| move-`                                               | Next/previous workspace (1–9), or move the window there                                 |
+| `workspace back`                                                                   | Back to the last workspace                                                              |
 | `volume up \| down \| mute`                                                        | System volume                                                                           |
 | `brightness up \| down`                                                            | Brightness; `down` once more at 0% turns on night dim, `up` turns it off first          |
 | `media next \| prev \| toggle \| nextPlaylist \| prevPlaylist \| volUp \| volDown` | MPD                                                                                     |
